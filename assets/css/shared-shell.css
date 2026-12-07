@@ -64,3 +64,88 @@ body.bam-menu-open,body.menu-open{overflow:hidden}
 @media(max-width:360px){.site-header{padding-inline:10px}.site-header .brand-logo{gap:6px}.site-header .brand-logo img{width:38px;height:38px}.site-header .brand-text strong{font-size:.92rem}}
 
 .bam-menu-no-results{margin:8px 4px;color:#718078;font-size:.88rem;text-align:center}.bam-main-navigation .nav-link:focus-visible,.bam-menu-close:focus-visible,.bam-menu-search input:focus-visible,.bam-drawer-contact-btn:focus-visible{outline:3px solid #d5b45b;outline-offset:3px}
+
+
+/* =====================================================
+   GLOBAL PAGE THEME ALIGNMENT
+   Match every inner page to the homepage's forest-green,
+   harvest-gold, ivory and DM Sans / Playfair identity.
+   Component layouts and page-specific functionality remain intact.
+===================================================== */
+body.about-page,
+body.agriculture-solutions-page,
+body.agro-consultancy-page,
+body.careers-page,
+body.contact-page,
+body.farmer-corner-page,
+body.franchise-page,
+body.gallery-page,
+body.government-schemes-page,
+body.membership-page,
+body.products-details-page,
+body.services-page {
+  --bam-forest: #174b35;
+  --bam-deep: #103b2a;
+  --bam-medium: #286448;
+  --bam-light: #eaf1eb;
+  --bam-gold: #d5a84b;
+  --bam-gold-light: #f2e5c3;
+  --bam-ivory: #f7f8f3;
+  --bam-text: #26352d;
+  --bam-muted: #68756d;
+  --bam-border: #e2e8e1;
+  --bam-shadow: 0 12px 35px rgba(16,59,42,.10);
+  color: var(--bam-text);
+  font-family: 'DM Sans', sans-serif;
+}
+body.about-page h1, body.about-page h2, body.about-page h3,
+body.agriculture-solutions-page h1, body.agriculture-solutions-page h2, body.agriculture-solutions-page h3,
+body.agro-consultancy-page h1, body.agro-consultancy-page h2, body.agro-consultancy-page h3,
+body.careers-page h1, body.careers-page h2, body.careers-page h3,
+body.contact-page h1, body.contact-page h2, body.contact-page h3,
+body.farmer-corner-page h1, body.farmer-corner-page h2, body.farmer-corner-page h3,
+body.franchise-page h1, body.franchise-page h2, body.franchise-page h3,
+body.gallery-page h1, body.gallery-page h2, body.gallery-page h3,
+body.government-schemes-page h1, body.government-schemes-page h2, body.government-schemes-page h3,
+body.membership-page h1, body.membership-page h2, body.membership-page h3,
+body.products-details-page h1, body.products-details-page h2, body.products-details-page h3,
+body.services-page h1, body.services-page h2, body.services-page h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Re-map each page's legacy palette instead of stacking a new theme. */
+body.about-page {--green:#174b35;--green-dark:#103b2a;--green-light:#eaf1eb;--gold:#d5a84b;--text:#26352d;--muted:#68756d;--light-bg:#f7f8f3;--border:#e2e8e1;}
+body.agriculture-solutions-page {--agri-green:#174b35;--agri-green-dark:#103b2a;--agri-green-deep:#0b291c;--agri-green-light:#eaf1eb;--agri-gold:#d5a84b;--agri-gold-light:#f2e5c3;--agri-text:#26352d;--agri-muted:#68756d;--agri-bg:#f7f8f3;--agri-border:#e2e8e1;}
+body.agro-consultancy-page {--ac-green-950:#0b291c;--ac-green-900:#103b2a;--ac-green-800:#174b35;--ac-green-700:#286448;--ac-green-600:#286448;--ac-green-500:#4f8062;--ac-lime:#d5a84b;--ac-lime-light:#f2e5c3;--ac-text:#26352d;--ac-text-light:#68756d;--ac-background:#f7f8f3;--ac-border:#e2e8e1;}
+body.careers-page {--career-green:#174b35;--career-green-dark:#103b2a;--career-green-deep:#0b291c;--career-green-light:#eaf1eb;--career-lime:#f2e5c3;--career-gold:#d5a84b;--career-ink:#26352d;--career-text:#526057;--career-muted:#68756d;--career-paper:#f7f8f3;--career-border:#e2e8e1;}
+body.contact-page {--contact-green:#174b35;--contact-green-dark:#103b2a;--contact-green-deep:#0b291c;--contact-green-light:#eaf1eb;--contact-yellow:#d5a84b;--contact-text:#26352d;--contact-muted:#68756d;--contact-border:#e2e8e1;}
+body.farmer-corner-page {--fc-green:#174b35;--fc-green-dark:#103b2a;--fc-green-light:#eaf1eb;--fc-gold:#d5a84b;--fc-text:#26352d;--fc-muted:#68756d;--fc-bg:#f7f8f3;--fc-border:#e2e8e1;}
+body.franchise-page {--fp-charcoal:#103b2a;--fp-charcoal-light:#174b35;--fp-terracotta:#d5a84b;--fp-terracotta-dark:#b98a32;--fp-copper:#f2e5c3;--fp-cream:#f7f8f3;--fp-cream-dark:#eaf1eb;--fp-white:#fff;--fp-text:#26352d;--fp-muted:#68756d;--fp-border:rgba(23,75,53,.14);}
+body.gallery-page {--gallery-green:#174b35;--gallery-dark:#103b2a;--gallery-deep:#0b291c;--gallery-light:#eaf1eb;--gallery-orange:#d5a84b;--gallery-text:#26352d;--gallery-muted:#68756d;--gallery-border:#e2e8e1;}
+body.government-schemes-page {--gs-primary:#174b35;--gs-primary-dark:#103b2a;--gs-primary-deep:#0b291c;--gs-secondary:#286448;--gs-accent:#d5a84b;--gs-bg:#f7f8f3;--gs-text:#26352d;--gs-muted:#68756d;--gs-border:#e2e8e1;}
+body.membership-page {--mg-dark:#0b291c;--mg-deep:#103b2a;--mg-green:#174b35;--mg-bright:#286448;--mg-gold:#d5a84b;--mg-gold-light:#f2e5c3;--mg-cream:#f7f8f3;--mg-text:#26352d;--mg-muted:#68756d;--mg-border:#e2e8e1;}
+body.products-details-page {--primary:#174b35;--primary-dark:#103b2a;--primary-light:#eaf1eb;--secondary:#d5a84b;--accent:#b98a32;--dark:#26352d;--text:#526057;--muted:#68756d;--light:#f7f8f3;--border:#e2e8e1;}
+body.services-page {--services-green:#174b35;--services-dark:#103b2a;--services-deep:#0b291c;--services-light:#eaf1eb;--services-lime:#d5a84b;--services-gold:#d5a84b;--services-text:#26352d;--services-muted:#68756d;--services-border:#e2e8e1;}
+
+/* Shared page canvas and keyboard-visible focus treatment. */
+body.about-page, body.agriculture-solutions-page, body.agro-consultancy-page,
+body.careers-page, body.contact-page, body.farmer-corner-page,
+body.franchise-page, body.gallery-page, body.government-schemes-page,
+body.membership-page, body.products-details-page, body.services-page {
+  accent-color: #174b35;
+}
+body.about-page a:focus-visible, body.agriculture-solutions-page a:focus-visible,
+body.agro-consultancy-page a:focus-visible, body.careers-page a:focus-visible,
+body.contact-page a:focus-visible, body.farmer-corner-page a:focus-visible,
+body.franchise-page a:focus-visible, body.gallery-page a:focus-visible,
+body.government-schemes-page a:focus-visible, body.membership-page a:focus-visible,
+body.products-details-page a:focus-visible, body.services-page a:focus-visible,
+body.about-page button:focus-visible, body.agriculture-solutions-page button:focus-visible,
+body.agro-consultancy-page button:focus-visible, body.careers-page button:focus-visible,
+body.contact-page button:focus-visible, body.farmer-corner-page button:focus-visible,
+body.franchise-page button:focus-visible, body.gallery-page button:focus-visible,
+body.government-schemes-page button:focus-visible, body.membership-page button:focus-visible,
+body.products-details-page button:focus-visible, body.services-page button:focus-visible {
+  outline: 3px solid #d5a84b;
+  outline-offset: 3px;
+}
