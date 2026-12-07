@@ -19,8 +19,11 @@
     const menuClose = $("#bamMenuClose");
     const menuOverlay = $("#bamMenuOverlay");
     const navigation = $("#bamNavigationDrawer");
+    const menuSearch = $("#bamMenuSearch");
+    let previousMenuFocus = null;
 
     function openMenu() {
+        previousMenuFocus = document.activeElement;
         if (!navigation) return;
 
         navigation.classList.add("active");
@@ -29,6 +32,7 @@
         navigation.setAttribute("aria-hidden", "false");
         menuToggle?.setAttribute("aria-expanded", "true");
         document.body.classList.add("menu-open");
+        menuSearch?.focus({ preventScroll: true });
     }
 
     function closeMenu() {
@@ -40,9 +44,12 @@
         navigation.setAttribute("aria-hidden", "true");
         menuToggle?.setAttribute("aria-expanded", "false");
         document.body.classList.remove("menu-open");
+        previousMenuFocus?.focus?.();
     }
 
-    menuToggle?.addEventListener("click", openMenu);
+    menuToggle?.addEventListener("click", () => {
+        navigation?.classList.contains("active") ? closeMenu() : openMenu();
+    });
     menuClose?.addEventListener("click", closeMenu);
     menuOverlay?.addEventListener("click", closeMenu);
 
@@ -52,15 +59,27 @@
     });
 
     // Menu search
-    const menuSearch = $("#bamMenuSearch");
-
     menuSearch?.addEventListener("input", () => {
         const searchText = menuSearch.value.trim().toLowerCase();
 
-        $$("#bamMainNavigation .nav-link").forEach(link => {
+        let visibleCount = 0;
+        $("#bamMainNavigation .nav-link").forEach(link => {
             const match = link.textContent.toLowerCase().includes(searchText);
-            link.style.display = match ? "" : "none";
+            link.hidden = !match;
+            if (match) visibleCount++;
         });
+        let empty = $("#bamMenuNoResults");
+        if (!empty) {
+            empty = document.createElement("p");
+            empty.id = "bamMenuNoResults";
+            empty.className = "bam-menu-no-results";
+            empty.setAttribute("role", "status");
+            navigation?.querySelector("nav")?.insertAdjacentElement("afterend", empty);
+        }
+        if (empty) {
+            empty.textContent = "No matching pages found.";
+            empty.hidden = !searchText || visibleCount > 0;
+        }
     });
 
     // ---------- CONTENT PANELS ----------
