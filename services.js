@@ -513,12 +513,12 @@ if (backToTopButton) {
 
 
 /* =====================================================
-   15. WHATSAPP FLOATING BUTTON COMPATIBILITY
+   15. FLOATING CONTACT ELEMENT STYLING
 ===================================================== */
 
 /*
-   Your HTML uses .floating-whatsapp
-   Your CSS uses .whatsapp-float
+   Existing markup uses .floating-whatsapp
+   The stylesheet uses .whatsapp-float
 
    Add both classes so the existing CSS can apply.
 */
