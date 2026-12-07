@@ -242,14 +242,29 @@
         }
     });
 
-    // Escape key closes menu, popup and lightbox
+    // Keep keyboard focus inside the navigation drawer while it is open.
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
             closeMenu();
-
-            if (popupOverlay && !popupOverlay.hidden) {
-                closePopup();
-            }
+            if (popupOverlay && !popupOverlay.hidden) closePopup();
+            return;
+        }
+        if (event.key !== "Tab" || !navigation?.classList.contains("active")) return;
+        const focusable = [...navigation.querySelectorAll(
+            'a[href]:not([hidden]),button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])'
+        )].filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+            event.preventDefault();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
         }
     });
 
