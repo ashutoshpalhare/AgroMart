@@ -634,7 +634,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             showAgriResult(
                 soilResult,
-                "Soil Details Recorded",
+                "Basic Soil pH Check",
                 message
             );
         });

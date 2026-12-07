@@ -65,3 +65,5 @@ body.bam-menu-open,body.menu-open{overflow:hidden}
 
 /* Replace temporary placeholder logo images with the project's local brand mark. */
 img[src*="placehold.co"][alt*="Bhosale Agro Mart Logo"],img[src*="placehold.co"][alt=""]{content:url("../images/bam-mark.svg");object-fit:contain;background:transparent}
+
+.bam-menu-no-results{margin:8px 4px;color:#718078;font-size:.88rem;text-align:center}.bam-main-navigation .nav-link:focus-visible,.bam-menu-close:focus-visible,.bam-menu-search input:focus-visible,.bam-drawer-contact-btn:focus-visible{outline:3px solid #d5b45b;outline-offset:3px}
