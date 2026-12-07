@@ -6,6 +6,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const search = document.getElementById("bamMenuSearch");
     const links = [...document.querySelectorAll("#bamMainNavigation .nav-link")];
     const navigation = document.getElementById("bamMainNavigation");
+    const headerActions = document.querySelector(".site-header .header-actions");
+    const desktopNav = document.createElement("nav");
+    desktopNav.className = "bam-desktop-navigation";
+    desktopNav.setAttribute("aria-label", "Primary navigation");
+    const desktopTargets = ["index.html", "about.html", "products-details.html", "services.html"];
+    desktopTargets.forEach(page => {
+        const source = links.find(link => link.dataset.page === page);
+        if (!source) return;
+        const item = document.createElement("a");
+        item.href = source.href;
+        item.textContent = source.querySelector("span")?.textContent.trim() || source.textContent.trim();
+        item.className = "bam-desktop-link";
+        item.dataset.page = page;
+        desktopNav.appendChild(item);
+    });
+    const contactSource = document.querySelector(".bam-drawer-contact-btn");
+    if (contactSource) {
+        const contactItem = document.createElement("a");
+        contactItem.href = contactSource.href;
+        contactItem.textContent = "Contact";
+        contactItem.className = "bam-desktop-link bam-desktop-contact";
+        desktopNav.appendChild(contactItem);
+    }
+    if (headerActions && desktopNav.children.length) {
+        headerActions.before(desktopNav);
+        const activePage = links.find(link => link.classList.contains("active"))?.dataset.page;
+        desktopNav.querySelectorAll(".bam-desktop-link").forEach(item => {
+            if (item.dataset.page === activePage) {
+                item.classList.add("active");
+                item.setAttribute("aria-current", "page");
+            }
+        });
+    }
     let previousFocus = null;
     let noResults = null;
 
