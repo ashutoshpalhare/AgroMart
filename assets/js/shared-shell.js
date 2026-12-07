@@ -31,9 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (headerActions && desktopNav.children.length) {
         headerActions.before(desktopNav);
-        const activePage = links.find(link => link.classList.contains("active"))?.dataset.page;
+        const currentPath = window.location.pathname.replace(/\\/$/, "/index.html");
         desktopNav.querySelectorAll(".bam-desktop-link").forEach(item => {
-            if (item.dataset.page === activePage) {
+            const itemPath = new URL(item.href, window.location.href).pathname.replace(/\\/$/, "/index.html");
+            if (itemPath === currentPath) {
                 item.classList.add("active");
                 item.setAttribute("aria-current", "page");
             }
