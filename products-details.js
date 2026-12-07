@@ -315,31 +315,7 @@
          * Country code included, without + sign.
          */
 
-        const WHATSAPP_NUMBER = "917720912812";
-
-        let lastFocusedElement = null;
-
-
-        /* ---------- WHATSAPP LINK ---------- */
-
-        const createWhatsAppLink = (productName) => {
-
-            const message =
-                `Hello Bhosale Agro Mart,%0A%0A` +
-                `I am interested in ${productName}. ` +
-                `Please share the price and details.%0A%0A` +
-                `Thank you.`;
-
-            return (
-                "https://wa.me/" +
-                WHATSAPP_NUMBER +
-                "?text=" +
-                encodeURIComponent(
-                    message.replace(/%0A/g, "\n")
-                )
-            );
-
-        };
+        const createWhatsAppLink = () => "#";
 
 
         /* ---------- OPEN PRODUCT POPUP ---------- */
@@ -418,13 +394,8 @@
 
             if (popupEnquiry) {
 
-                popupEnquiry.href =
-                    createWhatsAppLink(productName);
-
-                popupEnquiry.target = "_blank";
-
-                popupEnquiry.rel =
-                    "noopener noreferrer";
+                popupEnquiry.removeAttribute("href");
+                popupEnquiry.setAttribute("aria-disabled", "true");
 
             }
 
