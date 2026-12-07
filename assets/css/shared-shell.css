@@ -37,7 +37,7 @@
 .bam-drawer-footer p{margin:0;color:#718078;font-size:.88rem}
 .bam-drawer-contact-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;padding:12px 18px;border:1px solid #174b35;border-radius:999px;background:#174b35;color:#fff;text-decoration:none;font-size:.92rem;font-weight:700;transition:all .2s ease}
 .bam-drawer-contact-btn:hover{background:#103b2a;box-shadow:0 8px 20px rgba(16,59,42,.16)}
-body.bam-menu-open{overflow:hidden}
+body.bam-menu-open,body.menu-open{overflow:hidden}
 .site-footer{position:relative;width:100%;background:#103b2a;color:#fff}
 .site-footer .footer-main{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.15fr;gap:38px;width:min(1200px,calc(100% - 48px));margin:0 auto;padding:64px 0 48px}
 .site-footer .footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:13px;text-decoration:none}
