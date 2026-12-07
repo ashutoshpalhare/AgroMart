@@ -459,58 +459,7 @@ if (document.readyState === "complete") {
 window.setTimeout(hidePreloader, 4000);
 
 
-/* =====================================================
-   13. CURRENT YEAR
-===================================================== */
-
-const currentYearElement = document.getElementById("currentYear");
-
-if (currentYearElement) {
-
-    currentYearElement.textContent = new Date().getFullYear();
-
-}
-
-
-/* =====================================================
-   14. BACK TO TOP BUTTON
-===================================================== */
-
-const backToTopButton = document.getElementById("backToTop");
-
-if (backToTopButton) {
-
-    function updateBackToTopButton() {
-
-        if (window.scrollY > 350) {
-
-            backToTopButton.classList.add("show");
-
-        } else {
-
-            backToTopButton.classList.remove("show");
-
-        }
-
-    }
-
-    window.addEventListener("scroll", updateBackToTopButton, {
-        passive: true
-    });
-
-    updateBackToTopButton();
-
-    backToTopButton.addEventListener("click", function () {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-}
-
+/* Current year and back-to-top behaviour are handled by shared main.js. */
 
 /* =====================================================
    15. FLOATING CONTACT ELEMENT STYLING
