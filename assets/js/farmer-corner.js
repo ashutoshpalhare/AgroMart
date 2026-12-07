@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
     historyStack.push(currentView);
     renderView(view);
 
-    setTimeout(() => panel.focus(), 100);
+    panel.focus({ preventScroll: true });
   }
 
   function renderView(view) {
