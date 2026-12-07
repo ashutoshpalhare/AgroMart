@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
 /* Shared Bhosale Agro Mart site shell — homepage navigation language */
 .site-header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:82px;padding:12px clamp(20px,5vw,75px);background:rgba(255,255,255,.97);border-bottom:1px solid rgba(226,232,225,.85);box-shadow:0 4px 18px rgba(16,59,42,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .site-header .brand-logo{display:flex;align-items:center;gap:12px;min-width:0;flex-shrink:1;text-decoration:none}
