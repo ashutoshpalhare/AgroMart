@@ -382,13 +382,13 @@
             }
 
 
-            /* Disable the external enquiry link */
-
             if (popupEnquiry) {
-
-                popupEnquiry.removeAttribute("href");
-                popupEnquiry.setAttribute("aria-disabled", "true");
-
+                const message = "Namaste Bhosale Agro Mart, I am interested in " +
+                    productName + ". Please share current price, specifications and availability.";
+                popupEnquiry.href = "https://wa.me/917720912812?text=" + encodeURIComponent(message);
+                popupEnquiry.target = "_blank";
+                popupEnquiry.rel = "noopener noreferrer";
+                popupEnquiry.removeAttribute("aria-disabled");
             }
 
 
