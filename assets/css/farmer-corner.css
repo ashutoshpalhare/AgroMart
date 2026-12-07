@@ -2495,3 +2495,28 @@ iframe {
 .farmer-whatsapp:focus-visible { outline:3px solid var(--fc-gold); outline-offset:4px; }
 @media(max-width:768px) { .farmer-whatsapp { right:16px; bottom:82px; width:48px; height:48px; font-size:24px; } }
 @media(prefers-reduced-motion:reduce) { .farmer-whatsapp { transition:none; } }
+
+
+/* Use the shared AgroMart palette while retaining Farmer Corner layouts. */
+.farmer-corner-page {
+    --fc-green: var(--bam-forest);
+    --fc-green-dark: var(--bam-deep);
+    --fc-green-light: var(--bam-sage);
+    --fc-gold: var(--bam-gold);
+    --fc-text: var(--bam-ink);
+    --fc-muted: var(--bam-muted);
+    --fc-white: var(--bam-paper);
+    --fc-bg: var(--bam-ivory);
+    --fc-border: var(--bam-line);
+    --fc-shadow: var(--bam-shadow-md);
+    background: var(--bam-ivory);
+}
+.farmer-corner-page .farmer-hero h1,
+.farmer-corner-page .farmer-intro-content h2,
+.farmer-corner-page .section-heading h2,
+.farmer-corner-page .farmer-tip-card h3,
+.farmer-corner-page .crop-care-content h3,
+.farmer-corner-page .season-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -.025em;
+}
