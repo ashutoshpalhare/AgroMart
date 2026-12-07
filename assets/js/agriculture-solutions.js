@@ -20,71 +20,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const preloader = $("#agriPreloader");
 
-    window.addEventListener("load", function () {
-        if (preloader) {
-            preloader.classList.add("hidden");
-
-            setTimeout(function () {
-                preloader.style.display = "none";
-            }, 500);
-        }
-    });
-
-    // Fallback if page load event has already completed
-    if (document.readyState === "complete" && preloader) {
+    function hidePreloader() {
+        if (!preloader || preloader.classList.contains("hidden")) return;
         preloader.classList.add("hidden");
-        setTimeout(() => {
-            preloader.style.display = "none";
-        }, 500);
+        preloader.setAttribute("aria-hidden", "true");
     }
 
-    /* =====================================
-       2. MOBILE NAVIGATION
+    if (preloader) {
+        preloader.setAttribute("aria-hidden", "false");
+
+        if (document.readyState === "complete") {
+            hidePreloader();
+        } else {
+            window.addEventListener("load", hidePreloader, { once: true });
+        }
+    }
+
+    /* ======================    /* =====================================
+       2. SHARED NAVIGATION
+       The common shell in shared-shell.js owns
+       the header, drawer, focus and Escape behavior.
     ===================================== */
-
-    const menuToggle = $("#menuToggle");
-    const mainNavigation = $("#mainNavigation");
-
-    function closeMobileMenu() {
-        if (!menuToggle || !mainNavigation) return;
-
-        menuToggle.classList.remove("active");
-        mainNavigation.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-    }
-
-    if (menuToggle && mainNavigation) {
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.addEventListener("click", function () {
-            const isOpen = mainNavigation.classList.toggle("active");
-
-            menuToggle.classList.toggle("active", isOpen);
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        $$("#mainNavigation a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                closeMobileMenu();
-            });
-        });
-
-        document.addEventListener("click", function (event) {
-            const clickedInsideMenu =
-                mainNavigation.contains(event.target) ||
-                menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu) {
-                closeMobileMenu();
-            }
-        });
-
-        window.addEventListener("resize", function () {
-            if (window.innerWidth > 850) {
-                closeMobileMenu();
-            }
-        });
-    }
 
     /* =====================================
        3. MORE DROPDOWN
