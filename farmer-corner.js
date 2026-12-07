@@ -782,39 +782,3 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Bhosale Agro Mart Farmer Corner loaded successfully.");
 
 });
-/* =========================================
-   BACK TO TOP BUTTON
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const backToTopBtn = document.getElementById("backToTop");
-
-    if (!backToTopBtn) return;
-
-    // Button click karne par page top par jayega
-    backToTopBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
-
-    // Scroll ke hisaab se button show/hide
-    function toggleBackToTop() {
-        if (window.scrollY > 300) {
-            backToTopBtn.classList.add("show");
-        } else {
-            backToTopBtn.classList.remove("show");
-        }
-    }
-
-    window.addEventListener("scroll", toggleBackToTop, {
-        passive: true
-    });
-
-    toggleBackToTop();
-
-});
