@@ -901,20 +901,97 @@
     const $ = (selector, parent = document) =>
         parent.querySelector(selector);
 
-    // ---------- AGRO ASSISTANT DISABLED ----------
+    // ---------- AGRO ASSISTANT ----------
 
-    [
-        "#agroAssistant",
-        "#assistantToggle",
-        "#assistantWindow"
-    ].forEach(selector => {
-        const element = $(selector);
+    const assistant = $("#agroAssistant");
+    const assistantToggle = $("#assistantToggle");
+    const assistantWindow = $("#assistantWindow");
+    const assistantClose = $("#assistantClose");
+    const assistantMessages = $("#assistantMessages");
 
-        if (element) {
-            element.hidden = true;
-            element.style.display = "none";
+    function setAssistantOpen(isOpen) {
+        if (!assistantWindow || !assistantToggle) return;
+        assistantWindow.hidden = !isOpen;
+        assistantWindow.classList.toggle("active", isOpen);
+        assistantToggle.setAttribute("aria-expanded", String(isOpen));
+        assistantToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close Agro Assistant" : "Open Agro Assistant"
+        );
+        if (isOpen) assistantClose?.focus();
+        else assistantToggle.focus();
+    }
+
+    function addAssistantMessage(message, isUser = false, action = null) {
+        if (!assistantMessages) return;
+        const bubble = document.createElement("div");
+        bubble.className = isUser ? "assistant-user-message" : "assistant-message";
+        const text = document.createElement("p");
+        text.textContent = message;
+        bubble.append(text);
+
+        if (action) {
+            const actionButton = document.createElement("button");
+            actionButton.type = "button";
+            actionButton.className = "assistant-action";
+            actionButton.textContent = action.label;
+            actionButton.addEventListener("click", () => {
+                setAssistantOpen(false);
+                if (action.type === "panel") window.BAM?.openPanel(action.target);
+                if (action.type === "popup") window.BAM?.openPopup(action.target);
+                if (action.type === "page") window.location.href = action.target;
+            });
+            bubble.append(actionButton);
+        }
+
+        assistantMessages.append(bubble);
+        assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    const assistantTopics = {
+        products: {
+            prompt: "Products",
+            reply: "Explore agricultural product categories and product information.",
+            action: { label: "Explore products", type: "panel", target: "productsPanel" }
+        },
+        services: {
+            prompt: "Services",
+            reply: "Find the services and practical support offered by Bhosale Agro Mart.",
+            action: { label: "Explore services", type: "page", target: "pages/services.html" }
+        },
+        consultancy: {
+            prompt: "Consultancy",
+            reply: "Need guidance for your farm? Explore our agro consultancy information.",
+            action: { label: "Explore consultancy", type: "panel", target: "consultancyPanel" }
+        },
+        contact: {
+            prompt: "Contact",
+            reply: "Send an enquiry to the Bhosale Agro Mart team. Your details will open as a WhatsApp draft for you to review and send.",
+            action: { label: "Make an enquiry", type: "popup", target: "enquiryPopup" }
+        }
+    };
+
+    assistantToggle?.addEventListener("click", () => {
+        setAssistantOpen(assistantWindow?.hidden ?? true);
+    });
+    assistantClose?.addEventListener("click", () => setAssistantOpen(false));
+
+    assistant?.addEventListener("click", event => {
+        const question = event.target.closest("[data-assistant-question]");
+        if (!question) return;
+        const topic = assistantTopics[question.dataset.assistantQuestion];
+        if (!topic) return;
+        addAssistantMessage(topic.prompt, true);
+        addAssistantMessage(topic.reply, false, topic.action);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && assistantWindow && !assistantWindow.hidden) {
+            setAssistantOpen(false);
         }
     });
+
+    // Keep the empty notification centre out of the interface until real updates exist.
 
     // ---------- NOTIFICATION BELL DISABLED ----------
 
