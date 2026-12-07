@@ -324,20 +324,31 @@
         changeHeroSlide(-1);
     });
 
-    // Automatic hero slider
-    let heroTimer = setInterval(() => {
-        changeHeroSlide(1);
-    }, 6000);
+    // Automatic movement is disabled for visitors who request reduced motion.
+    const prefersReducedMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)"
+    ).matches ?? false;
 
-    // Pause automatic slider when user interacts
+    let heroTimer = prefersReducedMotion
+        ? null
+        : window.setInterval(() => changeHeroSlide(1), 6000);
+
+    // Manual navigation gives control back to the visitor and pauses autoplay.
     [$("#heroNext"), $("#heroPrev")].forEach(button => {
         button?.addEventListener("click", () => {
-            clearInterval(heroTimer);
-
-            heroTimer = setInterval(() => {
-                changeHeroSlide(1);
-            }, 6000);
+            if (heroTimer !== null) {
+                window.clearInterval(heroTimer);
+                heroTimer = null;
+            }
         });
+    });
+
+    // Avoid background animation while the page is not visible.
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && heroTimer !== null) {
+            window.clearInterval(heroTimer);
+            heroTimer = null;
+        }
     });
 
     // ---------- TESTIMONIAL / CONTENT SLIDER ----------
