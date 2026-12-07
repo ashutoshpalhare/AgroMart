@@ -7,8 +7,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form.reportValidity()) return;
 
-    window.alert(
-      "Your details are valid, but career application submission is not connected yet. No application has been sent."
-    );
+    if (window.BAMWhatsApp) {
+      window.BAMWhatsApp.openForm(form, "Career enquiry");
+    } else {
+      window.alert("WhatsApp enquiry helper could not be loaded. No information has been sent.");
+    }
   });
 });
