@@ -9,8 +9,8 @@ AgroMart/
 ├── index.html              # Homepage / GitHub Pages entry point
 ├── pages/                  # Remaining website pages
 ├── assets/
-│   ├── css/                # Page stylesheets and shared styles
-│   └── js/                 # Page scripts and shared scripts
+│   ├── css/                # Page stylesheets + shared-shell.css
+│   └── js/                 # Page scripts + shared-shell.js
 └── README.md
 ```
 
