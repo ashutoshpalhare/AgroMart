@@ -239,3 +239,22 @@ body[class*="-page"] :where(.section-title,.section-heading) p { color:var(--bam
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
 }
+
+
+/* Desktop navigation is progressively enhanced from the drawer links. */
+.bam-desktop-navigation { display:none; }
+@media(min-width:1100px) {
+  .site-header { gap:clamp(16px,2vw,30px); }
+  .bam-desktop-navigation { display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,22px);margin-left:auto; }
+  .bam-desktop-link { position:relative;display:inline-flex;align-items:center;min-height:42px;color:var(--bam-ink);font-size:.86rem;font-weight:700;white-space:nowrap;transition:color .2s; }
+  .bam-desktop-link:after { position:absolute;right:0;bottom:3px;left:0;height:2px;border-radius:4px;background:var(--bam-gold);content:"";transform:scaleX(0);transform-origin:left;transition:transform .2s; }
+  .bam-desktop-link:hover,.bam-desktop-link.active { color:var(--bam-forest); }
+  .bam-desktop-link:hover:after,.bam-desktop-link.active:after { transform:scaleX(1); }
+  .bam-desktop-link.bam-desktop-contact { padding:0 15px;border:1px solid var(--bam-line);border-radius:999px;background:var(--bam-sage); }
+  .bam-desktop-link.bam-desktop-contact:after { display:none; }
+  .site-header .header-actions { margin-left:0; }
+}
+@media(min-width:1100px) and (max-width:1240px) {
+  .bam-desktop-navigation { gap:10px; }
+  .bam-desktop-link { font-size:.79rem; }
+}
