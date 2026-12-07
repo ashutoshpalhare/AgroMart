@@ -583,8 +583,8 @@
         <button type="button" class="agri-modal-close" data-close-modal aria-label="Close">×</button>
 
         <span class="agri-modal-icon">🌱</span>
-        <h2 id="cropRecommendationTitle">Crop Recommendation</h2>
-        <p>Enter basic farm details to explore suitable crop options.</p>
+        <h2 id="cropRecommendationTitle">Crop Planning Note</h2>
+        <p>Enter basic farm details to prepare a planning note. This tool does not use live local conditions or generate agronomic crop recommendations.</p>
 
         <form id="cropRecommendationForm">
 
@@ -612,7 +612,7 @@
             <label for="cropArea">Farm Area (Acres)</label>
             <input id="cropArea" name="area" type="number" min="0.1" step="0.1" placeholder="e.g. 2" required>
 
-            <button type="submit" class="agri-primary-btn">Get Crop Suggestions</button>
+            <button type="submit" class="agri-primary-btn">Prepare Planning Note</button>
 
             <div id="cropRecommendationResult" class="agri-form-result" aria-live="polite"></div>
 
@@ -793,7 +793,7 @@
             <label for="fertilizerNotes">Available Soil Test Information</label>
             <textarea id="fertilizerNotes" name="notes" rows="3" placeholder="Enter soil test details if available"></textarea>
 
-            <button type="submit" class="agri-primary-btn">View Nutrient Information</button>
+            <button type="submit" class="agri-primary-btn">Prepare Fertilizer Planning Note</button>
 
             <div id="fertilizerResult" class="agri-form-result" aria-live="polite"></div>
 
@@ -864,7 +864,7 @@
             <label for="plannerDate">Planned Date</label>
             <input id="plannerDate" type="date" required>
 
-            <button type="submit" class="agri-primary-btn">Add to Planner</button>
+            <button type="submit" class="agri-primary-btn">Add to Session Planner</button>
             <div id="cropPlannerResult" class="agri-form-result" aria-live="polite"></div>
         </form>
 
@@ -882,7 +882,7 @@
         <button type="button" class="agri-modal-close" data-close-modal aria-label="Close">×</button>
         <span class="agri-modal-icon">📊</span>
         <h2 id="farmDashboardTitle">Farm Dashboard</h2>
-        <p>Save basic farm details and review your farm profile.</p>
+        <p>Preview a temporary farm profile. Details are not stored after you leave or refresh this page.</p>
 
         <form id="farmDashboardForm">
             <label for="dashboardFarmer">Farmer Name</label>
@@ -897,7 +897,7 @@
             <label for="dashboardCrop">Main Crop</label>
             <input id="dashboardCrop" type="text" placeholder="Main crop">
 
-            <button type="submit" class="agri-primary-btn">Save Farm Profile</button>
+            <button type="submit" class="agri-primary-btn">Preview Farm Profile</button>
             <div id="farmDashboardResult" class="agri-form-result" aria-live="polite"></div>
         </form>
     </div>
@@ -913,7 +913,7 @@
         <button type="button" class="agri-modal-close" data-close-modal aria-label="Close">×</button>
         <span class="agri-modal-icon">💰</span>
         <h2 id="farmProfitTitle">Farm Profit Calculator</h2>
-        <p>Estimate income, expenses and possible profit.</p>
+        <p>Estimate income against the expenses you enter. This is not a full farm cost or profit forecast.</p>
 
         <form id="farmProfitForm">
             <label for="profitIncome">Expected Income (₹)</label>
@@ -943,7 +943,7 @@
     <div class="agri-modal-content">
         <button type="button" class="agri-modal-close" data-close-modal aria-label="Close">×</button>
         <span class="agri-modal-icon">⛅</span>
-        <h2 id="weatherTitle">Weather Information</h2>
+        <h2 id="weatherTitle">Weather Notes</h2>
         <p>Enter your location to prepare a local weather note.</p>
 
         <form id="weatherForm">
@@ -960,7 +960,7 @@
                 <option value="Other">Other / Not sure</option>
             </select>
 
-            <button type="submit" class="agri-primary-btn">Save Weather Note</button>
+            <button type="submit" class="agri-primary-btn">Show Weather Note</button>
             <div id="weatherResult" class="agri-form-result" aria-live="polite"></div>
         </form>
 
