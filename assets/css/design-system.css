@@ -314,3 +314,38 @@ body[class*="-page"] :where(.section-title,.section-heading) p { color:var(--bam
 @media(prefers-reduced-motion:reduce) {
   .assistant-window,#assistantToggle { transition:none!important; }
 }
+
+
+/* Homepage section refinements */
+.quick-navigation-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.testimonial-section {
+  padding:clamp(64px,8vw,100px) max(20px,calc((100vw - var(--bam-content))/2));
+  background:linear-gradient(180deg,#edf3ed 0%,#f7f8f3 100%);
+}
+.testimonial-container {
+  display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);
+  width:min(100%,1000px);margin:0 auto;
+}
+#testimonialContent {
+  flex:1;width:auto;max-width:820px;margin:0;padding:clamp(26px,4vw,44px);
+  border:1px solid var(--bam-line);border-radius:var(--bam-radius-xl);
+  background:#fff;box-shadow:var(--bam-shadow-md);
+}
+#testimonialContent>i { display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:16px;border-radius:15px;background:var(--bam-sage);color:var(--bam-forest);font-size:1.1rem; }
+#testimonialContent p { max-width:640px;margin:0 auto 16px;color:var(--bam-ink);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.8; }
+#testimonialContent strong { color:var(--bam-forest);font-size:.88rem;letter-spacing:.04em; }
+#testimonialPrev,#testimonialNext { flex:0 0 44px;width:44px;height:44px;margin:0;border:0;background:var(--bam-forest); }
+#testimonialPrev:hover,#testimonialNext:hover { background:var(--bam-gold);color:var(--bam-deep); }
+.announcement-bar { min-height:36px;padding-block:6px;background:var(--bam-deep);font-size:.78rem; }
+.announcement-bar button { width:30px;height:30px;border-radius:50%;font-size:1.2rem; }
+@media(max-width:900px) {
+  .quick-navigation-grid,.why-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .testimonial-container { gap:10px; }
+}
+@media(max-width:640px) {
+  .quick-navigation-grid,.why-cards { grid-template-columns:1fr; }
+  .testimonial-section { padding:58px 18px; }
+  .testimonial-container { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+  #testimonialContent { grid-column:1/-1;grid-row:1;padding:25px 20px; }
+  #testimonialPrev,#testimonialNext { justify-self:center; }
+}
