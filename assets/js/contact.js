@@ -8,15 +8,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form.reportValidity()) return;
 
-    if (status) {
-      status.textContent =
-        "Your details are valid, but enquiry submission is not connected yet. No message has been sent.";
+    if (window.BAMWhatsApp) {
+      window.BAMWhatsApp.openForm(form, "Website contact enquiry");
+    } else if (status) {
+      status.textContent = "WhatsApp enquiry helper could not be loaded. No information has been sent.";
       status.setAttribute("role", "status");
-      status.setAttribute("aria-live", "polite");
-    } else {
-      window.alert(
-        "Your details are valid, but enquiry submission is not connected yet. No message has been sent."
-      );
     }
   });
 });

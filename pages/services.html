@@ -29,15 +29,18 @@
 
   <!-- EXISTING WEBSITE CSS -->
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
 
   <!-- SERVICES PAGE CSS -->
 
-  <link rel="stylesheet" href="services.css">
+  <link rel="stylesheet" href="../assets/css/services.css">
 
+<link rel="stylesheet" href="../assets/css/shared-shell.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<body>
+<body class="services-page">
+<header class="site-header" id="siteHeader"><a href="../index.html" class="brand-logo" aria-label="Bhosale Agro Mart Home"><img src="../assets/images/bam-mark.svg" alt="Bhosale Agro Mart Logo"><span class="brand-text"><strong>Bhosale Agro Mart</strong><small>GROWING TOGETHER</small></span></a><div class="header-actions"><a class="header-contact-btn" href="contact.html"><i class="fa-solid fa-paper-plane"></i><span>Enquire Now</span></a><button class="menu-toggle" id="bamMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="bamNavigationDrawer"><span></span><span></span><span></span></button></div></header>
+<div class="bam-menu-overlay" id="bamMenuOverlay"></div><aside class="bam-navigation-drawer" id="bamNavigationDrawer" aria-label="Main navigation" aria-hidden="true"><div class="bam-drawer-header"><div class="bam-drawer-brand"><img src="../assets/images/bam-mark.svg" alt=""><div><strong>Bhosale Agro Mart</strong><span>Growing Together</span></div></div><button class="bam-menu-close" id="bamMenuClose" type="button" aria-label="Close navigation menu">&times;</button></div><div class="bam-menu-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="bamMenuSearch" placeholder="Search menu..." aria-label="Search navigation menu"></div><nav class="bam-main-navigation" id="bamMainNavigation"><a href="../index.html" class="nav-link" data-page="index.html"><i class="fa-solid fa-house"></i><span>Home</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="about.html" class="nav-link" data-page="about.html"><i class="fa-solid fa-building"></i><span>About Us</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="agriculture-solutions.html" class="nav-link" data-page="agriculture-solutions.html"><i class="fa-solid fa-seedling"></i><span>Agriculture Solutions</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="agro-consultancy.html" class="nav-link" data-page="agro-consultancy.html"><i class="fa-solid fa-user-tie"></i><span>Agro Consultancy</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="careers.html" class="nav-link" data-page="careers.html"><i class="fa-solid fa-briefcase"></i><span>Careers</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="farmer-corner.html" class="nav-link" data-page="farmer-corner.html"><i class="fa-solid fa-wheat-awn"></i><span>Farmer Corner</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="franchise.html" class="nav-link" data-page="franchise.html"><i class="fa-solid fa-handshake"></i><span>Franchise</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="gallery.html" class="nav-link" data-page="gallery.html"><i class="fa-solid fa-images"></i><span>Gallery</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="government-schemes.html" class="nav-link" data-page="government-schemes.html"><i class="fa-solid fa-landmark"></i><span>Government Schemes</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="membership.html" class="nav-link" data-page="membership.html"><i class="fa-solid fa-id-card"></i><span>Membership</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="products-details.html" class="nav-link" data-page="products-details.html"><i class="fa-solid fa-box-open"></i><span>Products Details</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a><a href="services.html" class="nav-link" data-page="services.html"><i class="fa-solid fa-gears"></i><span>Services</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></nav><div class="bam-drawer-footer"><p>Need assistance with agriculture?</p><a class="bam-drawer-contact-btn" href="contact.html">Contact Us <i class="fa-solid fa-arrow-right"></i></a></div></aside>
 
   <!-- =========================================
        PRELOADER
@@ -97,174 +100,7 @@
        MAIN HEADER
   ========================================== -->
 
-  <header class="main-header" id="mainHeader">
-
-    <div class="container header-inner">
-
-      <!-- BRAND -->
-
-      <a href="index.html" class="brand-logo">
-
-        <span class="logo-icon">B</span>
-
-        <span class="logo-text">
-
-          <strong>Bhosale Agro Mart</strong>
-
-          <small>Making Farm Better</small>
-
-        </span>
-
-      </a>
-
-
-      <!-- MOBILE MENU BUTTON -->
-
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-        aria-controls="navigation"
-      >
-
-        <span></span>
-        <span></span>
-        <span></span>
-
-      </button>
-
-
-      <!-- MAIN NAVIGATION -->
-
-      <nav class="navigation" id="navigation">
-
-        <ul class="nav-list">
-
-          <li>
-            <a href="index.html">Home</a>
-          </li>
-
-          <li>
-            <a href="about.html">About</a>
-          </li>
-
-          <!-- PRODUCTS -->
-
-          <li class="nav-dropdown">
-
-            <a href="products-details.html" class="dropdown-toggle">
-              Products
-            </a>
-
-            <ul class="dropdown-menu">
-
-              <li>
-                <a href="products-details.html">
-                  All Products
-                </a>
-              </li>
-
-              <li>
-                <a href="products-details.html#irrigation">
-                  Irrigation Products
-                </a>
-              </li>
-
-              <li>
-                <a href="products-details.html#pipes">
-                  Pipes & Fittings
-                </a>
-              </li>
-
-            </ul>
-
-          </li>
-
-
-          <!-- SERVICES -->
-
-          <li class="nav-dropdown">
-
-            <a
-              href="services.html"
-              class="dropdown-toggle active"
-              aria-current="page"
-            >
-              Services
-            </a>
-
-            <ul class="dropdown-menu">
-
-              <li>
-                <a href="agro-consultancy.html">
-                  Agriculture Consultancy
-                </a>
-              </li>
-
-              <li>
-                <a href="agriculture-solutions.html">
-                  Agriculture Solutions
-                </a>
-              </li>
-
-              <li>
-                <a href="government-schemes.html">
-                  Government Schemes
-                </a>
-              </li>
-
-            </ul>
-
-          </li>
-
-
-          <li>
-            <a href="farmer-corner.html">
-              Farmer Corner
-            </a>
-          </li>
-
-          <li>
-            <a href="gallery.html">
-              Gallery
-            </a>
-          </li>
-
-          <li>
-            <a href="careers.html">
-              Careers
-            </a>
-          </li>
-
-          <li>
-            <a href="contact.html">
-              Contact
-            </a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-      <!-- LANGUAGE BUTTON -->
-
-      <button
-        class="language-toggle"
-        id="languageToggle"
-        type="button"
-        aria-label="Change language"
-      >
-
-        <span id="languageLabel">मराठी</span>
-
-      </button>
-
-    </div>
-
-  </header>
+  
 
 
   <!-- NEXT PART CONTINUES HERE -->
@@ -1169,150 +1005,7 @@
          WEBSITE FOOTER
     ========================================== -->
 
-    <footer class="main-footer">
-
-      <div class="container">
-
-        <div class="footer-grid">
-
-
-          <!-- BRAND -->
-
-          <div class="footer-about">
-
-            <a href="index.html" class="footer-brand">
-
-              <span class="footer-logo">B</span>
-
-              <span>
-                <strong>Bhosale Agro Mart</strong>
-                <small>Making Farm Better</small>
-              </span>
-
-            </a>
-
-            <p>
-              Bhosale Agro Mart brings together agricultural
-              products, services and useful farming information
-              to support farmers and agricultural businesses.
-            </p>
-
-          </div>
-
-
-          <!-- QUICK LINKS -->
-
-          <div class="footer-links">
-
-            <h3>Quick Links</h3>
-
-            <ul>
-              <li><a href="index.html">Home</a></li>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="products-details.html">Our Products</a></li>
-              <li><a href="services.html">Our Services</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-            </ul>
-
-          </div>
-
-
-          <!-- SERVICE LINKS -->
-
-          <div class="footer-links">
-
-            <h3>Our Services</h3>
-
-            <ul>
-              <li>
-                <a href="agro-consultancy.html">
-                  Agriculture Consultancy
-                </a>
-              </li>
-
-              <li>
-                <a href="agriculture-solutions.html">
-                  Irrigation Solutions
-                </a>
-              </li>
-
-              <li>
-                <a href="agriculture-solutions.html">
-                  Protected Cultivation
-                </a>
-              </li>
-
-              <li>
-                <a href="government-schemes.html">
-                  Government Schemes
-                </a>
-              </li>
-
-              <li>
-                <a href="farmer-corner.html">
-                  Farmer Corner
-                </a>
-              </li>
-            </ul>
-
-          </div>
-
-
-          <!-- CONTACT -->
-
-          <div class="footer-contact">
-
-            <h3>Contact Information</h3>
-
-            <p>
-              <span>📞</span>
-              
-                +91 7720 912 812
-              
-            </p>
-
-            <p>
-              <span>✉️</span>
-              
-                info@bhosaleagromart.in
-              
-            </p>
-
-            <p>
-              <span>🌐</span>
-              
-                www.bhosaleagromart.in
-              
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- COPYRIGHT -->
-
-        <div class="footer-bottom">
-
-          <div class="footer-bottom-inner">
-
-            <p>
-              © <span id="currentYear">2026</span>
-              Bhosale Agro Mart. All Rights Reserved.
-            </p>
-
-            <p>
-              Making Farm Better 🌱
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </footer>
+    <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img class="footer-logo" src="../assets/images/bam-mark.svg" alt="Bhosale Agro Mart Logo"><h3>Bhosale Agro Mart</h3><p>Empowering agriculture through products, services, knowledge and modern farming solutions. Growing together with farmers and agricultural communities.</p></div><div class="footer-links"><h4>Quick Links</h4><a href="../index.html">Home</a><a href="about.html">About Us</a><a href="agriculture-solutions.html">Agriculture Solutions</a><a href="agro-consultancy.html">Agro Consultancy</a><a href="services.html">Services</a><a href="products-details.html">Products Details</a></div><div class="footer-links"><h4>Explore More</h4><a href="farmer-corner.html">Farmer Corner</a><a href="government-schemes.html">Government Schemes</a><a href="membership.html">Membership</a><a href="franchise.html">Franchise</a><a href="careers.html">Careers</a><a href="gallery.html">Gallery</a></div><div class="footer-contact"><h4>Get In Touch</h4><p>For product information, agricultural services, membership and business enquiries, connect with our team.</p><a class="footer-enquiry-btn" href="contact.html">Contact Bhosale Agro Mart <i class="fa-solid fa-arrow-right"></i></a></div></div><div class="footer-bottom"><p>&copy; <span class="bam-current-year"></span> Bhosale Agro Mart. All Rights Reserved.</p><a href="../index.html">Back to Home <i class="fa-solid fa-arrow-up"></i></a></div></footer>
 
 
     <!-- FLOATING WHATSAPP BUTTON -->
@@ -1338,9 +1031,10 @@
          JAVASCRIPT FILE CONNECTIONS
     ========================================== -->
 
-    <script src="services.js" defer></script>
+    <script src="../assets/js/services.js" defer></script>
 
-    <script src="main.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/shared-shell.js" defer></script>
 </body>
 </html>
 

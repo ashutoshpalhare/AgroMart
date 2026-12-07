@@ -15,12 +15,15 @@
 
     // ---------- MENU SYSTEM ----------
 
-    const menuToggle = $("#menuToggle");
-    const menuClose = $("#menuClose");
-    const menuOverlay = $("#menuOverlay");
-    const navigation = $("#mainNavigation");
+    const menuToggle = $("#bamMenuToggle");
+    const menuClose = $("#bamMenuClose");
+    const menuOverlay = $("#bamMenuOverlay");
+    const navigation = $("#bamNavigationDrawer");
+    const menuSearch = $("#bamMenuSearch");
+    let previousMenuFocus = null;
 
     function openMenu() {
+        previousMenuFocus = document.activeElement;
         if (!navigation) return;
 
         navigation.classList.add("active");
@@ -29,6 +32,7 @@
         navigation.setAttribute("aria-hidden", "false");
         menuToggle?.setAttribute("aria-expanded", "true");
         document.body.classList.add("menu-open");
+        menuSearch?.focus({ preventScroll: true });
     }
 
     function closeMenu() {
@@ -40,27 +44,42 @@
         navigation.setAttribute("aria-hidden", "true");
         menuToggle?.setAttribute("aria-expanded", "false");
         document.body.classList.remove("menu-open");
+        previousMenuFocus?.focus?.();
     }
 
-    menuToggle?.addEventListener("click", openMenu);
+    menuToggle?.addEventListener("click", () => {
+        navigation?.classList.contains("active") ? closeMenu() : openMenu();
+    });
     menuClose?.addEventListener("click", closeMenu);
     menuOverlay?.addEventListener("click", closeMenu);
 
     // Close menu after clicking a navigation link
-    $$("#mainNavigationLinks a").forEach(link => {
+    $$("#bamMainNavigation a").forEach(link => {
         link.addEventListener("click", closeMenu);
     });
 
     // Menu search
-    const menuSearch = $("#menuSearch");
-
     menuSearch?.addEventListener("input", () => {
         const searchText = menuSearch.value.trim().toLowerCase();
 
-        $$("#mainNavigationLinks .nav-link").forEach(link => {
+        let visibleCount = 0;
+        $("#bamMainNavigation .nav-link").forEach(link => {
             const match = link.textContent.toLowerCase().includes(searchText);
-            link.style.display = match ? "" : "none";
+            link.hidden = !match;
+            if (match) visibleCount++;
         });
+        let empty = $("#bamMenuNoResults");
+        if (!empty) {
+            empty = document.createElement("p");
+            empty.id = "bamMenuNoResults";
+            empty.className = "bam-menu-no-results";
+            empty.setAttribute("role", "status");
+            navigation?.querySelector("nav")?.insertAdjacentElement("afterend", empty);
+        }
+        if (empty) {
+            empty.textContent = "No matching pages found.";
+            empty.hidden = !searchText || visibleCount > 0;
+        }
     });
 
     // ---------- CONTENT PANELS ----------
@@ -223,14 +242,29 @@
         }
     });
 
-    // Escape key closes menu, popup and lightbox
+    // Keep keyboard focus inside the navigation drawer while it is open.
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
             closeMenu();
-
-            if (popupOverlay && !popupOverlay.hidden) {
-                closePopup();
-            }
+            if (popupOverlay && !popupOverlay.hidden) closePopup();
+            return;
+        }
+        if (event.key !== "Tab" || !navigation?.classList.contains("active")) return;
+        const focusable = [...navigation.querySelectorAll(
+            'a[href]:not([hidden]),button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])'
+        )].filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+            event.preventDefault();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
         }
     });
 
@@ -827,52 +861,25 @@
 
     // ---------- FORM HANDLING ----------
 
-    /*
-      No backend is connected in this HTML.
-      These forms will validate and prepare the data,
-      but will NOT falsely claim that a message was sent.
-    */
-
-    function handleForm(formId, statusId, message) {
+    function handleForm(formId, title) {
         const form = document.getElementById(formId);
-        const status = document.getElementById(statusId);
-
-        if (!form || !status) return;
+        if (!form) return;
 
         form.addEventListener("submit", event => {
             event.preventDefault();
-
             if (!form.reportValidity()) return;
-
-            const formData = new FormData(form);
-            const details = Object.fromEntries(formData.entries());
-
-            console.log("Form details prepared:", formId, details);
-
-            status.textContent = message;
-            status.setAttribute("role", "status");
-
-            status.style.color = "#286448";
+            if (window.BAMWhatsApp) {
+                window.BAMWhatsApp.openForm(form, title);
+            } else {
+                const status = form.querySelector(".form-status");
+                if (status) status.textContent = "WhatsApp enquiry helper unavailable. No information has been sent.";
+            }
         });
     }
 
-    handleForm(
-        "enquiryForm",
-        "enquiryFormStatus",
-        "Your details are validated. Please connect a form service or backend to send this enquiry."
-    );
-
-    handleForm(
-        "franchiseForm",
-        "franchiseFormStatus",
-        "Your details are validated. Please connect a form service or backend to send this request."
-    );
-
-    handleForm(
-        "membershipForm",
-        "membershipFormStatus",
-        "Your details are validated. Please connect a form service or backend to complete registration."
-    );
+    handleForm("enquiryForm", "General website enquiry");
+    handleForm("franchiseForm", "Franchise enquiry");
+    handleForm("membershipForm", "Membership enquiry");
 
     // ---------- FOOTER YEAR ----------
 

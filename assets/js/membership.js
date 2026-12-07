@@ -153,8 +153,11 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
 
-            /* No external submission service is configured. Do not imply that the enquiry was sent. */
-            alert("Your details are valid, but membership submission is not configured yet. No information has been sent.");
+            if (window.BAMWhatsApp) {
+                window.BAMWhatsApp.openForm(registrationForm, "Membership enquiry");
+            } else {
+                alert("WhatsApp enquiry helper could not be loaded. No information has been sent.");
+            }
 
         });
 

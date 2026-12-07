@@ -1194,9 +1194,32 @@ app.getSchemeData = function (schemeId) {
         }
 
         if (officialLink) {
-            officialLink.removeAttribute("href");
-            officialLink.hidden = true;
-            officialLink.setAttribute("aria-disabled", "true");
+            const officialPortals = {
+                "pm-kisan": "https://pmkisan.gov.in/",
+                "pmfby": "https://pmfby.gov.in/",
+                "kcc": "https://www.myscheme.gov.in/",
+                "pmksy": "https://pmksy.gov.in/",
+                "aif": "https://agriinfra.dac.gov.in/",
+                "mahadbt": "https://mahadbt.maharashtra.gov.in/Farmer/",
+                "soil-health-card": "https://soilhealth.dac.gov.in/",
+                "enam": "https://enam.gov.in/web/",
+                "agriculture-mechanization": "https://agrimachinery.nic.in/",
+                "pm-kusum": "https://pmkusum.mnre.gov.in/",
+                "nmsa": "https://www.myscheme.gov.in/",
+                "rkv y": "https://www.myscheme.gov.in/"
+            };
+            const portalUrl = officialPortals[schemeId];
+            if (portalUrl) {
+                officialLink.href = portalUrl;
+                officialLink.target = "_blank";
+                officialLink.rel = "noopener noreferrer";
+                officialLink.hidden = false;
+                officialLink.removeAttribute("aria-disabled");
+            } else {
+                officialLink.removeAttribute("href");
+                officialLink.hidden = true;
+                officialLink.setAttribute("aria-disabled", "true");
+            }
         }
 
         // Update details popup favourite button.
@@ -1773,7 +1796,7 @@ app.getSchemeData = function (schemeId) {
         const navigation = document.getElementById("mainNavigation");
 
         if (!menuButton || !navigation) {
-            console.error("Menu button or navigation not found.");
+            // Shared site navigation is initialized by shared-shell.js on this page.
             return;
         }
 

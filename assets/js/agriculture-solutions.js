@@ -570,13 +570,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const message =
-                "Your crop planning details have been recorded. " +
+                "Your entered details are displayed below for this page session only; they are not saved or sent. " +
                 "Location: " + location +
                 ". Season: " + season +
                 ". Soil type: " + soil +
                 ". Farm area: " + area +
-                ". For a suitable crop choice, confirm local rainfall, " +
-                "water availability, soil test results and local agricultural guidance.";
+                ". This tool does not generate crop recommendations. Confirm rainfall, water availability, " +
+                "soil test results, local crop suitability and agricultural guidance before deciding.";
 
             showAgriResult(
                 cropResult,
@@ -634,7 +634,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             showAgriResult(
                 soilResult,
-                "Soil Details Recorded",
+                "Basic Soil pH Check",
                 message
             );
         });
@@ -747,8 +747,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Crop: " + crop +
                 ". Growth stage: " + stage +
                 ". Additional notes: " + (notes || "None provided") +
-                ". These details have been recorded. Fertilizer type and quantity " +
-                "should be decided using a soil test, crop requirements and local agricultural recommendations.";
+                ". These details are displayed for this page session only and are not saved. This tool does not calculate fertilizer type or quantity. " +
+                "Use a soil test, crop requirements and local agricultural recommendations before applying fertilizer.";
 
             showAgriResult(
                 fertilizerResult,
@@ -960,7 +960,7 @@ document.addEventListener("DOMContentLoaded", function () {
             showResult(
                 plannerResult,
                 "Activity Added",
-                "Your farm activity has been added to the planner."
+                "Your farm activity has been added to this page-session planner. It will be cleared when the page is refreshed or closed."
             );
 
             plannerForm.reset();
@@ -998,7 +998,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "#dashboardCrop"
             );
 
-            if (!farmer || !farm || !area || !crop) {
+            if (!farmer || !area) {
                 showResult(
                     dashboardResult,
                     "Details Required",
@@ -1011,10 +1011,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 dashboardResult,
                 "Farm Details",
                 "Farmer: " + farmer +
-                ". Farm name: " + farm +
+                ". Farm name: " + (farm || "Not provided") +
                 ". Farm area: " + area +
-                ". Main crop: " + crop +
-                ". Your entered farm details are displayed here for this session."
+                ". Main crop: " + (crop || "Not provided") +
+                ". Your entered farm details are displayed here for this session only and are not saved."
             );
         });
     }
@@ -1165,7 +1165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (weatherResult) {
                 const heading = document.createElement("h3");
-                heading.textContent = "Weather Observation Saved";
+                heading.textContent = "Weather Note (This Session)";
 
                 const locationText = document.createElement("p");
                 locationText.textContent = "Location: " + location;
@@ -1176,7 +1176,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const note = document.createElement("p");
                 note.textContent =
-                    "This is a manually entered observation, not a live weather forecast.";
+                    "This is a manually entered observation, not a live forecast. It is displayed for this page session only and is not saved.";
 
                 weatherResult.replaceChildren(
                     heading,
