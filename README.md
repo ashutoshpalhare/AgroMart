@@ -1,2 +1,25 @@
-# Bhosale-agro-mart
-Bhosale Agro Mart is an agriculture-focused platform dedicated to providing quality agricultural products and solutions for farmers. Our goal is to support farmers with reliable farming products, modern agricultural solutions, and easy access to essential farming resources. We aim to make agriculture smarter, easier, and more productive.
+# Bhosale Agro Mart
+
+Bhosale Agro Mart is an agriculture-focused platform dedicated to providing agricultural products, services, solutions and farmer resources.
+
+## Project structure
+
+```text
+AgroMart/
+├── index.html              # Homepage / GitHub Pages entry point
+├── pages/                  # Remaining website pages
+├── assets/
+│   ├── css/                # Page stylesheets and shared styles
+│   └── js/                 # Page scripts and shared scripts
+└── README.md
+```
+
+## Run locally
+
+Open `index.html` in a browser, or serve the repository root with any static HTTP server. The homepage links to the pages in `pages/`, which load styles and scripts from `assets/`.
+
+## Deployment
+
+The project remains a static website. For GitHub Pages, publish from the repository root so `index.html` remains the entry point.
+
+No build step or backend is required by the current project.
