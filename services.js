@@ -141,8 +141,6 @@ document.addEventListener("DOMContentLoaded", function () {
        2. HTML ELEMENT REFERENCES
     ===================================================== */
 
-    const exploreButton = document.getElementById("exploreServicesBtn");
-    const servicesSection = document.getElementById("allServicesSection");
     const servicesGrid = document.getElementById("servicesCardsGrid");
 
     const serviceModal = document.getElementById("serviceModal");
@@ -165,39 +163,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       3. EXPLORE OUR SERVICES BUTTON
-       Independent of the service modal.
-    ===================================================== */
-
-    if (exploreButton && servicesSection) {
-
-        exploreButton.addEventListener("click", function () {
-
-            servicesSection.hidden = false;
-            servicesSection.removeAttribute("hidden");
-
-            servicesSection.setAttribute("aria-hidden", "false");
-
-            exploreButton.setAttribute("aria-expanded", "true");
-
-        });
-
-    } else {
-
-        console.error(
-            "Services page: Explore button or services section was not found.",
-            {
-                exploreButtonFound: Boolean(exploreButton),
-                servicesSectionFound: Boolean(servicesSection)
-            }
-        );
-
-    }
-
-
-    /* =====================================================
-       4. BASIC MODAL ELEMENT CHECK
-       Modal errors will NOT stop the Explore button.
+       3. BASIC MODAL ELEMENT CHECK
+       Modal errors will NOT stop the services list popup.
     ===================================================== */
 
     const modalElementsAvailable = Boolean(
@@ -294,16 +261,9 @@ function openServiceModal(serviceKey) {
 
     });
 
-    /* UPDATE WHATSAPP ENQUIRY */
-
-    const whatsappMessage =
-        "Hello Bhosale Agro Mart,%0A%0A" +
-        "I would like to enquire about:%0A" +
-        service.title +
-        "%0A%0APlease share more information.";
-
-    modalEnquiry.href =
-        "https://wa.me/917720912812?text=" + whatsappMessage;
+    /* External enquiry links are intentionally disabled. */
+    modalEnquiry.removeAttribute("href");
+    modalEnquiry.setAttribute("aria-disabled", "true");
 
     /* SHOW MODAL */
 
@@ -553,12 +513,12 @@ if (backToTopButton) {
 
 
 /* =====================================================
-   15. WHATSAPP FLOATING BUTTON COMPATIBILITY
+   15. FLOATING CONTACT ELEMENT STYLING
 ===================================================== */
 
 /*
-   Your HTML uses .floating-whatsapp
-   Your CSS uses .whatsapp-float
+   Existing markup uses .floating-whatsapp
+   The stylesheet uses .whatsapp-float
 
    Add both classes so the existing CSS can apply.
 */

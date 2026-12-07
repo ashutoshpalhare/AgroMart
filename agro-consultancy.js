@@ -290,20 +290,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Update Enquire Now link with selected consultancy
         if (enquireButton) {
-            const phoneNumber = "917720912812";
-            const message =
-                "Hello Bhosale Agro Mart, I would like to enquire about " +
-                service.title +
-                ". Please share more details.";
-
-            enquireButton.href =
-                "https://wa.me/" +
-                phoneNumber +
-                "?text=" +
-                encodeURIComponent(message);
-
-            enquireButton.target = "_blank";
-            enquireButton.rel = "noopener noreferrer";
+            enquireButton.removeAttribute("href");
+            enquireButton.setAttribute("aria-disabled", "true");
         }
 
         // Close the list popup and open ONLY selected service details

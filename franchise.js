@@ -674,7 +674,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Submit form to WhatsApp
+    // Validate the form without sending data externally.
     partnerForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -689,25 +689,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const area = document.getElementById("fpPartnerArea").value.trim();
         const message = document.getElementById("fpPartnerMessage").value.trim();
 
-        const whatsappMessage =
-            "🌱 *NEW FRANCHISE ENQUIRY — BHOSALE AGRO MART*\n\n" +
-            "*Full Name:* " + name + "\n" +
-            "*Mobile Number:* " + phone + "\n" +
-            "*Email:* " + (email || "Not provided") + "\n" +
-            "*Franchise Model:* " + model + "\n" +
-            "*State:* " + state + "\n" +
-            "*District:* " + district + "\n" +
-            "*Taluka / Village:* " + (area || "Not provided") + "\n" +
-            "*Message:* " + (message || "Not provided") + "\n\n" +
-            "I am interested in becoming a Bhosale Agro Mart franchise partner.";
-
-        const whatsappNumber = "917720912812";
-
-        const whatsappURL =
-            "https://wa.me/" + whatsappNumber +
-            "?text=" + encodeURIComponent(whatsappMessage);
-
-        window.open(whatsappURL, "_blank");
+        alert("Your details are valid, but franchise enquiry submission is not configured yet. No information has been sent.");
 
     });
 

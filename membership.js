@@ -153,34 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
 
-            /* PREPARE WHATSAPP MESSAGE */
-
-            const whatsappMessage =
-                "🌱 BHOSALE AGRO MART - MEMBERSHIP ENQUIRY\n\n" +
-                "Hello Bhosale Agro Mart Team,\n" +
-                "I am interested in membership registration.\n\n" +
-                "👤 Name: " + customerName + "\n" +
-                "📱 Mobile: " + customerPhone + "\n" +
-                "📍 Village / City: " + customerVillage + "\n" +
-                "💬 Message: " + (customerMessage || "No additional message") +
-                "\n\nPlease contact me with membership details.\n\n" +
-                "Thank you!";
-
-
-            /* WHATSAPP BUSINESS NUMBER */
-
-            const whatsappNumber = "917720912812";
-
-            const whatsappURL =
-                "https://wa.me/" +
-                whatsappNumber +
-                "?text=" +
-                encodeURIComponent(whatsappMessage);
-
-
-            /* OPEN WHATSAPP */
-
-            window.open(whatsappURL, "_blank", "noopener,noreferrer");
+            /* No external submission service is configured. Do not imply that the enquiry was sent. */
+            alert("Your details are valid, but membership submission is not configured yet. No information has been sent.");
 
         });
 

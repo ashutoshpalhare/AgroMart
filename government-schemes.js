@@ -56,7 +56,7 @@
                 "Submit the required details and complete verification."
             ],
             notice: "Eligibility and payment are subject to official guidelines and verification.",
-            url: "https://pmkisan.gov.in/"
+
         },
 
         {
@@ -92,7 +92,7 @@
                 "Keep the application acknowledgement."
             ],
             notice: "Coverage, premium and deadlines vary by crop, area and season.",
-            url: "https://pmfby.gov.in/"
+
         },
 
         {
@@ -128,7 +128,7 @@
                 "Complete bank verification and assessment."
             ],
             notice: "Credit limits and loan terms are determined by applicable rules and the lending bank.",
-            url: "https://www.myscheme.gov.in/"
+
         },
 
         {
@@ -164,7 +164,7 @@
                 "Complete verification."
             ],
             notice: "Benefits and application procedures depend on the applicable component.",
-            url: "https://pmksy.gov.in/"
+
         },
 
         {
@@ -200,7 +200,7 @@
                 "Complete lender appraisal."
             ],
             notice: "Loan approval and benefits are subject to current guidelines and lender assessment.",
-            url: "https://agriinfra.dac.gov.in/"
+
         },
 
         {
@@ -237,7 +237,7 @@
                 "Track application status."
             ],
             notice: "Available schemes and application windows may change.",
-            url: "https://mahadbt.maharashtra.gov.in/"
+
         },
 
         {
@@ -271,7 +271,7 @@
                 "Collect or access the soil test report."
             ],
             notice: "Testing and card availability depend on local programme implementation.",
-            url: "https://soilhealth.dac.gov.in/"
+
         },
 
         {
@@ -306,7 +306,7 @@
                 "Follow the market's trading process."
             ],
             notice: "Facilities depend on the participating market and current platform rules.",
-            url: "https://enam.gov.in/"
+
         },
 
         {
@@ -341,7 +341,7 @@
                 "Complete verification before purchase where required."
             ],
             notice: "This is a programme category; availability and benefits depend on current notifications.",
-            url: "https://agrimachinery.nic.in/"
+
         },
 
         {
@@ -377,7 +377,7 @@
                 "Complete technical and beneficiary verification."
             ],
             notice: "Applications and subsidies depend on current state implementation and available allocations.",
-            url: "https://pmkusum.mnre.gov.in/"
+
         },
 
         {
@@ -412,7 +412,7 @@
                 "Complete the required verification."
             ],
             notice: "Specific benefits depend on the currently active component and official guidelines.",
-            url: "https://agriwelfare.gov.in/"
+
         },
 
         {
@@ -447,7 +447,7 @@
                 "Follow the implementing authority's process."
             ],
             notice: "This programme is implemented through approved components; individual benefits are not automatic.",
-            url: "https://rkvy.nic.in/"
+
         }
 
     ];
@@ -1194,12 +1194,9 @@ app.getSchemeData = function (schemeId) {
         }
 
         if (officialLink) {
-            const url = scheme.url || "";
-
-            officialLink.href = url;
-            officialLink.hidden = !url;
-            officialLink.target = "_blank";
-            officialLink.rel = "noopener noreferrer";
+            officialLink.removeAttribute("href");
+            officialLink.hidden = true;
+            officialLink.setAttribute("aria-disabled", "true");
         }
 
         // Update details popup favourite button.
