@@ -674,7 +674,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Submit form to WhatsApp
+    // Validate the form without sending data externally.
     partnerForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
