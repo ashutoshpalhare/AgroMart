@@ -857,12 +857,14 @@
         <button type="button"
                 class="assistant-toggle"
                 id="assistantToggle"
-                aria-label="Open Agro Assistant">
+                aria-label="Open Agro Assistant"
+                aria-expanded="false"
+                aria-controls="assistantWindow">
             <i class="fa-solid fa-comments"></i>
             <span>Agro Assistant</span>
         </button>
 
-        <div class="assistant-window" id="assistantWindow" hidden>
+        <div class="assistant-window" id="assistantWindow" role="dialog" aria-label="Agro Assistant" hidden>
 
             <div class="assistant-header">
                 <div>
@@ -1217,7 +1219,7 @@
     <section class="testimonial-section" id="testimonialSection">
 
         <div class="section-heading">
-            <span class="panel-eyebrow">FARMER EXPERIENCES</span>
+            <span class="panel-eyebrow">OUR COMMITMENT</span>
             <h2>Growing Together</h2>
             <p>
                 Building stronger agricultural connections through
