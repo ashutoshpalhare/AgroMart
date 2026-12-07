@@ -310,14 +310,6 @@
             "#catalogGrid"
         );
 
-        /*
-         * Bhosale Agro Mart WhatsApp number.
-         * Country code included, without + sign.
-         */
-
-        const createWhatsAppLink = () => "#";
-
-
         /* ---------- OPEN PRODUCT POPUP ---------- */
 
         const openProductPopup = (card) => {
@@ -390,7 +382,7 @@
             }
 
 
-            /* Set WhatsApp enquiry link */
+            /* Disable the external enquiry link */
 
             if (popupEnquiry) {
 
@@ -565,7 +557,7 @@
 
 
         console.info(
-            "Product popup and WhatsApp enquiry initialized."
+            "Product popup initialized."
         );
 
     });
