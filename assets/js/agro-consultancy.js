@@ -142,11 +142,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const enquireButton = document.getElementById("acEnquireNow");
 
-    const menuToggle = document.getElementById("acMenuToggle");
-    const navigation = document.querySelector(".ac-nav");
-
-    const currentYear = document.getElementById("acCurrentYear");
-
 
     /* =====================================
        3. MODAL OPEN / CLOSE FUNCTIONS
@@ -288,10 +283,17 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        // Update Enquire Now link with selected consultancy
+        // Configure the enquiry action for the selected consultancy.
         if (enquireButton) {
-            enquireButton.removeAttribute("href");
-            enquireButton.setAttribute("aria-disabled", "true");
+            enquireButton.onclick = function () {
+                if (window.BAMWhatsApp) {
+                    window.BAMWhatsApp.openMessage(
+                        "Consultancy enquiry: " + service.title,
+                        ["I would like to know more about " + service.title + "."]
+                    );
+                }
+            };
+            enquireButton.removeAttribute("aria-disabled");
         }
 
         // Close the list popup and open ONLY selected service details
@@ -405,55 +407,6 @@ document.addEventListener("DOMContentLoaded", function () {
             closeAllModals();
         }
     });
-
-
-    /* =====================================
-       11. MOBILE NAVIGATION MENU
-    ===================================== */
-
-    if (menuToggle && navigation) {
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.addEventListener("click", function () {
-            const isOpen =
-                navigation.classList.contains("active") ||
-                navigation.classList.contains("open") ||
-                navigation.classList.contains("is-open");
-
-            if (isOpen) {
-                navigation.classList.remove("active", "open", "is-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            } else {
-                navigation.classList.add("active");
-                menuToggle.setAttribute("aria-expanded", "true");
-            }
-        });
-
-        // Close mobile menu after clicking a navigation link
-        navigation.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navigation.classList.remove("active", "open", "is-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            });
-        });
-
-        // Close mobile navigation when resizing to desktop
-        window.addEventListener("resize", function () {
-            if (window.innerWidth > 760) {
-                navigation.classList.remove("active", "open", "is-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            }
-        });
-    }
-
-
-    /* =====================================
-       12. FOOTER CURRENT YEAR
-    ===================================== */
-
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-    }
 
 
     /* =====================================
