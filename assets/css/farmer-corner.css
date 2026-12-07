@@ -2488,3 +2488,10 @@ iframe {
         font-size: 22px;
     }
 }
+
+/* Farmer Corner — floating WhatsApp contact */
+.farmer-whatsapp { position:fixed; right:28px; bottom:96px; z-index:998; display:grid; place-items:center; width:54px; height:54px; border:2px solid rgba(255,255,255,.85); border-radius:50%; background:#1f9d55; color:#fff; box-shadow:0 8px 22px rgba(16,59,42,.24); font-size:27px; text-decoration:none; transition:transform .2s ease,background .2s ease,box-shadow .2s ease; }
+.farmer-whatsapp:hover { transform:translateY(-3px); background:#168447; box-shadow:0 12px 26px rgba(16,59,42,.3); }
+.farmer-whatsapp:focus-visible { outline:3px solid var(--fc-gold); outline-offset:4px; }
+@media(max-width:768px) { .farmer-whatsapp { right:16px; bottom:82px; width:48px; height:48px; font-size:24px; } }
+@media(prefers-reduced-motion:reduce) { .farmer-whatsapp { transition:none; } }
