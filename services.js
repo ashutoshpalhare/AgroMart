@@ -294,16 +294,9 @@ function openServiceModal(serviceKey) {
 
     });
 
-    /* UPDATE WHATSAPP ENQUIRY */
-
-    const whatsappMessage =
-        "Hello Bhosale Agro Mart,%0A%0A" +
-        "I would like to enquire about:%0A" +
-        service.title +
-        "%0A%0APlease share more information.";
-
-    modalEnquiry.href =
-        "https://wa.me/917720912812?text=" + whatsappMessage;
+    /* External enquiry links are intentionally disabled. */
+    modalEnquiry.removeAttribute("href");
+    modalEnquiry.setAttribute("aria-disabled", "true");
 
     /* SHOW MODAL */
 
