@@ -156,6 +156,8 @@ const FarmerCorner = (() => {
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const preloader = document.getElementById("preloader");
+  if (preloader) window.setTimeout(() => preloader.classList.add("hide"), 180);
 
   const overlay = document.getElementById("farmerDetailOverlay");
   const panel = document.getElementById("farmerDetailPanel");
@@ -174,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let historyStack = [];
   let currentView = null;
   let previousBodyOverflow = "";
+  let previousFocus = null;
 
   /* ---------- COMMON HELPERS ---------- */
 
@@ -188,6 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openExperience(view) {
     if (!overlay.classList.contains("is-active")) {
+      previousFocus = document.activeElement;
       previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       overlay.classList.add("is-active");
@@ -219,6 +223,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = previousBodyOverflow;
     historyStack = [];
     currentView = null;
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus({ preventScroll: true });
+    }
+    previousFocus = null;
   }
 
   function goBack() {
@@ -276,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${escapeHTML(item.note)}</p>
         </div>` : ""}
 
-      <a class="fc-detail-action" aria-disabled="true">
+      <a class="fc-detail-action" href="https://wa.me/${phone}?text=${encodeURIComponent("Hello Bhosale Agro Mart, I need guidance about ")}${encodeURIComponent(item.title)}." target="_blank" rel="noopener noreferrer">
          Get Expert Guidance →
       </a>
     `;
@@ -483,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `).join("")}
       </div>
 
-      <a class="fc-detail-action" aria-disabled="true">
+      <a class="fc-detail-action" href="https://wa.me/${phone}?text=${encodeURIComponent("Hello Bhosale Agro Mart, I would like to know more about your agricultural product categories.")}" target="_blank" rel="noopener noreferrer">
          Ask About Products →
       </a>
     `;
@@ -695,7 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p>Follow locally recommended crop practices and seek expert advice for your field conditions.</p>
       </div>
 
-      <a class="fc-detail-action" aria-disabled="true">
+      <a class="fc-detail-action" href="https://wa.me/${phone}?text=${encodeURIComponent("Hello Bhosale Agro Mart, I need farming guidance for ")}${encodeURIComponent(crop.title)}." target="_blank" rel="noopener noreferrer">
          Get ${escapeHTML(crop.title)} Guidance →
       </a>
     `;
@@ -761,9 +769,28 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" &&
-        overlay.classList.contains("is-active")) {
+    if (!overlay.classList.contains("is-active")) return;
+    if (event.key === "Escape") {
       closeExperience();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = [...panel.querySelectorAll(
+      'a[href]:not([aria-disabled="true"]),button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+    )].filter(element => element.getClientRects().length > 0);
+    if (!focusable.length) {
+      event.preventDefault();
+      panel.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
