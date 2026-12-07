@@ -276,9 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${escapeHTML(item.note)}</p>
         </div>` : ""}
 
-      <a class="fc-detail-action"
-         href="https://wa.me/${phone}?text=${encodeURIComponent("Hello Bhosale Agro Mart, I need guidance about " + item.title)}"
-         target="_blank" rel="noopener">
+      <a class="fc-detail-action" aria-disabled="true">
          Get Expert Guidance →
       </a>
     `;
@@ -485,9 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `).join("")}
       </div>
 
-      <a class="fc-detail-action"
-         href="https://wa.me/${phone}?text=${encodeURIComponent("Hello Bhosale Agro Mart, please guide me about crop nutrition products.")}"
-         target="_blank" rel="noopener">
+      <a class="fc-detail-action" aria-disabled="true">
          Ask About Products →
       </a>
     `;
@@ -699,9 +695,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p>Follow locally recommended crop practices and seek expert advice for your field conditions.</p>
       </div>
 
-      <a class="fc-detail-action"
-         href="https://wa.me/${phone}?text=${encodeURIComponent("Hello Bhosale Agro Mart, I need farming guidance for " + crop.title)}"
-         target="_blank" rel="noopener">
+      <a class="fc-detail-action" aria-disabled="true">
          Get ${escapeHTML(crop.title)} Guidance →
       </a>
     `;
