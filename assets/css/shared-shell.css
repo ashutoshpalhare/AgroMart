@@ -63,7 +63,4 @@ body.bam-menu-open,body.menu-open{overflow:hidden}
 @media(max-width:480px){.site-header{min-height:66px}.site-header .brand-text strong{font-size:1rem}.site-header .brand-text small{font-size:.62rem}.site-header .header-contact-btn{display:none}.bam-navigation-drawer{width:min(380px,94vw);padding:18px}.site-footer .footer-main{grid-template-columns:1fr;gap:28px;width:calc(100% - 40px);padding:46px 0 34px}.site-footer .footer-bottom{width:calc(100% - 40px);align-items:flex-start;flex-direction:column}}
 @media(max-width:360px){.site-header{padding-inline:10px}.site-header .brand-logo{gap:6px}.site-header .brand-logo img{width:38px;height:38px}.site-header .brand-text strong{font-size:.92rem}}
 
-/* Replace temporary placeholder logo images with the project's local brand mark. */
-img[src*="placehold.co"][alt*="Bhosale Agro Mart Logo"],img[src*="placehold.co"][alt=""]{content:url("../images/bam-mark.svg");object-fit:contain;background:transparent}
-
 .bam-menu-no-results{margin:8px 4px;color:#718078;font-size:.88rem;text-align:center}.bam-main-navigation .nav-link:focus-visible,.bam-menu-close:focus-visible,.bam-menu-search input:focus-visible,.bam-drawer-contact-btn:focus-visible{outline:3px solid #d5b45b;outline-offset:3px}
