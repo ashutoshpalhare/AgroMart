@@ -1773,7 +1773,7 @@ app.getSchemeData = function (schemeId) {
         const navigation = document.getElementById("mainNavigation");
 
         if (!menuButton || !navigation) {
-            console.error("Menu button or navigation not found.");
+            // Shared site navigation is initialized by shared-shell.js on this page.
             return;
         }
 

@@ -15,10 +15,10 @@
 
     // ---------- MENU SYSTEM ----------
 
-    const menuToggle = $("#menuToggle");
-    const menuClose = $("#menuClose");
-    const menuOverlay = $("#menuOverlay");
-    const navigation = $("#mainNavigation");
+    const menuToggle = $("#bamMenuToggle");
+    const menuClose = $("#bamMenuClose");
+    const menuOverlay = $("#bamMenuOverlay");
+    const navigation = $("#bamNavigationDrawer");
 
     function openMenu() {
         if (!navigation) return;
@@ -47,17 +47,17 @@
     menuOverlay?.addEventListener("click", closeMenu);
 
     // Close menu after clicking a navigation link
-    $$("#mainNavigationLinks a").forEach(link => {
+    $$("#bamMainNavigation a").forEach(link => {
         link.addEventListener("click", closeMenu);
     });
 
     // Menu search
-    const menuSearch = $("#menuSearch");
+    const menuSearch = $("#bamMenuSearch");
 
     menuSearch?.addEventListener("input", () => {
         const searchText = menuSearch.value.trim().toLowerCase();
 
-        $$("#mainNavigationLinks .nav-link").forEach(link => {
+        $$("#bamMainNavigation .nav-link").forEach(link => {
             const match = link.textContent.toLowerCase().includes(searchText);
             link.style.display = match ? "" : "none";
         });
