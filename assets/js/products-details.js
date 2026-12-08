@@ -228,10 +228,9 @@
                 filterContainer
                     .querySelectorAll(".filter-chip")
                     .forEach((button) => {
-                        button.classList.toggle(
-                            "active",
-                            button === chip
-                        );
+                        const isActive = button === chip;
+                        button.classList.toggle("active", isActive);
+                        button.setAttribute("aria-pressed", String(isActive));
                     });
 
                 applyFilters();
@@ -309,6 +308,7 @@
         const catalog = document.querySelector(
             "#catalogGrid"
         );
+        let lastFocusedElement = null;
 
         /* ---------- OPEN PRODUCT POPUP ---------- */
 
@@ -407,10 +407,12 @@
             document.body.style.overflow = "hidden";
 
 
-            /* Focus close button */
+            /* Move focus into the dialog after it becomes visible. */
 
             if (popupClose) {
                 popupClose.focus();
+            } else if (popupBox) {
+                popupBox.focus();
             }
 
         };
@@ -509,12 +511,36 @@
             "keydown",
             (event) => {
 
-                if (
-                    event.key === "Escape" &&
-                    popup &&
-                    popup.classList.contains("active")
-                ) {
+                if (!popup || !popup.classList.contains("active")) {
+                    return;
+                }
+
+                if (event.key === "Escape") {
                     closeProductPopup();
+                    return;
+                }
+
+                if (event.key === "Tab" && popupBox) {
+                    const focusable = Array.from(popupBox.querySelectorAll(
+                        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    )).filter((element) => element.getClientRects().length > 0);
+
+                    if (!focusable.length) {
+                        event.preventDefault();
+                        popupBox.focus();
+                        return;
+                    }
+
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+
+                    if (event.shiftKey && (document.activeElement === first || !popupBox.contains(document.activeElement))) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (!event.shiftKey && (document.activeElement === last || !popupBox.contains(document.activeElement))) {
+                        event.preventDefault();
+                        first.focus();
+                    }
                 }
 
             }
