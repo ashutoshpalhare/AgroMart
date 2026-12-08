@@ -211,7 +211,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             modal.addEventListener("click", function (event) {
 
-                if (event.target === modal) {
+                // The partner form owns its close/focus-restoration lifecycle below.
+                // Avoid running both generic and partner-specific backdrop handlers.
+                if (event.target === modal && modal.id !== "partnerFormModal") {
                     closeModal(modal);
                 }
 
