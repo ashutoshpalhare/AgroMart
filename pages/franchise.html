@@ -54,13 +54,13 @@
 
             <div class="fp-hero-actions">
 
-                <button class="fp-btn fp-btn-primary"
+                <button type="button" class="fp-btn fp-btn-primary"
                         data-open-modal="franchiseModelsModal">
                     Explore Franchise
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
 
-                <button class="fp-btn fp-btn-outline"
+                <button type="button" class="fp-btn fp-btn-outline"
                         data-open-modal="visionModal">
                     Discover Our Vision
                     <i class="fa-solid fa-play"></i>
@@ -181,7 +181,7 @@
             <p>Explore our franchise models and discover an opportunity that suits your goals.</p>
         </div>
 
-        <button class="fp-btn fp-btn-primary"
+        <button type="button" class="fp-btn fp-btn-primary"
                 data-open-modal="franchiseModelsModal">
             Explore Opportunities
             <i class="fa-solid fa-arrow-right"></i>
@@ -196,9 +196,9 @@
 <!-- FRANCHISE MODELS POPUP -->
 <div class="fp-modal-overlay" id="franchiseModelsModal" aria-hidden="true">
 
-    <div class="fp-modal-box fp-models-modal" role="dialog" aria-modal="true">
+    <div class="fp-modal fp-modal-box fp-models-modal" role="dialog" aria-modal="true" aria-labelledby="franchiseModelsTitle" tabindex="-1">
 
-        <button class="fp-modal-close" data-close-modal aria-label="Close">
+        <button type="button" class="fp-modal-close" data-close-modal aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
@@ -206,7 +206,7 @@
 
             <div class="fp-modal-heading">
                 <span class="fp-eyebrow">CHOOSE YOUR OPPORTUNITY</span>
-                <h2>Explore Our Franchise Models</h2>
+                <h2 id="franchiseModelsTitle">Explore Our Franchise Models</h2>
                 <p>Discover three ways to explore an agricultural business opportunity.</p>
             </div>
 
@@ -221,7 +221,7 @@
                         <span class="fp-model-subtitle">LARGER TERRITORY</span>
                         <h3>District Franchise</h3>
                         <p>Explore a district-level agricultural business network opportunity.</p>
-                        <button class="fp-btn fp-btn-dark fp-explore-model" data-model="district">
+                        <button type="button" class="fp-btn fp-btn-dark fp-explore-model" data-model="district">
                             Explore This Model <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -236,7 +236,7 @@
                         <span class="fp-model-subtitle">LOCAL NETWORK</span>
                         <h3>Taluka Franchise</h3>
                         <p>Explore business opportunities across a local taluka area.</p>
-                        <button class="fp-btn fp-btn-dark fp-explore-model" data-model="taluka">
+                        <button type="button" class="fp-btn fp-btn-dark fp-explore-model" data-model="taluka">
                             Explore This Model <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -251,7 +251,7 @@
                         <span class="fp-model-subtitle">COMMUNITY FOCUSED</span>
                         <h3>Village Franchise</h3>
                         <p>Explore a village-level business opportunity serving local farmers.</p>
-                        <button class="fp-btn fp-btn-dark fp-explore-model" data-model="village">
+                        <button type="button" class="fp-btn fp-btn-dark fp-explore-model" data-model="village">
                             Explore This Model <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -266,19 +266,19 @@
 <!-- MODEL DETAILS POPUP -->
 <div class="fp-modal-overlay" id="modelDetailsModal" aria-hidden="true">
 
-    <div class="fp-modal-box fp-details-modal" role="dialog" aria-modal="true">
+    <div class="fp-modal fp-modal-box fp-details-modal" role="dialog" aria-modal="true" aria-labelledby="fpDetailsTitle" tabindex="-1">
 
-        <button class="fp-modal-close" data-close-modal aria-label="Close">
+        <button type="button" class="fp-modal-close" data-close-modal aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
-        <div class="fp-modal-content fp-details-content">
+        <div class="fp-modal-content fp-details-layout">
 
-            <div class="fp-details-image" id="fpDetailsImage">
-                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85" alt="Agricultural opportunity">
+            <div class="fp-details-visual">
+                <img id="fpDetailsImage" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85" alt="Agricultural opportunity">
             </div>
 
-            <div class="fp-details-body">
+            <div class="fp-details-content">
 
                 <span class="fp-eyebrow" id="fpDetailsLabel">FRANCHISE OPPORTUNITY</span>
 
@@ -288,13 +288,13 @@
                     Explore an opportunity to develop an agricultural business network.
                 </p>
 
-                <div class="fp-details-highlights" id="fpDetailsHighlights">
-                    <div><i class="fa-solid fa-location-dot"></i><span>Territory-focused opportunity</span></div>
-                    <div><i class="fa-solid fa-handshake"></i><span>Business network development</span></div>
-                    <div><i class="fa-solid fa-seedling"></i><span>Agriculture-focused business</span></div>
-                </div>
+                <ul class="fp-details-highlights" id="fpDetailsHighlights">
+                    <li>Territory-focused opportunity</li>
+                    <li>Business network development</li>
+                    <li>Agriculture-focused business</li>
+                </ul>
 
-                <button class="fp-btn fp-btn-primary fp-details-apply" id="fpDetailsApply">
+                <button type="button" class="fp-btn fp-btn-primary fp-details-apply" id="fpDetailsApply">
                     Enquire About This Model
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -308,9 +308,9 @@
 <!-- VISION POPUP -->
 <div class="fp-modal-overlay" id="visionModal" aria-hidden="true">
 
-    <div class="fp-modal-box fp-vision-modal" role="dialog" aria-modal="true">
+    <div class="fp-modal fp-modal-box fp-vision-modal" role="dialog" aria-modal="true" aria-labelledby="fpVisionTitle" tabindex="-1">
 
-        <button class="fp-modal-close" data-close-modal aria-label="Close">
+        <button type="button" class="fp-modal-close" data-close-modal aria-label="Close">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
@@ -331,7 +331,7 @@
 
                 <span class="fp-eyebrow">THE BHOSALE AGRO MART VISION</span>
 
-                <h2>Connecting Agriculture With Opportunity.</h2>
+                <h2 id="fpVisionTitle">Connecting Agriculture With Opportunity.</h2>
 
                 <p>
                     We aim to create meaningful connections between
@@ -351,7 +351,7 @@
                     <span><i class="fa-solid fa-check"></i> Agriculture-led opportunities</span>
                 </div>
 
-                <button class="fp-btn fp-btn-primary" data-open-modal="franchiseModelsModal">
+                <button type="button" class="fp-btn fp-btn-primary" data-open-modal="franchiseModelsModal">
                     Explore Opportunities <i class="fa-solid fa-arrow-right"></i>
                 </button>
 
