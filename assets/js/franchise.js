@@ -4,6 +4,8 @@
    PART 1 - MODEL DATA + POPUP SYSTEM
 ===================================================== */
 
+let franchisePartnerReturnFocus = null;
+
 document.addEventListener("DOMContentLoaded", function () {
 
     "use strict";
@@ -89,11 +91,16 @@ document.addEventListener("DOMContentLoaded", function () {
        MODAL OPEN FUNCTION
     ================================================ */
 
+    let modalReturnFocus = null;
+
     function openModal(modal) {
 
         if (!modal) return;
+        if (!document.querySelector(".fp-modal-overlay.show")) {
+            modalReturnFocus = document.activeElement;
+        }
 
-        closeAllModals();
+        closeAllModals(false);
 
         modal.classList.add("show");
 
@@ -105,11 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "[data-close-modal]"
         );
 
-        if (closeButton) {
-            setTimeout(function () {
-                closeButton.focus();
-            }, 100);
-        }
+        if (closeButton) closeButton.focus();
     }
 
     /* ================================================
@@ -126,6 +129,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!document.querySelector(".fp-modal-overlay.show")) {
             body.classList.remove("fp-modal-open");
+            if (modalReturnFocus && typeof modalReturnFocus.focus === "function") {
+                modalReturnFocus.focus({ preventScroll: true });
+            }
+            modalReturnFocus = null;
         }
     }
 
@@ -133,7 +140,8 @@ document.addEventListener("DOMContentLoaded", function () {
        CLOSE ALL MODALS
     ================================================ */
 
-    function closeAllModals() {
+    function closeAllModals(restoreFocus = true) {
+        const hadOpenModal = Boolean(document.querySelector(".fp-modal-overlay.show"));
 
         document.querySelectorAll(".fp-modal-overlay.show")
             .forEach(function (modal) {
@@ -145,6 +153,10 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         body.classList.remove("fp-modal-open");
+        if (restoreFocus && hadOpenModal && modalReturnFocus && typeof modalReturnFocus.focus === "function") {
+            modalReturnFocus.focus({ preventScroll: true });
+            modalReturnFocus = null;
+        }
     }
 
     /* ================================================
@@ -219,11 +231,33 @@ document.addEventListener("DOMContentLoaded", function () {
     ================================================ */
 
     document.addEventListener("keydown", function (event) {
+        const activeModal = document.querySelector(".fp-modal-overlay.show");
+        if (!activeModal) return;
 
         if (event.key === "Escape") {
             closeAllModals();
+            return;
+        }
+        if (event.key !== "Tab") return;
+
+        const focusable = [...activeModal.querySelectorAll(
+            'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+        )].filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+            event.preventDefault();
+            activeModal.querySelector('[role="dialog"]')?.focus();
+            return;
         }
 
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === activeModal)) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
     });
 
     /* ================================================
@@ -449,6 +483,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            franchisePartnerReturnFocus = modalReturnFocus || document.querySelector(".site-header .header-contact-btn");
             detailsModal.classList.remove("show");
             detailsModal.setAttribute("aria-hidden", "true");
             partnerModal.classList.add("show");
@@ -484,11 +519,9 @@ document.addEventListener("DOMContentLoaded", function () {
         ".site-header .header-contact-btn"
     );
 
-    let partnerReturnFocus = null;
-
     function openPartnerForm(event) {
         event.preventDefault();
-        partnerReturnFocus = event.currentTarget;
+        franchisePartnerReturnFocus = event.currentTarget;
 
         // Close other franchise popups
         document.querySelectorAll(".fp-modal-overlay.show").forEach(function (modal) {
@@ -520,10 +553,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!anotherModalOpen) {
             document.body.classList.remove("fp-modal-open");
         }
-        if (partnerReturnFocus && typeof partnerReturnFocus.focus === "function") {
-            partnerReturnFocus.focus({ preventScroll: true });
+        if (franchisePartnerReturnFocus && typeof franchisePartnerReturnFocus.focus === "function") {
+            franchisePartnerReturnFocus.focus({ preventScroll: true });
         }
-        partnerReturnFocus = null;
+        franchisePartnerReturnFocus = null;
     }
 
     partnerModal.querySelectorAll("[data-close-modal]").forEach(function (button) {
