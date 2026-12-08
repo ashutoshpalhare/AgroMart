@@ -5,6 +5,7 @@
 ===================================================== */
 
 let franchisePartnerReturnFocus = null;
+let franchiseModalReturnFocus = null;
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -91,13 +92,11 @@ document.addEventListener("DOMContentLoaded", function () {
        MODAL OPEN FUNCTION
     ================================================ */
 
-    let modalReturnFocus = null;
-
     function openModal(modal) {
 
         if (!modal) return;
         if (!document.querySelector(".fp-modal-overlay.show")) {
-            modalReturnFocus = document.activeElement;
+            franchiseModalReturnFocus = document.activeElement;
         }
 
         closeAllModals(false);
@@ -129,10 +128,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!document.querySelector(".fp-modal-overlay.show")) {
             body.classList.remove("fp-modal-open");
-            if (modalReturnFocus && typeof modalReturnFocus.focus === "function") {
-                modalReturnFocus.focus({ preventScroll: true });
+            if (franchiseModalReturnFocus && typeof franchiseModalReturnFocus.focus === "function") {
+                franchiseModalReturnFocus.focus({ preventScroll: true });
             }
-            modalReturnFocus = null;
+            franchiseModalReturnFocus = null;
         }
     }
 
@@ -153,9 +152,9 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         body.classList.remove("fp-modal-open");
-        if (restoreFocus && hadOpenModal && modalReturnFocus && typeof modalReturnFocus.focus === "function") {
-            modalReturnFocus.focus({ preventScroll: true });
-            modalReturnFocus = null;
+        if (restoreFocus && hadOpenModal && franchiseModalReturnFocus && typeof franchiseModalReturnFocus.focus === "function") {
+            franchiseModalReturnFocus.focus({ preventScroll: true });
+            franchiseModalReturnFocus = null;
         }
     }
 
@@ -483,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            franchisePartnerReturnFocus = modalReturnFocus || document.querySelector(".site-header .header-contact-btn");
+            franchisePartnerReturnFocus = franchiseModalReturnFocus || document.querySelector(".site-header .header-contact-btn");
             detailsModal.classList.remove("show");
             detailsModal.setAttribute("aria-hidden", "true");
             partnerModal.classList.add("show");
