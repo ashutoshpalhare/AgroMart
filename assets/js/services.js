@@ -160,6 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalFeatures = document.getElementById("serviceModalFeatures");
     const modalNote = document.getElementById("serviceModalNote");
     const modalEnquiry = document.getElementById("serviceModalEnquiry");
+    let previousBodyOverflow = "";
 
 
     /* =====================================================
@@ -261,9 +262,10 @@ function openServiceModal(serviceKey) {
 
     });
 
-    /* External enquiry links are intentionally disabled. */
-    modalEnquiry.removeAttribute("href");
-    modalEnquiry.setAttribute("aria-disabled", "true");
+    /* Prefill the WhatsApp enquiry with the selected service. */
+    const enquiryText = "Namaste Bhosale Agro Mart, I would like to know more about " + service.title + ".";
+    modalEnquiry.href = "https://wa.me/917720912812?text=" + encodeURIComponent(enquiryText);
+    modalEnquiry.removeAttribute("aria-disabled");
 
     /* SHOW MODAL */
 
@@ -277,6 +279,7 @@ function openServiceModal(serviceKey) {
 
     /* PREVENT BACKGROUND SCROLL */
 
+    previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     /* FOCUS MODAL */
@@ -302,7 +305,7 @@ function closeServiceModal() {
 
     document.body.classList.remove("service-modal-open");
 
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousBodyOverflow;
 
     /* RETURN FOCUS TO PREVIOUSLY SELECTED CARD */
 
@@ -395,12 +398,17 @@ if (modalBackdrop) {
 
 document.addEventListener("keydown", function (event) {
 
-    if (
-        event.key === "Escape" &&
-        serviceModal &&
-        !serviceModal.hidden
-    ) {
+    if (!serviceModal || serviceModal.hidden) return;
+    if (event.key === "Escape") {
         closeServiceModal();
+        return;
+    }
+    if (event.key === "Tab" && modalDialog) {
+        const focusable = Array.from(modalDialog.querySelectorAll('a[href]:not([aria-disabled="true"]), button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) { event.preventDefault(); modalDialog.focus(); return; }
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modalDialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !modalDialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
     }
 
 });
@@ -424,21 +432,15 @@ document.addEventListener("keydown", function (event) {
 
 const preloader = document.getElementById("preloader");
 
+let preloaderHidden = false;
+
 function hidePreloader() {
-
-    if (!preloader) {
-        return;
-    }
-
+    if (!preloader || preloaderHidden) return;
+    preloaderHidden = true;
     preloader.classList.add("preloader-hidden");
-
-    window.setTimeout(function () {
-
-        preloader.style.display = "none";
-
-    }, 500);
-
+    window.setTimeout(() => { preloader.style.display = "none"; }, 500);
 }
+
 
 /* Hide preloader after page load */
 
@@ -453,10 +455,6 @@ if (document.readyState === "complete") {
     });
 
 }
-
-/* Safety fallback if page load event is delayed */
-
-window.setTimeout(hidePreloader, 4000);
 
 
 /* Current year and back-to-top behaviour are handled by shared main.js. */
@@ -535,9 +533,12 @@ document.documentElement.classList.add("services-js-loaded");
         );
     }
 
+    let previousPopupFocus = null;
+
     /* OPEN POPUP */
 
     function openServicesPopup() {
+        previousPopupFocus = document.activeElement;
         servicesPopup.hidden = false;
         servicesPopup.removeAttribute("hidden");
 
@@ -565,7 +566,8 @@ document.documentElement.classList.add("services-js-loaded");
 
         exploreBtn.setAttribute("aria-expanded", "false");
 
-        exploreBtn.focus();
+        if (previousPopupFocus && document.contains(previousPopupFocus)) previousPopupFocus.focus();
+        else exploreBtn.focus();
     }
 
     /* EXPLORE BUTTON */
@@ -582,11 +584,15 @@ document.documentElement.classList.add("services-js-loaded");
     /* ESCAPE KEY */
 
     document.addEventListener("keydown", function (event) {
-        if (
-            event.key === "Escape" &&
-            servicesPopup.classList.contains("services-popup-open")
-        ) {
-            closeServicesPopup();
+        if (!servicesPopup.classList.contains("services-popup-open")) return;
+        if (serviceModal && !serviceModal.hidden) return;
+        if (event.key === "Escape") { closeServicesPopup(); return; }
+        if (event.key === "Tab") {
+            const focusable = Array.from(servicesPopup.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(element => element.getClientRects().length > 0);
+            if (!focusable.length) { event.preventDefault(); servicesPopup.focus(); return; }
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || !servicesPopup.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && (document.activeElement === last || !servicesPopup.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
         }
     });
 
