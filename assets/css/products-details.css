@@ -1610,3 +1610,53 @@ button {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Shared AgroMart visual alignment and interaction polish */
+:root {
+    --products-green: var(--bam-forest, #174b35);
+    --products-green-dark: var(--bam-deep, #103b2a);
+    --products-green-light: var(--bam-sage, #eaf1eb);
+    --products-lime: var(--bam-gold, #d5a84b);
+    --products-text: var(--bam-ink, #26352d);
+    --products-muted: var(--bam-muted, #68756d);
+    --products-border: var(--bam-line, #e2e8e1);
+    --products-shadow: var(--bam-shadow-md, 0 14px 38px rgba(16,59,42,.1));
+}
+body.products-details-page,
+.products-main { background: var(--bam-ivory, #f7f8f3); }
+.products-hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(213,168,75,.16), transparent 28%),
+        linear-gradient(135deg, #f5f7f1 0%, #eaf1eb 55%, #fbfcf8 100%);
+}
+.products-hero h1 span,
+.products-intro h2 span,
+.products-section-heading h2 span { color: var(--bam-leaf, #286448); }
+.products-catalog-section { background: #f2f5ef; }
+.catalog-card {
+    border: 1px solid var(--bam-line, #e2e8e1);
+    box-shadow: var(--bam-shadow-sm, 0 5px 18px rgba(16,59,42,.06));
+}
+.catalog-card:hover { border-color: rgba(213,168,75,.7); }
+.filter-chip.active,
+.filter-chip[aria-pressed="true"] {
+    border-color: var(--bam-forest, #174b35);
+    background: var(--bam-forest, #174b35);
+    color: #fff;
+}
+.catalog-search-wrap button[hidden] { display: none !important; }
+.product-detail-popup[aria-hidden="true"] { visibility: hidden; }
+.product-popup-box:focus { outline: none; }
+.product-popup-enquiry,
+.products-enquiry-box .btn { background: var(--bam-forest, #174b35); }
+.product-popup-enquiry:hover,
+.products-enquiry-box .btn:hover { background: var(--bam-deep, #103b2a); }
+.floating-whatsapp { display: grid; place-items: center; text-decoration: none; }
+.floating-whatsapp:focus-visible {
+    outline: 3px solid var(--bam-gold, #d5a84b);
+    outline-offset: 4px;
+}
+@media (max-width: 560px) {
+    .product-popup-box { overflow-y: auto; }
+}
