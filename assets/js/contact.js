@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hidePreloader = () => {
     if (!preloader || preloader.dataset.hidden === "true") return;
     preloader.dataset.hidden = "true";
-    preloader.classList.add("loaded");
+    preloader.classList.add("hide");
     preloader.setAttribute("aria-hidden", "true");
   };
   if (document.readyState === "complete") hidePreloader();
