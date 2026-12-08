@@ -340,6 +340,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "fpDetailsApply"
     );
 
+    let activeModel = "";
+
     /* OPEN SELECTED MODEL DETAILS */
 
     document.querySelectorAll(".fp-explore-model")
@@ -356,6 +358,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (!model || !detailsModal) {
                     return;
                 }
+
+                activeModel = modelName;
 
                 /* UPDATE IMAGE */
 
@@ -424,6 +428,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     "fp-modal-open"
                 );
 
+                const closeButton = detailsModal.querySelector("[data-close-modal]");
+                if (closeButton) closeButton.focus();
+
             });
 
         });
@@ -433,181 +440,37 @@ document.addEventListener("DOMContentLoaded", function () {
     if (applyButton) {
 
         applyButton.addEventListener("click", function () {
+            const partnerModal = document.getElementById("partnerFormModal");
+            const modelSelect = document.getElementById("fpPartnerModel");
+            const nameField = document.getElementById("fpPartnerName");
 
-            window.location.href = "contact.html";
+            if (!partnerModal) {
+                window.location.href = "contact.html";
+                return;
+            }
 
+            detailsModal.classList.remove("show");
+            detailsModal.setAttribute("aria-hidden", "true");
+            partnerModal.classList.add("show");
+            partnerModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("fp-modal-open");
+
+            if (modelSelect) {
+                modelSelect.value = {
+                    district: "District Franchise",
+                    taluka: "Taluka Franchise",
+                    village: "Village Franchise"
+                }[activeModel] || "Not Decided Yet";
+            }
+
+            if (nameField) nameField.focus();
         });
 
     }
 
 });
 
-/* =====================================================
-   PART 3 - MOBILE MENU + HEADER + FOOTER YEAR
-===================================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    "use strict";
-
-    /* ================================================
-       MOBILE NAVIGATION ELEMENTS
-    ================================================ */
-
-    const menuToggle = document.getElementById(
-        "fpMenuToggle"
-    );
-
-    const navigation = document.getElementById(
-        "fpNavigation"
-    );
-
-    /* ================================================
-       OPEN / CLOSE MOBILE MENU
-    ================================================ */
-
-    function closeMobileMenu() {
-
-        if (!menuToggle || !navigation) return;
-
-        navigation.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.setAttribute(
-            "aria-label",
-            "Open navigation menu"
-        );
-
-    }
-
-    function toggleMobileMenu() {
-
-        if (!menuToggle || !navigation) return;
-
-        const isOpen = navigation.classList.toggle("active");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
-
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
-        );
-
-    }
-
-    if (menuToggle && navigation) {
-
-        menuToggle.addEventListener(
-            "click",
-            toggleMobileMenu
-        );
-
-        /* CLOSE MENU AFTER CLICKING A LINK */
-
-        navigation.querySelectorAll("a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                closeMobileMenu();
-
-            });
-
-        });
-
-        /* CLOSE MENU WITH ESCAPE */
-
-        document.addEventListener("keydown", function (event) {
-
-            if (event.key === "Escape") {
-                closeMobileMenu();
-            }
-
-        });
-
-        /* CLOSE MENU WHEN CLICKING OUTSIDE */
-
-        document.addEventListener("click", function (event) {
-
-            const clickedInsideMenu =
-                navigation.contains(event.target);
-
-            const clickedToggle =
-                menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
-                closeMobileMenu();
-            }
-
-        });
-
-    }
-
-    /* ================================================
-       HEADER SCROLL EFFECT
-    ================================================ */
-
-    const header = document.getElementById("fpHeader");
-
-    function updateHeader() {
-
-        if (!header) return;
-
-        if (window.scrollY > 30) {
-
-            header.classList.add("scrolled");
-
-        } else {
-
-            header.classList.remove("scrolled");
-
-        }
-
-    }
-
-    window.addEventListener(
-        "scroll",
-        updateHeader,
-        { passive: true }
-    );
-
-    updateHeader();
-
-    /* ================================================
-       AUTOMATIC FOOTER YEAR
-    ================================================ */
-
-    const currentYear = document.getElementById(
-        "fpCurrentYear"
-    );
-
-    if (currentYear) {
-
-        currentYear.textContent =
-            new Date().getFullYear();
-
-    }
-
-    /* ================================================
-       CLOSE MOBILE MENU ON RESIZE
-    ================================================ */
-
-    window.addEventListener("resize", function () {
-
-        if (window.innerWidth > 900) {
-            closeMobileMenu();
-        }
-
-    });
-
-});
-
-/* =========================================
-   PARTNER FORM — POPUP & WHATSAPP
-========================================= */
+/* PARTNER FORM — POPUP & WHATSAPP */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -618,11 +481,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Open partner form from header CTA
     const partnerButtons = document.querySelectorAll(
-        "#fpHeader .fp-header-cta"
+        ".site-header .header-contact-btn"
     );
+
+    let partnerReturnFocus = null;
 
     function openPartnerForm(event) {
         event.preventDefault();
+        partnerReturnFocus = event.currentTarget;
 
         // Close other franchise popups
         document.querySelectorAll(".fp-modal-overlay.show").forEach(function (modal) {
@@ -634,10 +500,8 @@ document.addEventListener("DOMContentLoaded", function () {
         partnerModal.setAttribute("aria-hidden", "false");
         document.body.classList.add("fp-modal-open");
 
-        setTimeout(function () {
-            const nameField = document.getElementById("fpPartnerName");
-            if (nameField) nameField.focus();
-        }, 150);
+        const nameField = document.getElementById("fpPartnerName");
+        if (nameField) nameField.focus();
     }
 
     partnerButtons.forEach(function (button) {
@@ -656,6 +520,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!anotherModalOpen) {
             document.body.classList.remove("fp-modal-open");
         }
+        if (partnerReturnFocus && typeof partnerReturnFocus.focus === "function") {
+            partnerReturnFocus.focus({ preventScroll: true });
+        }
+        partnerReturnFocus = null;
     }
 
     partnerModal.querySelectorAll("[data-close-modal]").forEach(function (button) {
@@ -669,8 +537,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && partnerModal.classList.contains("show")) {
+        if (!partnerModal.classList.contains("show")) return;
+        if (event.key === "Escape") {
             closePartnerForm();
+            return;
+        }
+        if (event.key !== "Tab") return;
+
+        const focusable = [...partnerModal.querySelectorAll(
+            'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])'
+        )].filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
         }
     });
 
@@ -686,45 +572,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-/* =========================================
-   FIX — BECOME A PARTNER OPENS FORM ONLY
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const partnerButtons = document.querySelectorAll(
-        "#fpHeader .fp-header-cta"
-    );
-
-    const partnerModal = document.getElementById("partnerFormModal");
-
-    if (!partnerModal || !partnerButtons.length) return;
-
-    function showPartnerForm(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-
-        // Close all other popups
-        document.querySelectorAll(".fp-modal-overlay").forEach(function (modal) {
-            modal.classList.remove("show");
-            modal.setAttribute("aria-hidden", "true");
-        });
-
-        // Open only partner form
-        partnerModal.classList.add("show");
-        partnerModal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("fp-modal-open");
-
-        setTimeout(function () {
-            const nameInput = document.getElementById("fpPartnerName");
-            if (nameInput) nameInput.focus();
-        }, 200);
-    }
-
-    partnerButtons.forEach(function (button) {
-        // Capture phase blocks the old popup action
-        button.addEventListener("click", showPartnerForm, true);
-    });
-
-});
