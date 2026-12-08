@@ -42,7 +42,7 @@
        PRELOADER
   ========================================== -->
 
-  <div class="preloader" id="preloader">
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading Bhosale Agro Mart services">
 
     <div class="preloader-content">
 
@@ -70,15 +70,8 @@
     <div class="container topbar-inner">
 
       <div class="topbar-left">
-
-        
-          +91 7720 912 812
-        
-
-        
-          info@bhosaleagromart.in
-        
-
+        <a href="tel:+917720912812">+91 7720 912 812</a>
+        <a href="mailto:info@bhosaleagromart.in">info@bhosaleagromart.in</a>
       </div>
 
       <div class="topbar-right">
@@ -244,7 +237,7 @@
               <img
                 src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1100&q=85"
                 alt="Green cultivated agricultural landscape"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
             </div>
@@ -371,6 +364,10 @@
     <section
       class="all-services-section"
       id="allServicesSection"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="allServicesTitle"
+      tabindex="-1"
       hidden
       aria-hidden="true"
     >
@@ -386,7 +383,7 @@
             DISCOVER OUR EXPERTISE
           </span>
 
-          <h2>
+          <h2 id="allServicesTitle">
             Our Agricultural
             <span>Services.</span>
           </h2>
@@ -413,9 +410,7 @@
 
           <!-- SERVICE 01 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="agriculture-consultancy"
             aria-haspopup="dialog"
           >
@@ -425,7 +420,7 @@
               <img
                 src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"
                 alt="Agricultural farmland and cultivated crop fields"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">01</span>
@@ -455,14 +450,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 02 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="irrigation-solutions"
             aria-haspopup="dialog"
           >
@@ -472,7 +465,7 @@
               <img
                 src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=900&q=85"
                 alt="Agricultural crops and irrigation water management"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">02</span>
@@ -502,14 +495,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 03 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="protected-cultivation"
             aria-haspopup="dialog"
           >
@@ -519,7 +510,7 @@
               <img
                 src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=85"
                 alt="Greenhouse and protected cultivation environment"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">03</span>
@@ -549,14 +540,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 04 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="organic-natural-farming"
             aria-haspopup="dialog"
           >
@@ -566,7 +555,7 @@
               <img
                 src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85"
                 alt="Fresh vegetables and natural agricultural produce"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">04</span>
@@ -596,14 +585,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 05 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="animal-husbandry"
             aria-haspopup="dialog"
           >
@@ -613,7 +600,7 @@
               <img
                 src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=85"
                 alt="Livestock and animal husbandry on a farm"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">05</span>
@@ -642,14 +629,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 06 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="farm-development"
             aria-haspopup="dialog"
           >
@@ -659,7 +644,7 @@
               <img
                 src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=85"
                 alt="Farm development and cultivated agricultural land"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">06</span>
@@ -689,14 +674,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 07 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="government-schemes"
             aria-haspopup="dialog"
           >
@@ -706,7 +689,7 @@
               <img
                 src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85"
                 alt="Official documents and paperwork for scheme assistance"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">07</span>
@@ -736,14 +719,12 @@
 
             </div>
 
-          </button>
+          </article>
 
 
           <!-- SERVICE 08 -->
 
-          <button
-            type="button"
-            class="service-card"
+          <article class="service-card" role="button" tabindex="0"
             data-service="agricultural-business"
             aria-haspopup="dialog"
           >
@@ -753,7 +734,7 @@
               <img
                 src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=85"
                 alt="Fresh farm produce displayed at an agricultural market"
-                loading="lazy"
+                loading="lazy" decoding="async"
               >
 
               <span class="service-card-number">08</span>
@@ -782,7 +763,7 @@
 
             </div>
 
-          </button>
+          </article>
 
 
         </div>
@@ -968,10 +949,10 @@
 
           <div class="service-modal-actions">
 
-            
+            <a class="service-modal-enquiry" id="serviceModalEnquiry" href="https://wa.me/917720912812" target="_blank" rel="noopener noreferrer">
               <span>Enquire About This Service</span>
-              <span class="service-enquiry-arrow">↗</span>
-            
+              <span class="service-enquiry-arrow" aria-hidden="true">↗</span>
+            </a>
 
             <button
               type="button"
@@ -1005,9 +986,9 @@
 
 
     <!-- FLOATING WHATSAPP BUTTON -->
-
-    
-      <span>WhatsApp</span>
+    <a class="floating-whatsapp whatsapp-float" href="https://wa.me/917720912812" target="_blank" rel="noopener noreferrer" aria-label="Chat with Bhosale Agro Mart on WhatsApp">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
     
 
 
