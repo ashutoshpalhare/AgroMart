@@ -18,79 +18,79 @@ document.addEventListener("DOMContentLoaded", function () {
     const messageInput = document.getElementById("memberMessage");
 
     let previousActiveElement = null;
+    let previousBodyOverflow = "";
 
     /* OPEN MEMBERSHIP POPUP */
-
     window.openMemberPopup = function () {
-
         if (!popup) return;
-
         previousActiveElement = document.activeElement;
-
+        previousBodyOverflow = document.body.style.overflow;
         popup.classList.add("active");
         popup.setAttribute("aria-hidden", "false");
-
         document.body.style.overflow = "hidden";
-
-        setTimeout(function () {
-            if (nameInput) {
-                nameInput.focus();
-            }
-        }, 250);
+        if (nameInput) nameInput.focus();
     };
-
 
     /* CLOSE MEMBERSHIP POPUP */
-
     window.closeMemberPopup = function () {
-
-        if (!popup) return;
-
+        if (!popup || !popup.classList.contains("active")) return;
         popup.classList.remove("active");
         popup.setAttribute("aria-hidden", "true");
-
-        document.body.style.overflow = "";
-
-        if (
-            previousActiveElement &&
-            typeof previousActiveElement.focus === "function"
-        ) {
+        document.body.style.overflow = previousBodyOverflow;
+        if (previousActiveElement && typeof previousActiveElement.focus === "function" && previousActiveElement.isConnected) {
             previousActiveElement.focus();
         }
+        previousActiveElement = null;
     };
 
-
-    /* CLOSE POPUP ON BACKDROP CLICK */
-
-    if (popup) {
-
-        popup.addEventListener("click", function (event) {
-
-            if (
-                event.target.classList.contains("member-popup-backdrop")
-            ) {
-                window.closeMemberPopup();
-            }
-
-        });
-
-    }
-
-
-    /* CLOSE POPUP WITH ESCAPE KEY */
-
-    document.addEventListener("keydown", function (event) {
-
-        if (
-            event.key === "Escape" &&
-            popup &&
-            popup.classList.contains("active")
-        ) {
-            window.closeMemberPopup();
-        }
-
+    /* OPEN / CLOSE CONTROLS */
+    document.querySelectorAll("[data-member-open]").forEach(function (trigger) {
+        trigger.addEventListener("click", window.openMemberPopup);
+    });
+    document.querySelectorAll("[data-member-close]").forEach(function (trigger) {
+        trigger.addEventListener("click", window.closeMemberPopup);
     });
 
+    /* ESCAPE + FOCUS CONTAINMENT */
+    document.addEventListener("keydown", function (event) {
+        if (!popup || !popup.classList.contains("active")) return;
+        if (event.key === "Escape") {
+            event.preventDefault();
+            window.closeMemberPopup();
+            return;
+        }
+        if (event.key !== "Tab") return;
+
+        const focusable = Array.from(popup.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function (element) {
+            return element.getClientRects().length > 0;
+        });
+        if (!focusable.length) {
+            event.preventDefault();
+            const dialog = popup.querySelector('[role="dialog"]');
+            if (dialog) dialog.focus();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !popup.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !popup.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    /* CLOSE WHEN THE BACKDROP ITSELF IS CLICKED */
+    if (popup) {
+        popup.addEventListener("click", function (event) {
+            if (event.target.classList.contains("member-popup-backdrop")) {
+                window.closeMemberPopup();
+            }
+        });
+    }
 
     /* PHONE NUMBER INPUT */
 
@@ -198,94 +198,7 @@ document.querySelectorAll(
 });
 
 
-/* 2. FAQ ACCORDION */
-document.querySelectorAll(
-  ".member-faq-item"
-).forEach(function (item) {
-
-  const question = item.querySelector(
-    ".member-faq-question"
-  );
-
-  if (!question) return;
-
-  question.addEventListener("click", function () {
-
-    const isOpen = item.classList.contains("active");
-
-    document.querySelectorAll(
-      ".member-faq-item"
-    ).forEach(function (otherItem) {
-
-      otherItem.classList.remove("active");
-
-      const otherQuestion = otherItem.querySelector(
-        ".member-faq-question"
-      );
-
-      if (otherQuestion) {
-        otherQuestion.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-      }
-
-    });
-
-    if (!isOpen) {
-      item.classList.add("active");
-
-      question.setAttribute(
-        "aria-expanded",
-        "true"
-      );
-    }
-
-  });
-
-});
-
-
-/* 3. POPUP KEYBOARD FOCUS CONTROL */
-document.addEventListener("keydown", function (event) {
-
-  const popup = document.getElementById("memberPopup");
-
-  if (!popup || !popup.classList.contains("active")) {
-    return;
-  }
-
-  if (event.key === "Tab") {
-
-    const focusableElements = popup.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled])'
-    );
-
-    if (!focusableElements.length) return;
-
-    const firstElement = focusableElements[0];
-    const lastElement =
-      focusableElements[focusableElements.length - 1];
-
-    if (
-      event.shiftKey &&
-      document.activeElement === firstElement
-    ) {
-      event.preventDefault();
-      lastElement.focus();
-    }
-
-    else if (
-      !event.shiftKey &&
-      document.activeElement === lastElement
-    ) {
-      event.preventDefault();
-      firstElement.focus();
-    }
-
-  }
-
-});
+/* Dialog focus containment is handled in the primary DOM-ready controller. */
 
 
 /* 4. BUTTON TOUCH FEEDBACK */
@@ -308,17 +221,7 @@ document.querySelectorAll(
 });
 
 
-/* 5. AUTOMATIC FOOTER YEAR */
-document.querySelectorAll(
-  ".member-footer-bottom"
-).forEach(function (footer) {
-
-  footer.innerHTML = footer.innerHTML.replace(
-    /2025|2026/g,
-    new Date().getFullYear()
-  );
-
-});
+/* Shared shell owns the footer year. */
 
 
 /* =========================================
