@@ -2787,3 +2787,50 @@ body.franchise-page {
         padding-right: 14px !important;
     }
 }
+
+
+/* Franchise page — shared AgroMart design tokens */
+.franchise-page {
+    --fp-charcoal: var(--bam-deep);
+    --fp-charcoal-light: var(--bam-forest);
+    --fp-terracotta: var(--bam-forest);
+    --fp-terracotta-dark: var(--bam-deep);
+    --fp-copper: var(--bam-gold);
+    --fp-cream: var(--bam-ivory);
+    --fp-cream-dark: var(--bam-sage);
+    --fp-white: var(--bam-paper);
+    --fp-text: var(--bam-ink);
+    --fp-muted: var(--bam-muted);
+    --fp-border: var(--bam-line);
+    --fp-shadow: var(--bam-shadow-md);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bam-ivory);
+    color: var(--bam-ink);
+}
+.franchise-page #fpHero h1,
+.franchise-page .fp-opportunity-heading h2,
+.franchise-page .fp-cta h2,
+.franchise-page .fp-modal-heading h2,
+.franchise-page .fp-vision-content h2,
+.franchise-page .fp-partner-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -.025em;
+}
+.franchise-page .fp-modal {
+    border-color: var(--bam-line);
+}
+.franchise-page .fp-modal-close:focus-visible,
+.franchise-page .fp-btn:focus-visible {
+    outline: 3px solid var(--bam-gold);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .franchise-page *,
+    .franchise-page *::before,
+    .franchise-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
