@@ -5266,3 +5266,24 @@ body.government-schemes-page {
         width: 100%;
     }
 }
+
+
+/* =========================================================
+   SHARED AGROMART THEME ALIGNMENT
+   Keep legacy component styles; map their tokens to the
+   current forest / ivory / gold design system.
+========================================================= */
+.government-schemes-page {
+    --gs-primary: var(--bam-forest, #174b35);
+    --gs-primary-dark: var(--bam-deep, #103b2a);
+    --gs-primary-deep: var(--bam-deepest, #0b291c);
+    --gs-secondary: var(--bam-leaf, #286448);
+    --gs-accent: var(--bam-gold, #d5a84b);
+    --gs-bg: var(--bam-ivory, #f7f8f3);
+    --gs-white: var(--bam-paper, #ffffff);
+    --gs-text: var(--bam-ink, #26352d);
+    --gs-muted: var(--bam-muted, #68756d);
+    --gs-border: var(--bam-line, #e2e8e1);
+    --gs-shadow: var(--bam-shadow-md, 0 14px 38px rgba(16, 59, 42, .10));
+    --gs-shadow-hover: var(--bam-shadow-lg, 0 24px 60px rgba(16, 59, 42, .15));
+}
