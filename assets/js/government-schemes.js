@@ -727,6 +727,8 @@ app.getSchemeData = function (schemeId) {
     const app = window.BAMSchemes;
     if (!app) return;
 
+    app.modalReturnFocus = null;
+
     app.openModal = function (modalId) {
         const modal = document.getElementById(modalId);
         if (!modal) {
@@ -734,7 +736,12 @@ app.getSchemeData = function (schemeId) {
             return;
         }
 
-        // Close any other open scheme modal.
+        const currentlyOpen = document.querySelector(".schemes-modal.is-open");
+        if (!currentlyOpen) {
+            app.modalReturnFocus = document.activeElement;
+        }
+
+        // Close any other open scheme modal without losing the original trigger.
         document.querySelectorAll(".schemes-modal.is-open").forEach(
             function (openModal) {
                 if (openModal !== modal) {
@@ -748,13 +755,17 @@ app.getSchemeData = function (schemeId) {
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("schemes-modal-open");
 
-        const panel = modal.querySelector(
-            ".schemes-modal-panel"
-        );
-
+        const panel = modal.querySelector(".schemes-modal-panel");
         if (panel) {
             panel.scrollTop = 0;
+            if (!panel.hasAttribute("tabindex")) panel.setAttribute("tabindex", "-1");
         }
+
+        const firstFocusable = modal.querySelector(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+
+        (firstFocusable || panel || modal).focus();
     };
 
     app.closeModal = function (modal) {
@@ -773,6 +784,12 @@ app.getSchemeData = function (schemeId) {
 
         if (!anotherOpenModal) {
             document.body.classList.remove("schemes-modal-open");
+
+            const returnFocus = app.modalReturnFocus;
+            app.modalReturnFocus = null;
+            if (returnFocus && typeof returnFocus.focus === "function" && returnFocus.isConnected) {
+                returnFocus.focus();
+            }
         }
     };
 
@@ -834,10 +851,40 @@ app.getSchemeData = function (schemeId) {
         }
     });
 
-    // Escape key closes open modal.
+    // Keep keyboard focus inside the active dialog and support Escape.
     document.addEventListener("keydown", function (event) {
+        const activeModal = document.querySelector(".schemes-modal.is-open");
+        if (!activeModal) return;
+
         if (event.key === "Escape") {
+            event.preventDefault();
             app.closeAllModals();
+            return;
+        }
+
+        if (event.key !== "Tab") return;
+
+        const focusable = Array.from(activeModal.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function (element) {
+            return element.getClientRects().length > 0;
+        });
+
+        if (!focusable.length) {
+            event.preventDefault();
+            activeModal.focus();
+            return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
         }
     });
 
@@ -1591,18 +1638,6 @@ app.getSchemeData = function (schemeId) {
     }
 
     /* =========================================
-       4. CURRENT YEAR
-    ========================================= */
-
-    const yearElement = document.getElementById(
-        "schemesCurrentYear"
-    );
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-
-    /* =========================================
        5. INITIALIZE ALL SCHEME FEATURES
     ========================================= */
 
@@ -1780,127 +1815,5 @@ app.getSchemeData = function (schemeId) {
         getAllSchemes().length,
         "schemes available."
     );
-
-})();
-/* ==========================================
-   BHOSALE AGRO MART
-   GOVERNMENT SCHEMES PAGE NAVIGATION FIX
-========================================== */
-
-(function () {
-    "use strict";
-
-    function initializeSchemesNavigation() {
-
-        const menuButton = document.getElementById("menuToggle");
-        const navigation = document.getElementById("mainNavigation");
-
-        if (!menuButton || !navigation) {
-            // Shared site navigation is initialized by shared-shell.js on this page.
-            return;
-        }
-
-        // Avoid duplicate event listeners
-        if (menuButton.dataset.schemesMenuReady === "true") return;
-        menuButton.dataset.schemesMenuReady = "true";
-
-        const menuIcon = menuButton.querySelector("i");
-
-        function openMenu() {
-            navigation.classList.add("active");
-            menuButton.classList.add("active");
-
-            menuButton.setAttribute("aria-expanded", "true");
-            menuButton.setAttribute("aria-label", "Close navigation menu");
-
-            if (menuIcon) {
-                menuIcon.classList.remove("fa-bars");
-                menuIcon.classList.add("fa-xmark");
-            }
-        }
-
-        function closeMenu() {
-            navigation.classList.remove("active");
-            menuButton.classList.remove("active");
-
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Open navigation menu");
-
-            if (menuIcon) {
-                menuIcon.classList.remove("fa-xmark");
-                menuIcon.classList.add("fa-bars");
-            }
-        }
-
-        menuButton.addEventListener("click", function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-
-            if (navigation.classList.contains("active")) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        });
-
-        navigation.addEventListener("click", function (event) {
-            const link = event.target.closest("a");
-
-            if (!link) return;
-
-            if (link.classList.contains("dropdown-toggle")) return;
-
-            closeMenu();
-        });
-
-        const moreButton = navigation.querySelector(".dropdown-toggle");
-
-        if (moreButton) {
-            moreButton.addEventListener("click", function (event) {
-                event.preventDefault();
-
-                const dropdown = moreButton.closest(".nav-dropdown");
-
-                if (dropdown) {
-                    dropdown.classList.toggle("open");
-                    dropdown.classList.toggle("dropdown-open");
-                }
-            });
-        }
-
-        document.addEventListener("click", function (event) {
-            if (
-                !navigation.contains(event.target) &&
-                !menuButton.contains(event.target)
-            ) {
-                closeMenu();
-            }
-        });
-
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                closeMenu();
-            }
-        });
-
-        window.addEventListener("resize", function () {
-            if (window.innerWidth > 900) {
-                closeMenu();
-            }
-        });
-
-        console.log("Government Schemes navigation initialized.");
-
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initializeSchemesNavigation,
-            { once: true }
-        );
-    } else {
-        initializeSchemesNavigation();
-    }
 
 })();
