@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
             ".fp-modal-overlay"
         );
 
-        if (modal) {
+        if (modal && modal.id !== "partnerFormModal") {
             closeModal(modal);
         }
 
@@ -231,7 +231,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("keydown", function (event) {
         const activeModal = document.querySelector(".fp-modal-overlay.show");
-        if (!activeModal) return;
+        if (!activeModal || activeModal.id === "partnerFormModal") return;
 
         if (event.key === "Escape") {
             closeAllModals();
