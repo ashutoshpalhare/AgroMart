@@ -151,3 +151,6 @@ body.products-details-page button:focus-visible, body.services-page button:focus
   outline: 3px solid #d5a84b;
   outline-offset: 3px;
 }
+
+/* Consistent minimum touch target for the drawer close control. */
+.bam-menu-close{width:44px;height:44px}

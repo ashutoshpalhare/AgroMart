@@ -291,9 +291,9 @@
     // ---------- HERO SLIDER ----------
 
     const heroImages = [
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=85",
-        "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=1920&q=85",
-        "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1920&q=85"
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1920&q=85"
     ];
 
     let heroIndex = 0;
