@@ -27,10 +27,13 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/agriculture-solutions.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../assets/css/shared-shell.css">
-<link rel="stylesheet" href="../assets/css/design-system.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/shared-shell.css">
+<link rel="stylesheet" href="../assets/css/design-system.css"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 </head>
 
 <body class="agriculture-solutions-page">
@@ -148,7 +151,7 @@
                 alt="Green agricultural farm"
                 class="agri-hero-image"
                 loading="eager"
-                onerror="this.style.display='none'; this.parentElement.classList.add('agri-image-fallback');">
+                onerror="this.style.display='none'; this.parentElement.classList.add('agri-image-fallback');" decoding="async">
 
             <div class="agri-hero-image-fallback">
                 <span>🌾</span>
@@ -827,7 +830,7 @@
         <form id="cropDiseaseForm">
             <label for="cropDiseaseImage">Select Crop Image</label>
             <input type="file" id="cropDiseaseImage" accept="image/*">
-            <img id="cropDiseasePreview" alt="Selected crop preview" hidden style="max-width:100%;margin-top:12px;border-radius:12px;">
+            <img id="cropDiseasePreview" alt="Selected crop preview" hidden style="max-width:100%;margin-top:12px;border-radius:12px;" decoding="async" loading="lazy">
 
             <label for="cropDiseaseNotes">Describe the concern</label>
             <textarea id="cropDiseaseNotes" rows="3" placeholder="Describe what you have noticed"></textarea>
