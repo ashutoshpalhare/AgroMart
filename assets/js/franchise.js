@@ -17,12 +17,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const body = document.body;
 
-    const header = document.getElementById("fpHeader");
-
-    const menuToggle = document.getElementById("fpMenuToggle");
-
-    const navigation = document.getElementById("fpNavigation");
-
     const modelsModal = document.getElementById("franchiseModelsModal");
 
     const detailsModal = document.getElementById("modelDetailsModal");
