@@ -350,6 +350,15 @@ if (servicesGrid) {
 
     });
 
+    servicesGrid.addEventListener("keydown", function (event) {
+        const card = event.target.closest(".service-card");
+        if (!card || !servicesGrid.contains(card)) return;
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            card.click();
+        }
+    });
+
 }
 
 
