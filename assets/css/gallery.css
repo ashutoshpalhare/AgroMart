@@ -2349,3 +2349,30 @@ iframe {
         min-width: 0;
     }
 }
+
+/* Gallery page alignment with the shared AgroMart visual system */
+:root {
+  --gallery-green: var(--bam-forest);
+  --gallery-dark: var(--bam-deep);
+  --gallery-deep: var(--bam-deep);
+  --gallery-light: var(--bam-sage);
+  --gallery-orange: var(--bam-gold);
+  --gallery-text: var(--bam-ink);
+  --gallery-muted: var(--bam-muted);
+  --gallery-border: var(--bam-line);
+  --gallery-font: "DM Sans", sans-serif;
+  --gallery-heading: "Playfair Display", Georgia, serif;
+}
+.gallery-filter[aria-pressed="true"] { background: var(--bam-forest); border-color: var(--bam-forest); color: var(--bam-paper); }
+.gallery-card[hidden] { display: none !important; }
+.gallery-lightbox[role="dialog"] { outline: none; }
+.gallery-lightbox button:focus-visible, .gallery-view-btn:focus-visible, .gallery-filter:focus-visible, .floating-whatsapp:focus-visible, .gallery-cta-buttons a:focus-visible { outline: 3px solid var(--bam-gold); outline-offset: 4px; }
+.floating-whatsapp {
+  position: fixed; z-index: 1100; right: 24px; bottom: 24px; width: 58px; height: 58px;
+  display: grid; place-items: center; border-radius: 50%; background: #1f9d55; color: #fff;
+  font-size: 30px; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.floating-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.24); }
+@media (max-width: 480px) { .floating-whatsapp { right: 15px; bottom: 18px; width: 51px; height: 51px; font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .gallery-hero .hero-background img, .preloader-logo { animation: none !important; } }
