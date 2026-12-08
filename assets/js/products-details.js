@@ -300,6 +300,8 @@
         const popupEnquiry = popup
             ? popup.querySelector(".product-popup-enquiry")
             : null;
+        const relatedProducts = popup ? popup.querySelector("#relatedProducts") : null;
+        const relatedProductLinks = popup ? popup.querySelector("#relatedProductLinks") : null;
 
         const backToTop = document.querySelector(
             ".back-to-top"
@@ -381,6 +383,33 @@
 
             }
 
+
+            if (relatedProducts && relatedProductLinks && catalog) {
+                const relatedMap = {
+                    irrigation:["pipes","pumps","greenhouse"], pipes:["irrigation","pumps","equipment"],
+                    pumps:["irrigation","pipes","equipment"], greenhouse:["irrigation","seeds","accessories"],
+                    equipment:["irrigation","pipes","accessories"], seeds:["fertilizers","organic","crop-protection"],
+                    fertilizers:["seeds","organic","crop-protection"], "crop-protection":["seeds","fertilizers","organic"],
+                    organic:["seeds","fertilizers","crop-protection"], accessories:["equipment","greenhouse","irrigation"],
+                    "animal-products":["organic","seeds","equipment"]
+                };
+                relatedProductLinks.replaceChildren();
+                (relatedMap[card.dataset.category] || []).forEach((category) => {
+                    const relatedCard = catalog.querySelector('.catalog-card[data-category="' + category + '"]');
+                    const relatedName = relatedCard?.querySelector(".catalog-content h3")?.textContent.trim();
+                    if (!relatedCard || !relatedName) return;
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = relatedName;
+                    button.addEventListener("click", () => {
+                        closeProductPopup();
+                        relatedCard.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"center"});
+                        window.setTimeout(() => openProductPopup(relatedCard), 180);
+                    });
+                    relatedProductLinks.appendChild(button);
+                });
+                relatedProducts.hidden = relatedProductLinks.children.length === 0;
+            }
 
             if (popupEnquiry) {
                 const message = "Namaste Bhosale Agro Mart, I am interested in " +
