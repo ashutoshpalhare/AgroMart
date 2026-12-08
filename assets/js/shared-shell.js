@@ -1,128 +1,27 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.getElementById("bamMenuToggle");
-    const drawer = document.getElementById("bamNavigationDrawer");
-    const overlay = document.getElementById("bamMenuOverlay");
-    const close = document.getElementById("bamMenuClose");
-    const search = document.getElementById("bamMenuSearch");
-    const links = [...document.querySelectorAll("#bamMainNavigation .nav-link")];
-    const navigation = document.getElementById("bamMainNavigation");
-    const headerActions = document.querySelector(".site-header .header-actions");
-    const desktopNav = document.createElement("nav");
-    desktopNav.className = "bam-desktop-navigation";
-    desktopNav.setAttribute("aria-label", "Primary navigation");
-    const desktopTargets = ["index.html", "about.html", "products-details.html", "services.html"];
-    desktopTargets.forEach(page => {
-        const source = links.find(link => link.dataset.page === page);
-        if (!source) return;
-        const item = document.createElement("a");
-        item.href = source.href;
-        item.textContent = source.querySelector("span")?.textContent.trim() || source.textContent.trim();
-        item.className = "bam-desktop-link";
-        item.dataset.page = page;
-        desktopNav.appendChild(item);
-    });
-    const contactSource = document.querySelector(".bam-drawer-contact-btn");
-    if (contactSource) {
-        const contactItem = document.createElement("a");
-        contactItem.href = contactSource.href;
-        contactItem.textContent = "Contact";
-        contactItem.className = "bam-desktop-link bam-desktop-contact";
-        desktopNav.appendChild(contactItem);
-    }
-    if (headerActions && desktopNav.children.length) {
-        headerActions.before(desktopNav);
-        const currentPath = window.location.pathname.replace(/\\/$/, "/index.html");
-        desktopNav.querySelectorAll(".bam-desktop-link").forEach(item => {
-            const itemPath = new URL(item.href, window.location.href).pathname.replace(/\\/$/, "/index.html");
-            if (itemPath === currentPath) {
-                item.classList.add("active");
-                item.setAttribute("aria-current", "page");
-            }
-        });
-    }
-    let previousFocus = null;
-    let noResults = null;
-
-    if (navigation) {
-        noResults = document.createElement("p");
-        noResults.className = "bam-menu-no-results";
-        noResults.textContent = "No matching pages found.";
-        noResults.setAttribute("role", "status");
-        noResults.hidden = true;
-        navigation.insertAdjacentElement("afterend", noResults);
-    }
-
-    const closeMenu = (restoreFocus = true) => {
-        drawer?.classList.remove("active");
-        overlay?.classList.remove("active");
-        toggle?.setAttribute("aria-expanded", "false");
-        drawer?.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("bam-menu-open");
-        if (restoreFocus && previousFocus) previousFocus.focus();
-    };
-
-    const openMenu = () => {
-        previousFocus = document.activeElement;
-        drawer?.classList.add("active");
-        overlay?.classList.add("active");
-        toggle?.setAttribute("aria-expanded", "true");
-        drawer?.setAttribute("aria-hidden", "false");
-        document.body.classList.add("bam-menu-open");
-        search?.focus({ preventScroll: true });
-    };
-
-    toggle?.addEventListener("click", () => {
-        drawer?.classList.contains("active") ? closeMenu() : openMenu();
-    });
-    close?.addEventListener("click", closeMenu);
-    overlay?.addEventListener("click", closeMenu);
-    document.addEventListener("keydown", event => {
-        if (!drawer?.classList.contains("active")) return;
-        if (event.key === "Escape") {
-            closeMenu();
-            return;
-        }
-        if (event.key !== "Tab") return;
-        const focusable = [...drawer.querySelectorAll(
-            'a[href]:not([hidden]),button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])'
-        )].filter(element => element.getClientRects().length > 0);
-        if (!focusable.length) {
-            event.preventDefault();
-            return;
-        }
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    });
-
-    links.forEach(link => {
-        const target = new URL(link.href, window.location.href);
-        const currentPath = window.location.pathname.replace(/\/$/, "/index.html");
-        const targetPath = target.pathname.replace(/\/$/, "/index.html");
-        if (currentPath === targetPath) {
-            link.classList.add("active");
-            link.setAttribute("aria-current", "page");
-        }
-        link.addEventListener("click", closeMenu);
-    });
-
-    search?.addEventListener("input", () => {
-        const query = search.value.trim().toLocaleLowerCase();
-        let visibleCount = 0;
-        links.forEach(link => {
-            link.hidden = !link.textContent.toLocaleLowerCase().includes(query);
-            if (!link.hidden) visibleCount++;
-        });
-        if (noResults) noResults.hidden = !query || visibleCount > 0;
-    });
-
-    document.querySelectorAll(".bam-current-year").forEach(node => {
-        node.textContent = String(new Date().getFullYear());
-    });
-});
+/* Bhosale Agro Mart shared shell — static, accessible and GitHub Pages-safe. */
+(() => {
+"use strict";
+const pages=[["index.html","Home","fa-house"],["about.html","About Us","fa-building"],["agriculture-solutions.html","Agriculture Solutions","fa-seedling"],["agro-consultancy.html","Agro Consultancy","fa-user-tie"],["careers.html","Careers","fa-briefcase"],["farmer-corner.html","Farmer Corner","fa-wheat-awn"],["franchise.html","Franchise","fa-handshake"],["gallery.html","Gallery","fa-images"],["government-schemes.html","Government Schemes","fa-landmark"],["membership.html","Membership","fa-id-card"],["products-details.html","Products","fa-box-open"],["services.html","Services","fa-gears"],["contact.html","Contact","fa-envelope"]];
+const inPages=/\/pages\/[^/]*$/.test(location.pathname),root=inPages?"../":"",pageBase=inPages?"":"pages/",current=location.pathname.split("/").pop()||"index.html",href=f=>f==="index.html"?root+"index.html":pageBase+f,logo=root+"assets/images/bam-mark.svg";
+const nav=pages.filter(([f])=>f!=="contact.html").map(([f,n,i])=>'<a class="nav-link'+(f===current?' active':'')+'" href="'+href(f)+'" data-page="'+f+'"'+(f===current?' aria-current="page"':'')+'><i class="fa-solid '+i+'" aria-hidden="true"></i><span>'+n+'</span><i class="fa-solid fa-chevron-right nav-arrow" aria-hidden="true"></i></a>').join("");
+const header='<header class="site-header" id="siteHeader"><a href="'+root+'index.html" class="brand-logo" aria-label="Bhosale Agro Mart home"><img src="'+logo+'" width="54" height="54" alt="Bhosale Agro Mart"><span class="brand-text"><strong>Bhosale Agro Mart</strong><small>GROWING TOGETHER</small></span></a><div class="header-actions"><a class="header-contact-btn" href="'+href("contact.html")+'"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Enquire Now</span></a><button class="menu-toggle" id="bamMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="bamNavigationDrawer"><span></span><span></span><span></span></button></div></header><div class="bam-menu-overlay" id="bamMenuOverlay" aria-hidden="true"></div><aside class="bam-navigation-drawer" id="bamNavigationDrawer" aria-label="Main navigation" aria-hidden="true" inert><div class="bam-drawer-header"><a class="bam-drawer-brand" href="'+root+'index.html"><img src="'+logo+'" width="46" height="46" alt=""><span><strong>Bhosale Agro Mart</strong><span>Growing Together</span></span></a><button class="bam-menu-close" id="bamMenuClose" type="button" aria-label="Close navigation menu">&times;</button></div><label class="bam-menu-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="bamMenuSearch" placeholder="Search menu..." aria-label="Search navigation menu"></label><nav class="bam-main-navigation" id="bamMainNavigation" aria-label="Site pages">'+nav+'</nav><p class="bam-menu-no-results" role="status" hidden>No matching pages found.</p><div class="bam-drawer-footer"><p>Need assistance with agriculture?</p><a class="bam-drawer-contact-btn" href="'+href("contact.html")+'">Contact Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></aside>';
+const footer='<footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img class="footer-logo" src="'+logo+'" width="64" height="64" loading="lazy" decoding="async" alt="Bhosale Agro Mart"><h3>Bhosale Agro Mart</h3><p>Empowering agriculture through products, services, knowledge and modern farming solutions. Growing together with farmers and agricultural communities.</p></div><div class="footer-links"><h4>Quick Links</h4><a href="'+root+'index.html">Home</a><a href="'+href("about.html")+'">About Us</a><a href="'+href("agriculture-solutions.html")+'">Agriculture Solutions</a><a href="'+href("agro-consultancy.html")+'">Agro Consultancy</a><a href="'+href("services.html")+'">Services</a><a href="'+href("products-details.html")+'">Products</a></div><div class="footer-links"><h4>Explore More</h4><a href="'+href("farmer-corner.html")+'">Farmer Corner</a><a href="'+href("government-schemes.html")+'">Government Schemes</a><a href="'+href("membership.html")+'">Membership</a><a href="'+href("franchise.html")+'">Franchise</a><a href="'+href("careers.html")+'">Careers</a><a href="'+href("gallery.html")+'">Gallery</a></div><div class="footer-contact"><h4>Get In Touch</h4><p>For product information, agricultural services, membership and business enquiries, connect with our team.</p><a class="footer-enquiry-btn" href="'+href("contact.html")+'">Contact Bhosale Agro Mart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="footer-bottom"><p>&copy; <span class="bam-current-year"></span> Bhosale Agro Mart. All Rights Reserved.</p><a href="'+root+'index.html">Back to Home <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></div></footer>';
+function init(){
+if(document.querySelector(".site-header")||document.querySelector(".bam-navigation-drawer"))return;
+document.body.insertAdjacentHTML("afterbegin",header);
+const footerAnchor=document.querySelector(".floating-whatsapp, .back-to-top");
+if(footerAnchor)footerAnchor.insertAdjacentHTML("beforebegin",footer);else document.body.insertAdjacentHTML("beforeend",footer);
+const toggle=document.getElementById("bamMenuToggle"),drawer=document.getElementById("bamNavigationDrawer"),overlay=document.getElementById("bamMenuOverlay"),close=document.getElementById("bamMenuClose"),search=document.getElementById("bamMenuSearch"),navigation=document.getElementById("bamMainNavigation"),noResults=document.querySelector(".bam-menu-no-results"),links=[...navigation.querySelectorAll(".nav-link")];
+const desktop=document.createElement("nav");desktop.className="bam-desktop-navigation";desktop.setAttribute("aria-label","Primary navigation");
+["index.html","about.html","products-details.html","services.html"].forEach(file=>{const source=links.find(a=>a.dataset.page===file);if(!source)return;const a=document.createElement("a");a.href=source.href;a.textContent=source.querySelector("span").textContent.trim();a.className="bam-desktop-link";a.dataset.page=file;if(file===current){a.classList.add("active");a.setAttribute("aria-current","page");}desktop.appendChild(a);});
+if(desktop.children.length)document.querySelector(".site-header .header-actions").before(desktop);
+let previousFocus=null;
+function closeMenu(restore=true){drawer.classList.remove("active");overlay.classList.remove("active");drawer.setAttribute("aria-hidden","true");drawer.setAttribute("inert","");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation menu");document.body.classList.remove("bam-menu-open","menu-open");if(restore&&previousFocus)previousFocus.focus();}
+function openMenu(){previousFocus=document.activeElement;drawer.removeAttribute("inert");drawer.classList.add("active");overlay.classList.add("active");drawer.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation menu");document.body.classList.add("bam-menu-open","menu-open");search.focus({preventScroll:true});}
+toggle.addEventListener("click",()=>drawer.classList.contains("active")?closeMenu():openMenu());close.addEventListener("click",()=>closeMenu());overlay.addEventListener("click",()=>closeMenu());links.forEach(a=>a.addEventListener("click",()=>closeMenu(false)));
+document.addEventListener("keydown",e=>{if(!drawer.classList.contains("active"))return;if(e.key==="Escape"){e.preventDefault();closeMenu();return;}if(e.key!=="Tab")return;const focusable=[...drawer.querySelectorAll('a[href]:not([hidden]),button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])')].filter(el=>!el.hidden&&el.getClientRects().length);if(!focusable.length){e.preventDefault();return;}if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable[focusable.length-1].focus();}else if(!e.shiftKey&&document.activeElement===focusable[focusable.length-1]){e.preventDefault();focusable[0].focus();}});
+search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase();let count=0;links.forEach(a=>{a.hidden=!a.textContent.toLocaleLowerCase().includes(q);if(!a.hidden)count++;});noResults.hidden=!q||count>0;});
+document.querySelectorAll(".bam-current-year").forEach(node=>node.textContent=String(new Date().getFullYear()));
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
