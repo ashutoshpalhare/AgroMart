@@ -13,55 +13,7 @@
     const $$ = (selector, parent = document) =>
         [...parent.querySelectorAll(selector)];
 
-    // ---------- MENU SYSTEM ----------
-
-    const menuToggle = $("#menuToggle");
-    const menuClose = $("#menuClose");
-    const menuOverlay = $("#menuOverlay");
-    const navigation = $("#mainNavigation");
-
-    function openMenu() {
-        if (!navigation) return;
-
-        navigation.classList.add("active");
-        menuOverlay?.classList.add("active");
-
-        navigation.setAttribute("aria-hidden", "false");
-        menuToggle?.setAttribute("aria-expanded", "true");
-        document.body.classList.add("menu-open");
-    }
-
-    function closeMenu() {
-        if (!navigation) return;
-
-        navigation.classList.remove("active");
-        menuOverlay?.classList.remove("active");
-
-        navigation.setAttribute("aria-hidden", "true");
-        menuToggle?.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("menu-open");
-    }
-
-    menuToggle?.addEventListener("click", openMenu);
-    menuClose?.addEventListener("click", closeMenu);
-    menuOverlay?.addEventListener("click", closeMenu);
-
-    // Close menu after clicking a navigation link
-    $$("#mainNavigationLinks a").forEach(link => {
-        link.addEventListener("click", closeMenu);
-    });
-
-    // Menu search
-    const menuSearch = $("#menuSearch");
-
-    menuSearch?.addEventListener("input", () => {
-        const searchText = menuSearch.value.trim().toLowerCase();
-
-        $$("#mainNavigationLinks .nav-link").forEach(link => {
-            const match = link.textContent.toLowerCase().includes(searchText);
-            link.style.display = match ? "" : "none";
-        });
-    });
+    // Site menu/drawer is handled by js/main.js
 
     // ---------- CONTENT PANELS ----------
 
@@ -226,7 +178,6 @@
     // Escape key closes menu, popup and lightbox
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
-            closeMenu();
 
             if (popupOverlay && !popupOverlay.hidden) {
                 closePopup();
