@@ -8,33 +8,33 @@
 /* ---------- DESIGN TOKENS ---------- */
 
 :root {
-    --career-green: #176b45;
-    --career-green-dark: #0d3b29;
-    --career-green-deep: #092d1e;
-    --career-green-light: #eaf5e6;
+    --career-green: #174b35;
+    --career-green-dark: #103b2a;
+    --career-green-deep: #0a2a1e;
+    --career-green-light: #eaf3ed;
     --career-lime: #dff3b1;
-    --career-gold: #f4b942;
+    --career-gold: #d5a84b;
 
-    --career-ink: #183329;
+    --career-ink: #103b2a;
     --career-text: #52665b;
     --career-muted: #78877d;
 
     --career-white: #ffffff;
     --career-paper: #f7faf6;
-    --career-border: #e2ebe1;
+    --career-border: #eaf3ed;
 
     --career-radius-sm: 14px;
     --career-radius-md: 22px;
     --career-radius-lg: 30px;
 
     --career-shadow-sm:
-        0 8px 24px rgba(13, 59, 41, 0.06);
+        0 8px 24px rgba(16,59,42,0.06);
 
     --career-shadow-md:
-        0 18px 45px rgba(13, 59, 41, 0.10);
+        0 18px 45px rgba(16,59,42,0.10);
 
     --career-shadow-lg:
-        0 28px 75px rgba(13, 59, 41, 0.16);
+        0 28px 75px rgba(16,59,42,0.16);
 
     --career-transition:
         0.3s ease;
@@ -119,9 +119,9 @@ section[id] {
     background:
         radial-gradient(
             circle at 50% 35%,
-            #1d754c 0%,
-            #103e2b 45%,
-            #092d1e 100%
+            #286448 0%,
+            #103b2a 45%,
+            #0a2a1e 100%
         );
 
     color: var(--career-white);
@@ -153,7 +153,7 @@ section[id] {
 
 .loader-content h2 {
     margin: 0 0 8px;
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.7rem;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -233,12 +233,12 @@ section[id] {
     z-index: 1000;
 
     background: rgba(255, 255, 255, 0.94);
-    border-bottom: 1px solid rgba(226, 235, 225, 0.8);
+    border-bottom: 1px solid rgba(234,243,237,0.8);
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    box-shadow: 0 5px 25px rgba(13, 59, 41, 0.035);
+    box-shadow: 0 5px 25px rgba(16,59,42,0.035);
 }
 
 .header-inner {
@@ -268,12 +268,12 @@ section[id] {
     border-radius: 16px;
     background: linear-gradient(
         135deg,
-        #e8f5d7,
+        #eaf3ed,
         #f5f9eb
     );
 
     font-size: 1.65rem;
-    box-shadow: inset 0 0 0 1px rgba(23, 107, 69, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(23,75,53,0.08);
 }
 
 .logo-text {
@@ -284,7 +284,7 @@ section[id] {
 
 .logo-text strong {
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.12rem;
     font-weight: 800;
     letter-spacing: -0.025em;
@@ -340,7 +340,7 @@ section[id] {
 .nav-list > li > a:hover,
 .nav-list > li > a.active {
     color: var(--career-green);
-    background: #eef7e9;
+    background: #eaf3ed;
 }
 
 .nav-list > li > a.active {
@@ -539,9 +539,9 @@ section[id] {
     background:
         linear-gradient(
             105deg,
-            rgba(7, 37, 25, 0.94) 0%,
-            rgba(13, 68, 42, 0.82) 48%,
-            rgba(16, 77, 47, 0.42) 100%
+            rgba(10,42,30,0.94) 0%,
+            rgba(16,59,42,0.82) 48%,
+            rgba(23,75,53,0.42) 100%
         ),
         url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85")
         center / cover no-repeat;
@@ -589,7 +589,7 @@ section[id] {
     background:
         linear-gradient(
             90deg,
-            rgba(5, 35, 23, 0.22),
+            rgba(10,42,30,0.22),
             transparent 75%
         );
 }
@@ -627,7 +627,7 @@ section[id] {
     border-radius: 50%;
     background: var(--career-gold);
 
-    box-shadow: 0 0 0 5px rgba(244, 185, 66, 0.12);
+    box-shadow: 0 0 0 5px rgba(213,168,75,0.12);
 }
 
 .careers-hero h1 {
@@ -635,7 +635,7 @@ section[id] {
     margin: 0 0 25px;
 
     color: var(--career-white);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(2.8rem, 6.2vw, 5.4rem);
     font-weight: 800;
     line-height: 1.02;
@@ -750,7 +750,7 @@ section[id] {
     width: 38%;
     height: 38%;
 
-    border: 2px solid #d9eacb;
+    border: 2px solid #cfe3d6;
     border-radius: 26px;
 }
 
@@ -770,7 +770,7 @@ section[id] {
     border-radius: 18px;
 
     color: var(--career-white);
-    background: rgba(13, 59, 41, 0.82);
+    background: rgba(16,59,42,0.82);
 
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -799,7 +799,7 @@ section[id] {
 }
 
 .careers-image-label strong {
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.05rem;
     font-weight: 800;
 }
@@ -820,11 +820,11 @@ section[id] {
     margin-bottom: 18px;
     padding: 9px 15px;
 
-    border: 1px solid #dcebd5;
+    border: 1px solid #cfe3d6;
     border-radius: 999px;
 
     color: var(--career-green);
-    background: #f0f8e9;
+    background: #eaf3ed;
 
     font-size: 0.73rem;
     font-weight: 800;
@@ -843,7 +843,7 @@ section[id] {
     margin: 0 0 20px;
 
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(2.1rem, 4.4vw, 3.5rem);
     font-weight: 800;
     line-height: 1.1;
@@ -896,7 +896,7 @@ section[id] {
 
 .careers-intro-point:hover {
     transform: translateY(-4px);
-    border-color: #c7dfc2;
+    border-color: #cfe3d6;
     box-shadow: var(--career-shadow-sm);
 }
 
@@ -912,7 +912,7 @@ section[id] {
     border-radius: 8px;
 
     color: var(--career-green);
-    background: #e4f2d9;
+    background: #eaf3ed;
 
     font-size: 0.8rem;
     font-weight: 900;
@@ -983,13 +983,13 @@ section[id] {
 
     padding: 34px 30px 32px;
 
-    border: 1px solid rgba(226, 235, 225, 0.9);
+    border: 1px solid rgba(234,243,237,0.9);
     border-radius: var(--career-radius-md);
 
     background: rgba(255, 255, 255, 0.92);
 
     box-shadow:
-        0 8px 30px rgba(13, 59, 41, 0.035);
+        0 8px 30px rgba(16,59,42,0.035);
 
     transition:
         transform var(--career-transition),
@@ -1021,10 +1021,10 @@ section[id] {
 .careers-why-card:hover {
     transform: translateY(-8px);
 
-    border-color: #c8dfc0;
+    border-color: #cfe3d6;
 
     box-shadow:
-        0 22px 55px rgba(13, 59, 41, 0.11);
+        0 22px 55px rgba(16,59,42,0.11);
 }
 
 .careers-why-card:hover::before {
@@ -1043,21 +1043,21 @@ section[id] {
     height: 68px;
     margin-bottom: 25px;
 
-    border: 1px solid #e0edd8;
+    border: 1px solid #eaf3ed;
     border-radius: 21px;
 
     background:
         linear-gradient(
             145deg,
-            #f3f9e9,
-            #e6f3d9
+            #eaf3ed,
+            #eaf3ed
         );
 
     font-size: 2rem;
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 8px 20px rgba(23, 107, 69, 0.06);
+        0 8px 20px rgba(23,75,53,0.06);
 
     transition:
         transform var(--career-transition),
@@ -1076,7 +1076,7 @@ section[id] {
     margin: 0 0 13px;
 
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.28rem;
     font-weight: 800;
     line-height: 1.3;
@@ -1136,7 +1136,7 @@ section[id] {
     background: var(--career-white);
 
     box-shadow:
-        0 8px 28px rgba(13, 59, 41, 0.045);
+        0 8px 28px rgba(16,59,42,0.045);
 
     transition:
         transform var(--career-transition),
@@ -1170,10 +1170,10 @@ section[id] {
 .career-job-card:hover {
     transform: translateY(-8px);
 
-    border-color: #c7dfc0;
+    border-color: #cfe3d6;
 
     box-shadow:
-        0 22px 55px rgba(13, 59, 41, 0.11);
+        0 22px 55px rgba(16,59,42,0.11);
 }
 
 .career-job-card:hover::before {
@@ -1205,8 +1205,8 @@ section[id] {
     background:
         linear-gradient(
             145deg,
-            #f0f8e8,
-            #e1f0d5
+            #eaf3ed,
+            #eaf3ed
         );
 
     font-size: 1.75rem;
@@ -1218,7 +1218,7 @@ section[id] {
 
 .career-job-card:hover .career-job-icon {
     transform: translateY(-3px) rotate(-5deg);
-    background: #e5f4d5;
+    background: #eaf3ed;
 }
 
 
@@ -1232,11 +1232,11 @@ section[id] {
     max-width: 60%;
     padding: 8px 12px;
 
-    border: 1px solid #e0ecd9;
+    border: 1px solid #eaf3ed;
     border-radius: 999px;
 
     color: var(--career-green);
-    background: #f4f9ef;
+    background: #eaf3ed;
 
     font-size: 0.7rem;
     font-weight: 800;
@@ -1251,7 +1251,7 @@ section[id] {
     margin: 0 0 13px;
 
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.32rem;
     font-weight: 800;
     line-height: 1.3;
@@ -1280,8 +1280,8 @@ section[id] {
     margin-top: auto;
     padding: 18px 0;
 
-    border-top: 1px solid #edf2eb;
-    border-bottom: 1px solid #edf2eb;
+    border-top: 1px solid #eaf3ed;
+    border-bottom: 1px solid #eaf3ed;
 }
 
 .career-job-details span {
@@ -1307,11 +1307,11 @@ section[id] {
     margin-top: 20px;
     padding: 13px 16px;
 
-    border: 1px solid #dcebd5;
+    border: 1px solid #cfe3d6;
     border-radius: 13px;
 
     color: var(--career-green);
-    background: #f5faef;
+    background: #eaf3ed;
 
     font-size: 0.85rem;
     font-weight: 800;
@@ -1365,14 +1365,14 @@ section[id] {
     margin-top: 30px;
     padding: 20px 24px;
 
-    border: 1px solid #e4eddc;
+    border: 1px solid #eaf3ed;
     border-radius: 18px;
 
     color: var(--career-text);
     background:
         linear-gradient(
             120deg,
-            #f5faef,
+            #eaf3ed,
             #fbfdf8
         );
 
@@ -1392,7 +1392,7 @@ section[id] {
     border-radius: 10px;
 
     color: var(--career-green);
-    background: #e4f1d9;
+    background: #eaf3ed;
 
     font-size: 1rem;
     font-weight: 900;
@@ -1414,7 +1414,7 @@ section[id] {
             rgba(223, 243, 177, 0.25),
             transparent 28%
         ),
-        #f6faf4;
+        #eaf3ed;
 }
 
 
@@ -1441,7 +1441,7 @@ section[id] {
     margin: 0 0 22px;
 
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(2.4rem, 4.5vw, 3.8rem);
     font-weight: 800;
     line-height: 1.08;
@@ -1486,13 +1486,13 @@ section[id] {
     height: 48px;
     flex: 0 0 48px;
 
-    border: 1px solid #d7e8cc;
+    border: 1px solid #cfe3d6;
     border-radius: 15px;
 
     color: var(--career-green);
-    background: #eaf5e2;
+    background: #eaf3ed;
 
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 0.9rem;
     font-weight: 800;
 
@@ -1517,7 +1517,7 @@ section[id] {
     margin: 2px 0 7px;
 
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.08rem;
     font-weight: 800;
 }
@@ -1541,13 +1541,13 @@ section[id] {
     margin-top: 35px;
     padding: 20px 22px;
 
-    border: 1px solid #dcebd5;
+    border: 1px solid #cfe3d6;
     border-radius: 19px;
 
     background:
         linear-gradient(
             135deg,
-            #edf7e6,
+            #eaf3ed,
             #ffffff
         );
 
@@ -1578,7 +1578,7 @@ section[id] {
 
 .career-contact-box strong {
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 0.92rem;
     font-weight: 800;
 }
@@ -1604,14 +1604,14 @@ section[id] {
 
     padding: clamp(26px, 4vw, 42px);
 
-    border: 1px solid rgba(226, 235, 225, 0.9);
+    border: 1px solid rgba(234,243,237,0.9);
     border-radius: 30px;
 
     background: rgba(255, 255, 255, 0.96);
 
     box-shadow:
-        0 25px 70px rgba(13, 59, 41, 0.10),
-        0 3px 12px rgba(13, 59, 41, 0.035);
+        0 25px 70px rgba(16,59,42,0.10),
+        0 3px 12px rgba(16,59,42,0.035);
 }
 
 .career-application-form-wrapper::before {
@@ -1647,14 +1647,14 @@ section[id] {
     height: 58px;
     margin-bottom: 20px;
 
-    border: 1px solid #e0edd8;
+    border: 1px solid #eaf3ed;
     border-radius: 18px;
 
     background:
         linear-gradient(
             145deg,
-            #f1f8e8,
-            #e2f1d5
+            #eaf3ed,
+            #eaf3ed
         );
 
     font-size: 1.8rem;
@@ -1664,7 +1664,7 @@ section[id] {
     margin: 0 0 10px;
 
     color: var(--career-green-dark);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 800;
     letter-spacing: -0.035em;
@@ -1705,7 +1705,7 @@ section[id] {
 /* ---------- FORM LABELS ---------- */
 
 .career-form-group label {
-    color: #294b37;
+    color: #174b35;
     font-size: 0.84rem;
     font-weight: 800;
     line-height: 1.5;
@@ -1723,7 +1723,7 @@ section[id] {
 
     padding: 15px 16px;
 
-    border: 1px solid #dfe9dd;
+    border: 1px solid #eaf3ed;
     border-radius: 13px;
 
     outline: none;
@@ -1767,7 +1767,7 @@ section[id] {
     background: var(--career-white);
 
     box-shadow:
-        0 0 0 4px rgba(23, 107, 69, 0.09);
+        0 0 0 4px rgba(23,75,53,0.09);
 }
 
 
@@ -1791,10 +1791,10 @@ section[id] {
 
     padding: 16px;
 
-    border: 1px solid #e5eddf;
+    border: 1px solid #eaf3ed;
     border-radius: 14px;
 
-    background: #f7faf4;
+    background: #eaf3ed;
 }
 
 .career-form-consent input[type="checkbox"] {
@@ -1836,15 +1836,15 @@ section[id] {
     background:
         linear-gradient(
             135deg,
-            #1b754b,
-            #0d4d31
+            #286448,
+            #174b35
         );
 
     font-size: 0.95rem;
     font-weight: 800;
 
     box-shadow:
-        0 12px 25px rgba(23, 107, 69, 0.18);
+        0 12px 25px rgba(23,75,53,0.18);
 
     transition:
         transform var(--career-transition),
@@ -1875,12 +1875,12 @@ section[id] {
     background:
         linear-gradient(
             135deg,
-            #218454,
-            #0d3b29
+            #286448,
+            #103b2a
         );
 
     box-shadow:
-        0 17px 32px rgba(23, 107, 69, 0.25);
+        0 17px 32px rgba(23,75,53,0.25);
 }
 
 .career-submit-btn:hover span {
@@ -1930,14 +1930,14 @@ section[id] {
         ),
         linear-gradient(
             125deg,
-            #0b3322,
-            #176b45
+            #103b2a,
+            #174b35
         ) !important;
 
     padding: clamp(32px, 6vw, 70px) !important;
 
     box-shadow:
-        0 25px 70px rgba(13, 59, 41, 0.17);
+        0 25px 70px rgba(16,59,42,0.17);
 }
 
 .careers-final-cta-box::before {
@@ -1980,7 +1980,7 @@ section[id] {
     margin: 0 0 22px;
 
     color: #ffffff !important;
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(2.2rem, 4.5vw, 3.8rem);
     font-weight: 800;
     line-height: 1.08;
@@ -2026,10 +2026,10 @@ section[id] {
     background:
         radial-gradient(
             circle at 80% 0%,
-            rgba(43, 123, 75, 0.22),
+            rgba(40,100,72,0.22),
             transparent 30%
         ),
-        #092d1e !important;
+        #0a2a1e !important;
 }
 
 .footer-grid {
@@ -2074,7 +2074,7 @@ section[id] {
 
 .footer-brand strong {
     color: #ffffff;
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.05rem;
     font-weight: 800;
 }
@@ -2102,7 +2102,7 @@ section[id] {
     margin: 0 0 23px;
 
     color: #ffffff;
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1.05rem;
     font-weight: 800;
 }
@@ -2211,13 +2211,13 @@ section[id] {
     border-radius: 50%;
 
     color: #ffffff;
-    background: #20b86a;
+    background: #3d7d5c;
 
     font-size: 1.8rem;
     font-weight: 800;
 
     box-shadow:
-        0 10px 30px rgba(13, 59, 41, 0.24);
+        0 10px 30px rgba(16,59,42,0.24);
 
     transition:
         transform 0.25s ease,
@@ -2228,7 +2228,7 @@ section[id] {
     transform: translateY(-5px) scale(1.04);
 
     box-shadow:
-        0 16px 38px rgba(13, 59, 41, 0.3);
+        0 16px 38px rgba(16,59,42,0.3);
 }
 
 .floating-whatsapp span {
@@ -2250,7 +2250,7 @@ section[id] {
     width: 46px;
     height: 46px;
 
-    border: 1px solid #dcebd5;
+    border: 1px solid #cfe3d6;
     border-radius: 15px;
 
     color: var(--career-green);
@@ -2421,7 +2421,7 @@ section[id] {
         background: rgba(255, 255, 255, 0.98);
         border-bottom: 1px solid var(--career-border);
 
-        box-shadow: 0 15px 30px rgba(13, 59, 41, 0.08);
+        box-shadow: 0 15px 30px rgba(16,59,42,0.08);
 
         opacity: 0;
         visibility: hidden;
@@ -2476,7 +2476,7 @@ section[id] {
         border-radius: 12px;
 
         box-shadow: none;
-        background: #f6faf4;
+        background: #eaf3ed;
 
         opacity: 1;
         visibility: visible;
