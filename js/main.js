@@ -4,7 +4,7 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var drawer = $("#amDrawer"), overlay = $("#amOverlay"), toggle = $("#amMenuToggle"), lastFocus = null;
+  var drawer = $("#amDrawer"), overlay = $("#amOverlay"), toggle = $("#amMenuToggle"), closeButton = $("#amDrawerClose"), lastFocus = null;
 
   function ready(fn) { document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn(); }
 
@@ -13,7 +13,7 @@
 
     /* ----- Drawer ----- */
     function focusables() {
-      return $$("a[href], button:not([disabled]), input", drawer).filter(function (el) { return !el.closest("[hidden]"); });
+      return $("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])", drawer).filter(function (el) { return !el.closest("[hidden]"); });
     }
     function openMenu() {
       lastFocus = document.activeElement;
@@ -32,7 +32,7 @@
     if (drawer && overlay && toggle) {
       toggle.addEventListener("click", function () { drawer.classList.contains("is-open") ? closeMenu() : openMenu(); });
       overlay.addEventListener("click", function () { closeMenu(); });
-      $("#amDrawerClose").addEventListener("click", function () { closeMenu(); });
+      if (closeButton) closeButton.addEventListener("click", function () { closeMenu(); });
       $$("a", drawer).forEach(function (a) { a.addEventListener("click", function () { closeMenu(false); }); });
       document.addEventListener("keydown", function (e) {
         if (!drawer.classList.contains("is-open")) return;
@@ -40,8 +40,8 @@
         if (e.key === "Tab") {
           var f = focusables(); if (!f.length) return;
           var first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
         }
       });
     }
