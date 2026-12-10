@@ -637,13 +637,6 @@
             About.closePopup(activePopup);
             return;
         }
-
-        if (
-            navDrawer &&
-            navDrawer.classList.contains("active")
-        ) {
-            About.closeMenu();
-        }
     });
 
     /* =====================================
