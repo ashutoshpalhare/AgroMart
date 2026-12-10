@@ -65,3 +65,56 @@ body.am-menu-open { overflow: hidden; }
 .am-menu-toggle { width: 46px; height: 46px; padding: 0; border: 1px solid var(--am-line); border-radius: 12px; background: #fff; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
 .am-menu-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--am-green-deep); }
 .am-menu-toggle:hover { background: var(--am-green-tint); }
+
+/* Drawer */
+.am-overlay { position: fixed; inset: 0; background: rgba(10, 30, 22, .55); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; z-index: 4000; }
+.am-overlay.is-open { opacity: 1; visibility: visible; }
+.am-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: #fff; z-index: 4001; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .28s ease, visibility .28s; box-shadow: -12px 0 40px rgba(0, 0, 0, .22); }
+.am-drawer.is-open { transform: none; visibility: visible; }
+.am-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--am-line); }
+.am-drawer-head .am-brand-logo { height: 46px; }
+.am-drawer-head .am-brand-text strong { font-size: 1.02rem; }
+.am-drawer-close { width: 42px; height: 42px; border: 0; border-radius: 10px; background: transparent; font-size: 1.7rem; line-height: 1; color: var(--am-green-deep); cursor: pointer; }
+.am-drawer-close:hover { background: var(--am-green-tint); }
+.am-search { position: relative; padding: 14px 16px 6px; }
+.am-search i { position: absolute; left: 30px; top: 50%; transform: translateY(-30%); color: var(--am-muted); pointer-events: none; }
+.am-search input { width: 100%; padding: 12px 14px 12px 40px; border: 1px solid var(--am-line); border-radius: 12px; font: 500 .95rem var(--am-font-body); background: #faf9f3; color: var(--am-ink); }
+.am-nav { flex: 1; overflow-y: auto; padding: 8px 12px; }
+.am-nav ul { list-style: none; margin: 0; padding: 0; }
+.am-nav li[hidden] { display: none; }
+.am-nav a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; color: var(--am-ink); text-decoration: none; font-weight: 500; }
+.am-nav a i { width: 20px; text-align: center; color: var(--am-green); }
+.am-nav a:hover { background: var(--am-green-tint); }
+.am-nav a.is-active { background: var(--am-green); color: #fff; }
+.am-nav a.is-active i { color: var(--am-gold); }
+.am-nav-empty { padding: 12px 14px; color: var(--am-muted); margin: 0; }
+.am-drawer-foot { padding: 16px; border-top: 1px solid var(--am-line); }
+.am-drawer-foot p { margin: 0 0 10px; color: var(--am-muted); font-size: .9rem; }
+.am-drawer-foot .am-btn { width: 100%; }
+
+/* Unified footer */
+.am-footer { background: var(--am-green-deep); color: #d8e2dc; font-size: .95rem; }
+.am-footer a { color: #d8e2dc; text-decoration: none; }
+.am-footer a:hover { color: var(--am-gold); }
+.am-footer-grid { width: min(1240px, 94%); margin: 0 auto; padding: 52px 0 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.4fr; gap: 34px; }
+.am-footer h3, .am-footer h4 { font-family: var(--am-font-head); color: var(--am-gold); font-size: 1.1rem; margin: 0 0 12px; }
+.am-footer p { margin: 0 0 10px; }
+.am-footer ul { list-style: none; margin: 0; padding: 0; }
+.am-footer li { margin: 7px 0; }
+.am-footer-brand .am-brand { display: inline-block; background: #fff; border-radius: 14px; padding: 8px 14px; }
+.am-footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
+.am-footer-contact i { color: var(--am-gold); margin-top: 4px; width: 16px; text-align: center; }
+.am-footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); padding: 16px 0; text-align: center; font-size: .86rem; }
+.am-footer-bottom p { margin: 0; width: min(1240px, 94%); margin-inline: auto; }
+
+@media (max-width: 980px) { .am-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  :root { --am-header-h: 64px; }
+  .am-footer-grid { grid-template-columns: 1fr; padding-top: 40px; }
+  .am-brand-logo { height: 46px; }
+  .am-brand-text strong { font-size: 1rem; }
+  .am-brand-text small { display: none; }
+  .am-actions .am-btn { padding: 9px 14px; font-size: .85rem; }
+}
+@media (max-width: 380px) { .am-actions .am-btn span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .am-drawer, .am-overlay, .am-btn { transition: none; } }
