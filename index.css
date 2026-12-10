@@ -9,28 +9,25 @@
    1. GOOGLE FONTS
 ------------------------------ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
-
-
 /* ------------------------------
    2. ROOT VARIABLES
 ------------------------------ */
 
 :root {
     /* Primary Green Palette */
-    --forest: #174B35;
-    --deep-green: #103B2A;
+    --forest: #174b35;
+    --deep-green: #103b2a;
     --medium-green: #286448;
-    --light-green: #EAF1EB;
+    --light-green: #eaf3ed;
 
     /* Gold Palette */
-    --harvest-gold: #D5A84B;
-    --light-gold: #F2E5C3;
+    --harvest-gold: #d5a84b;
+    --light-gold: #f5e7c5;
 
     /* Neutral Palette */
     --ivory: #F7F8F3;
     --white: #FFFFFF;
-    --charcoal: #26352D;
+    --charcoal: #174b35;
     --muted: #68756D;
     --border: #E2E8E1;
 
@@ -50,9 +47,9 @@
     --radius-pill: 999px;
 
     /* Shadows */
-    --shadow-sm: 0 3px 12px rgba(16, 59, 42, 0.07);
-    --shadow-md: 0 8px 25px rgba(16, 59, 42, 0.10);
-    --shadow-lg: 0 16px 45px rgba(16, 59, 42, 0.14);
+    --shadow-sm: 0 3px 12px rgba(16,59,42,0.07);
+    --shadow-md: 0 8px 25px rgba(16,59,42,0.10);
+    --shadow-lg: 0 16px 45px rgba(16,59,42,0.14);
 
     /* Transitions */
     --transition-fast: 0.2s ease;
@@ -260,7 +257,7 @@ input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--medium-green);
-    box-shadow: 0 0 0 3px rgba(40, 100, 72, 0.12);
+    box-shadow: 0 0 0 3px rgba(40,100,72,0.12);
 }
 
 input::placeholder,
@@ -439,7 +436,7 @@ textarea::placeholder {
     background: rgba(255, 255, 255, 0.97);
     border-bottom: 1px solid rgba(226, 232, 225, 0.85);
 
-    box-shadow: 0 4px 18px rgba(16, 59, 42, 0.05);
+    box-shadow: 0 4px 18px rgba(16,59,42,0.05);
 
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -575,7 +572,7 @@ textarea::placeholder {
     inset: 0;
     z-index: var(--z-overlay);
 
-    background: rgba(8, 25, 17, 0.58);
+    background: rgba(10,42,30,0.58);
 
     opacity: 0;
     visibility: hidden;
@@ -1051,9 +1048,9 @@ textarea::placeholder {
     background:
         linear-gradient(
             90deg,
-            rgba(9, 39, 25, 0.91) 0%,
-            rgba(16, 59, 42, 0.78) 48%,
-            rgba(16, 59, 42, 0.25) 100%
+            rgba(10,42,30,0.91) 0%,
+            rgba(16,59,42,0.78) 48%,
+            rgba(16,59,42,0.25) 100%
         );
 }
 
@@ -1079,7 +1076,7 @@ textarea::placeholder {
     margin-bottom: 22px;
     padding: 8px 16px;
 
-    border: 1px solid rgba(242, 229, 195, 0.55);
+    border: 1px solid rgba(245,231,197,0.55);
     border-radius: var(--radius-pill);
 
     background: rgba(255, 255, 255, 0.10);
@@ -1164,7 +1161,7 @@ textarea::placeholder {
 
 .primary-btn:hover {
     background: var(--light-gold);
-    box-shadow: 0 8px 22px rgba(213, 168, 75, 0.25);
+    box-shadow: 0 8px 22px rgba(213,168,75,0.25);
     transform: translateY(-3px);
 }
 
@@ -1317,8 +1314,8 @@ textarea::placeholder {
         background:
             linear-gradient(
                 90deg,
-                rgba(9, 39, 25, 0.92),
-                rgba(16, 59, 42, 0.62)
+                rgba(10,42,30,0.92),
+                rgba(16,59,42,0.62)
             );
     }
 
@@ -1430,8 +1427,8 @@ textarea::placeholder {
         background:
             linear-gradient(
                 90deg,
-                rgba(9, 39, 25, 0.92),
-                rgba(16, 59, 42, 0.70)
+                rgba(10,42,30,0.92),
+                rgba(16,59,42,0.70)
             );
     }
 
@@ -1569,7 +1566,7 @@ textarea::placeholder {
 }
 
 .quick-card:hover {
-    border-color: rgba(213, 168, 75, 0.65);
+    border-color: rgba(213,168,75,0.65);
 
     box-shadow: var(--shadow-md);
 
@@ -2067,7 +2064,7 @@ textarea::placeholder {
 
     margin-bottom: 12px;
 
-    color: #A47A25;
+    color: #8f6a1f;
 
     font-size: 0.76rem;
     font-weight: 800;
@@ -2146,7 +2143,7 @@ textarea::placeholder {
 }
 
 .panel-info-card:hover {
-    border-color: rgba(213, 168, 75, 0.8);
+    border-color: rgba(213,168,75,0.8);
     box-shadow: var(--shadow-md);
     transform: translateY(-4px);
 }
@@ -2190,7 +2187,7 @@ textarea::placeholder {
 
 .panel-action-link:hover {
     gap: 12px;
-    color: #A47A25;
+    color: #8f6a1f;
 }
 
 
@@ -2279,7 +2276,7 @@ textarea::placeholder {
     margin-top: 22px;
     padding: 20px;
 
-    border: 1px solid rgba(213, 168, 75, 0.55);
+    border: 1px solid rgba(213,168,75,0.55);
     border-radius: var(--radius-md);
 
     background: var(--light-gold);
@@ -2617,7 +2614,7 @@ textarea::placeholder {
     background:
         linear-gradient(
             to top,
-            rgba(16, 59, 42, 0.55),
+            rgba(16,59,42,0.55),
             transparent 55%
         );
 
@@ -2652,7 +2649,7 @@ textarea::placeholder {
 
     padding: 25px;
 
-    background: rgba(5, 18, 11, 0.94);
+    background: rgba(10,42,30,0.94);
 
     opacity: 0;
     visibility: hidden;
@@ -3563,7 +3560,7 @@ textarea::placeholder {
 
     overflow-y: auto;
 
-    background: rgba(8, 28, 18, 0.76);
+    background: rgba(10,42,30,0.76);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
 
@@ -3739,7 +3736,7 @@ textarea::placeholder {
     border-color: var(--medium-green);
     background: var(--white);
 
-    box-shadow: 0 0 0 3px rgba(40, 100, 72, 0.12);
+    box-shadow: 0 0 0 3px rgba(40,100,72,0.12);
 
     outline: none;
 }
@@ -4626,22 +4623,22 @@ html {
 ===================================================== */
 
 body.dark-mode {
-    --ivory: #17221B;
-    --white: #202D24;
-    --light-green: #26382D;
+    --ivory: #0a2a1e;
+    --white: #103b2a;
+    --light-green: #174b35;
 
-    --charcoal: #E8EFE9;
+    --charcoal: #eaf3ed;
     --muted: #B3C0B7;
     --border: #3C5144;
 
     color: var(--charcoal);
-    background: #17221B;
+    background: #0a2a1e;
 }
 
 body.dark-mode .section-heading h2,
 body.dark-mode .content-panel h2,
 body.dark-mode .content-panel h3 {
-    color: #E5C477;
+    color: #d5a84b;
 }
 
 body.dark-mode .content-panel,
@@ -4676,7 +4673,7 @@ body.dark-mode .assistant-window h2,
 body.dark-mode .assistant-window h3,
 body.dark-mode .notification-dropdown h2,
 body.dark-mode .notification-dropdown h3 {
-    color: #E5C477;
+    color: #d5a84b;
 }
 
 body.dark-mode .assistant-window button[data-assistant-question] {
@@ -5167,14 +5164,14 @@ a {
 
 .why-tag,
 .why-modal-tag {
-    color: #B58A32;
+    color: #b78a2f;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .why-heading h2 {
-    color: #174B35;
+    color: #174b35;
     font-size: clamp(30px, 5vw, 42px);
     margin: 12px 0;
     font-family: 'Playfair Display', serif;
@@ -5201,7 +5198,7 @@ a {
     min-height: 220px;
     cursor: pointer;
     text-align: center;
-    color: #26352D;
+    color: #174b35;
     transition: transform .3s, box-shadow .3s,
                 border-color .3s;
     font-family: inherit;
@@ -5209,8 +5206,8 @@ a {
 
 .why-card:hover {
     transform: translateY(-8px);
-    border-color: #D5A84B;
-    box-shadow: 0 14px 30px rgba(23, 75, 53, .12);
+    border-color: #d5a84b;
+    box-shadow: 0 14px 30px rgba(23,75,53,.12);
 }
 
 .why-icon {
@@ -5220,7 +5217,7 @@ a {
 }
 
 .why-card h3 {
-    color: #174B35;
+    color: #174b35;
     font-size: 19px;
     margin: 10px 0;
 }
@@ -5233,7 +5230,7 @@ a {
 
 .why-arrow {
     display: inline-block;
-    color: #A77B24;
+    color: #8f6a1f;
     font-weight: 700;
     font-size: 13px;
     margin-top: 14px;
@@ -5258,7 +5255,7 @@ a {
 .why-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(5, 30, 20, .78);
+    background: rgba(10,42,30,.78);
     backdrop-filter: blur(6px);
 }
 
@@ -5269,7 +5266,7 @@ a {
     max-width: 490px;
     max-height: 85vh;
     overflow-y: auto;
-    background: linear-gradient(145deg, #FFFFFF, #F0F5EF);
+    background: linear-gradient(145deg, #FFFFFF, #eaf3ed);
     border-radius: 25px;
     padding: 35px 28px 25px;
     text-align: center;
@@ -5296,8 +5293,8 @@ a {
     height: 38px;
     border: none;
     border-radius: 50%;
-    background: #EAF1EB;
-    color: #174B35;
+    background: #eaf3ed;
+    color: #174b35;
     font-size: 27px;
     cursor: pointer;
 }
@@ -5308,7 +5305,7 @@ a {
 }
 
 .why-modal-box h2 {
-    color: #174B35;
+    color: #174b35;
     font-family: 'Playfair Display', serif;
     font-size: 29px;
     margin: 12px 0;
@@ -5335,13 +5332,13 @@ a {
     background: #FFFFFF;
     border: 1px solid #E2E8E1;
     border-radius: 12px;
-    color: #344B3D;
+    color: #174b35;
     font-size: 13px;
     line-height: 1.5;
 }
 
 .why-modal-point span {
-    color: #B58A32;
+    color: #b78a2f;
     font-weight: bold;
 }
 
@@ -5352,7 +5349,7 @@ a {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    color: #174B35;
+    color: #174b35;
     font-size: 12px;
     font-weight: 700;
 }

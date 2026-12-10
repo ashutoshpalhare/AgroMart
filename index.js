@@ -13,55 +13,7 @@
     const $$ = (selector, parent = document) =>
         [...parent.querySelectorAll(selector)];
 
-    // ---------- MENU SYSTEM ----------
-
-    const menuToggle = $("#menuToggle");
-    const menuClose = $("#menuClose");
-    const menuOverlay = $("#menuOverlay");
-    const navigation = $("#mainNavigation");
-
-    function openMenu() {
-        if (!navigation) return;
-
-        navigation.classList.add("active");
-        menuOverlay?.classList.add("active");
-
-        navigation.setAttribute("aria-hidden", "false");
-        menuToggle?.setAttribute("aria-expanded", "true");
-        document.body.classList.add("menu-open");
-    }
-
-    function closeMenu() {
-        if (!navigation) return;
-
-        navigation.classList.remove("active");
-        menuOverlay?.classList.remove("active");
-
-        navigation.setAttribute("aria-hidden", "true");
-        menuToggle?.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("menu-open");
-    }
-
-    menuToggle?.addEventListener("click", openMenu);
-    menuClose?.addEventListener("click", closeMenu);
-    menuOverlay?.addEventListener("click", closeMenu);
-
-    // Close menu after clicking a navigation link
-    $$("#mainNavigationLinks a").forEach(link => {
-        link.addEventListener("click", closeMenu);
-    });
-
-    // Menu search
-    const menuSearch = $("#menuSearch");
-
-    menuSearch?.addEventListener("input", () => {
-        const searchText = menuSearch.value.trim().toLowerCase();
-
-        $$("#mainNavigationLinks .nav-link").forEach(link => {
-            const match = link.textContent.toLowerCase().includes(searchText);
-            link.style.display = match ? "" : "none";
-        });
-    });
+    // Site menu/drawer is handled by js/main.js
 
     // ---------- CONTENT PANELS ----------
 
@@ -226,7 +178,6 @@
     // Escape key closes menu, popup and lightbox
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
-            closeMenu();
 
             if (popupOverlay && !popupOverlay.hidden) {
                 closePopup();
@@ -826,53 +777,6 @@
     });
 
     // ---------- FORM HANDLING ----------
-
-    /*
-      No backend is connected in this HTML.
-      These forms will validate and prepare the data,
-      but will NOT falsely claim that a message was sent.
-    */
-
-    function handleForm(formId, statusId, message) {
-        const form = document.getElementById(formId);
-        const status = document.getElementById(statusId);
-
-        if (!form || !status) return;
-
-        form.addEventListener("submit", event => {
-            event.preventDefault();
-
-            if (!form.reportValidity()) return;
-
-            const formData = new FormData(form);
-            const details = Object.fromEntries(formData.entries());
-
-            console.log("Form details prepared:", formId, details);
-
-            status.textContent = message;
-            status.setAttribute("role", "status");
-
-            status.style.color = "#286448";
-        });
-    }
-
-    handleForm(
-        "enquiryForm",
-        "enquiryFormStatus",
-        "Your details are validated. Please connect a form service or backend to send this enquiry."
-    );
-
-    handleForm(
-        "franchiseForm",
-        "franchiseFormStatus",
-        "Your details are validated. Please connect a form service or backend to send this request."
-    );
-
-    handleForm(
-        "membershipForm",
-        "membershipFormStatus",
-        "Your details are validated. Please connect a form service or backend to complete registration."
-    );
 
     // ---------- FOOTER YEAR ----------
 

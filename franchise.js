@@ -674,24 +674,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Validate the form without sending data externally.
-    partnerForm.addEventListener("submit", function (event) {
-        event.preventDefault();
 
-        if (!partnerForm.reportValidity()) return;
-
-        const name = document.getElementById("fpPartnerName").value.trim();
-        const phone = document.getElementById("fpPartnerPhone").value.trim();
-        const email = document.getElementById("fpPartnerEmail").value.trim();
-        const model = document.getElementById("fpPartnerModel").value;
-        const state = document.getElementById("fpPartnerState").value.trim();
-        const district = document.getElementById("fpPartnerDistrict").value.trim();
-        const area = document.getElementById("fpPartnerArea").value.trim();
-        const message = document.getElementById("fpPartnerMessage").value.trim();
-
-        alert("Your details are valid, but franchise enquiry submission is not configured yet. No information has been sent.");
-
-    });
 
 });
 

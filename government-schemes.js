@@ -1773,7 +1773,7 @@ app.getSchemeData = function (schemeId) {
         const navigation = document.getElementById("mainNavigation");
 
         if (!menuButton || !navigation) {
-            console.error("Menu button or navigation not found.");
+            // old menu removed: js/main.js controls the drawer
             return;
         }
 

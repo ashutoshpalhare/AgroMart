@@ -4,16 +4,16 @@
 ========================================== */
 
 :root {
-    --fc-green: #17472d;
-    --fc-green-dark: #103820;
-    --fc-green-light: #eaf4eb;
-    --fc-gold: #d6a84f;
-    --fc-text: #24352b;
+    --fc-green: #174b35;
+    --fc-green-dark: #103b2a;
+    --fc-green-light: #eaf3ed;
+    --fc-gold: #d5a84b;
+    --fc-text: #174b35;
     --fc-muted: #718075;
     --fc-white: #ffffff;
     --fc-bg: #f7faf6;
-    --fc-border: #e5ece4;
-    --fc-shadow: 0 18px 50px rgba(23, 71, 45, 0.10);
+    --fc-border: #eaf3ed;
+    --fc-shadow: 0 18px 50px rgba(23,75,53,0.10);
     --fc-radius: 22px;
 }
 
@@ -87,7 +87,7 @@ img {
 
 .logo-text strong {
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 19px;
     font-weight: 800;
 }
@@ -152,9 +152,9 @@ img {
     background:
         linear-gradient(
             90deg,
-            rgba(8, 35, 20, 0.91) 0%,
-            rgba(10, 48, 27, 0.77) 48%,
-            rgba(9, 39, 22, 0.20) 100%
+            rgba(10,42,30,0.91) 0%,
+            rgba(10,42,30,0.77) 48%,
+            rgba(10,42,30,0.20) 100%
         );
 }
 
@@ -186,14 +186,14 @@ img {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #b9e58a;
-    box-shadow: 0 0 12px #b9e58a;
+    background: #cfe3d6;
+    box-shadow: 0 0 12px #cfe3d6;
 }
 
 .farmer-hero h1 {
     margin: 25px 0 18px;
     color: #fff;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(46px, 6vw, 76px);
     line-height: 1.06;
     font-weight: 800;
@@ -203,7 +203,7 @@ img {
 .farmer-hero h1 span {
     display: block;
     margin-top: 12px;
-    color: #c5e8a7;
+    color: #cfe3d6;
     font-size: clamp(24px, 3.2vw, 37px);
     letter-spacing: -0.6px;
 }
@@ -244,7 +244,7 @@ img {
 .farmer-hero .btn-primary {
     border: 1px solid var(--fc-gold);
     background: var(--fc-gold);
-    color: #183b25;
+    color: #103b2a;
 }
 
 .farmer-hero .btn-outline {
@@ -324,7 +324,7 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    color: #69834d;
+    color: #3d7d5c;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.7px;
@@ -340,7 +340,7 @@ img {
 .farmer-intro-content h2 {
     margin: 15px 0;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(32px, 4vw, 47px);
     line-height: 1.16;
     font-weight: 800;
@@ -349,7 +349,7 @@ img {
 
 .section-heading h2 span,
 .farmer-intro-content h2 span {
-    color: #71954e;
+    color: #3d7d5c;
 }
 
 .section-heading > p {
@@ -417,7 +417,7 @@ img {
 .farmer-image-label strong {
     display: block;
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 15px;
 }
 
@@ -517,7 +517,7 @@ img {
     border: 1px solid var(--fc-border);
     border-radius: var(--fc-radius);
     background: #fff;
-    box-shadow: 0 7px 25px rgba(23, 71, 45, 0.035);
+    box-shadow: 0 7px 25px rgba(23,75,53,0.035);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -540,8 +540,8 @@ img {
     position: absolute;
     top: 31px;
     right: 28px;
-    color: #dce8db;
-    font-family: 'Outfit', sans-serif;
+    color: #eaf3ed;
+    font-family: 'DM Sans', sans-serif;
     font-size: 33px;
     font-weight: 800;
 }
@@ -549,7 +549,7 @@ img {
 .farmer-tip-card h3 {
     margin: 24px 0 10px;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 20px;
 }
 
@@ -601,7 +601,7 @@ img {
     border: 1px solid var(--fc-border);
     border-radius: 23px;
     background: #fff;
-    box-shadow: 0 9px 30px rgba(23, 71, 45, 0.055);
+    box-shadow: 0 9px 30px rgba(23,75,53,0.055);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -640,7 +640,7 @@ img {
     border-radius: 13px;
     background: rgba(255,255,255,0.92);
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 800;
 }
 
@@ -649,7 +649,7 @@ img {
 }
 
 .crop-care-category {
-    color: #839a61;
+    color: #3d7d5c;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.4px;
@@ -658,7 +658,7 @@ img {
 .crop-care-content h3 {
     margin: 10px 0;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 23px;
 }
 
@@ -719,7 +719,7 @@ img {
     border: 1px solid rgba(255,255,255,0.7);
     border-radius: 25px;
     background: #fff;
-    box-shadow: 0 12px 35px rgba(23,71,45,0.07);
+    box-shadow: 0 12px 35px rgba(23,75,53,0.07);
     transition: transform .3s ease, box-shadow .3s ease;
 }
 
@@ -737,19 +737,19 @@ img {
 
 .season-card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 20px 45px rgba(23,71,45,.13);
+    box-shadow: 0 20px 45px rgba(23,75,53,.13);
 }
 
 .kharif-card {
-    background: linear-gradient(145deg, #e9f5ed, #d4eadc);
+    background: linear-gradient(145deg, #eaf3ed, #cfe3d6);
 }
 
 .rabi-card {
-    background: linear-gradient(145deg, #f4f1df, #e8e7c9);
+    background: linear-gradient(145deg, #f5e7c5, #e8e7c9);
 }
 
 .zaid-card {
-    background: linear-gradient(145deg, #fff1d9, #f9e2b9);
+    background: linear-gradient(145deg, #f5e7c5, #f5e7c5);
 }
 
 .season-card-top {
@@ -771,7 +771,7 @@ img {
 
 .season-label {
     padding: 8px 12px;
-    border: 1px solid rgba(23,71,45,.10);
+    border: 1px solid rgba(23,75,53,.10);
     border-radius: 30px;
     color: var(--fc-green);
     background: rgba(255,255,255,.55);
@@ -783,7 +783,7 @@ img {
 .season-card h3 {
     margin: 30px 0 10px;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 27px;
     font-weight: 800;
 }
@@ -842,7 +842,7 @@ img {
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: rgba(7, 24, 14, .74);
+    background: rgba(10,42,30,.74);
     backdrop-filter: blur(13px);
     opacity: 0;
     visibility: hidden;
@@ -915,7 +915,7 @@ img {
 
 .farmer-detail-brand {
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     font-weight: 800;
 }
@@ -927,8 +927,8 @@ img {
     place-items: center;
     border: 0;
     border-radius: 50%;
-    background: #f2f5f1;
-    color: #314b39;
+    background: #eaf3ed;
+    color: #174b35;
     font-size: 27px;
     line-height: 1;
     cursor: pointer;
@@ -936,7 +936,7 @@ img {
 }
 
 .farmer-detail-close:hover {
-    background: #e5eee4;
+    background: #eaf3ed;
     transform: rotate(90deg);
 }
 
@@ -949,7 +949,7 @@ img {
     overscroll-behavior: contain;
     padding: 30px;
     scrollbar-width: thin;
-    scrollbar-color: #9ab39b #f1f5f0;
+    scrollbar-color: #9ab39b #eaf3ed;
 }
 
 .farmer-detail-content::-webkit-scrollbar {
@@ -977,7 +977,7 @@ img {
 .farmer-detail-empty h2 {
     margin: 18px 0 8px;
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 29px;
 }
 
@@ -999,7 +999,7 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #78945c;
+    color: #3d7d5c;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -1015,7 +1015,7 @@ img {
 .fc-detail-heading h2 {
     margin: 12px 0 8px;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(28px, 4vw, 39px);
     line-height: 1.15;
 }
@@ -1059,7 +1059,7 @@ img {
 .fc-detail-section h3 {
     margin: 0 0 14px;
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 19px;
 }
 
@@ -1083,7 +1083,7 @@ img {
     gap: 10px;
     padding: 13px;
     border-radius: 12px;
-    background: #f0f6ef;
+    background: #eaf3ed;
     color: #516d57;
     font-size: 12px;
     line-height: 1.6;
@@ -1097,7 +1097,7 @@ img {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #dcebd9;
+    background: #eaf3ed;
     color: var(--fc-green);
     font-weight: 800;
 }
@@ -1107,7 +1107,7 @@ img {
     padding: 17px 19px;
     border-left: 4px solid var(--fc-gold);
     border-radius: 0 13px 13px 0;
-    background: #fff8e9;
+    background: #f5e7c5;
     color: #786744;
     font-size: 12px;
     line-height: 1.8;
@@ -1148,7 +1148,7 @@ img {
 .fc-crop-intro h2 {
     margin: 12px 0;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 32px;
 }
 
@@ -1181,8 +1181,8 @@ img {
 
 .fc-crop-option:hover {
     transform: translateY(-3px);
-    border-color: #a9c5a6;
-    box-shadow: 0 10px 24px rgba(23,71,45,.08);
+    border-color: #cfe3d6;
+    box-shadow: 0 10px 24px rgba(23,75,53,.08);
 }
 
 .fc-crop-option-icon {
@@ -1204,7 +1204,7 @@ img {
 .fc-crop-option-text strong {
     display: block;
     color: var(--fc-green-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 15px;
 }
 
@@ -1240,13 +1240,13 @@ img {
 
 .fc-product-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(23,71,45,.08);
+    box-shadow: 0 12px 28px rgba(23,75,53,.08);
 }
 
 .fc-product-card h3 {
     margin: 0 0 9px;
     color: var(--fc-green);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 17px;
 }
 
@@ -1266,7 +1266,7 @@ img {
 .season-card button:focus-visible,
 .farmer-tip-card button:focus-visible,
 .crop-care-content button:focus-visible {
-    outline: 3px solid #d6a84f;
+    outline: 3px solid #d5a84b;
     outline-offset: 4px;
 }
 
@@ -1319,8 +1319,8 @@ img {
     .farmer-hero .hero-overlay {
         background: linear-gradient(
             90deg,
-            rgba(8,35,20,.91),
-            rgba(8,35,20,.66)
+            rgba(10,42,30,.91),
+            rgba(10,42,30,.66)
         );
     }
 
@@ -1558,7 +1558,7 @@ img {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(7, 24, 17, .76);
+  background: rgba(10,42,30,.76);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   opacity: 0;
@@ -1606,13 +1606,13 @@ img {
   gap: 12px;
   padding: 10px 22px;
   background: rgba(255,255,255,.96);
-  border-bottom: 1px solid #e5eee7;
+  border-bottom: 1px solid #eaf3ed;
   position: relative;
   z-index: 2;
 }
 
 .farmer-detail-brand {
-  color: #174d32;
+  color: #174b35;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -1634,14 +1634,14 @@ img {
   min-height: 40px;
   padding: 0 15px;
   border-radius: 30px;
-  color: #24583b;
-  background: #edf5ef;
+  color: #174b35;
+  background: #eaf3ed;
   font-size: 13px;
   font-weight: 700;
 }
 
 .farmer-detail-back:hover {
-  background: #dcece0;
+  background: #eaf3ed;
   transform: translateX(-3px);
 }
 
@@ -1649,8 +1649,8 @@ img {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: #244b35;
-  background: #f0f4f0;
+  color: #174b35;
+  background: #eaf3ed;
   font-size: 25px;
   line-height: 1;
 }
@@ -1672,7 +1672,7 @@ img {
   padding: 30px 36px 38px;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #a8c8b0 #edf3ee;
+  scrollbar-color: #cfe3d6 #eaf3ed;
 }
 
 .farmer-detail-content::-webkit-scrollbar {
@@ -1680,11 +1680,11 @@ img {
 }
 
 .farmer-detail-content::-webkit-scrollbar-track {
-  background: #edf3ee;
+  background: #eaf3ed;
 }
 
 .farmer-detail-content::-webkit-scrollbar-thumb {
-  background: #a8c8b0;
+  background: #cfe3d6;
   border-radius: 20px;
 }
 
@@ -1703,8 +1703,8 @@ img {
   padding: 7px 13px;
   margin-bottom: 12px;
   border-radius: 30px;
-  color: #267346;
-  background: #e5f3e8;
+  color: #286448;
+  background: #eaf3ed;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.6px;
@@ -1712,7 +1712,7 @@ img {
 
 .fc-detail-heading h2 {
   margin: 0 0 12px;
-  color: #153b27;
+  color: #103b2a;
   font-size: clamp(25px, 4vw, 39px);
   font-weight: 800;
   line-height: 1.15;
@@ -1736,8 +1736,8 @@ img {
   margin: 0 auto 25px;
   object-fit: cover;
   border-radius: 19px;
-  background: #e6eee7;
-  box-shadow: 0 12px 30px rgba(25,65,39,.12);
+  background: #eaf3ed;
+  box-shadow: 0 12px 30px rgba(23,75,53,.12);
 }
 
 /* ---------- DETAIL SECTIONS ---------- */
@@ -1745,15 +1745,15 @@ img {
 .fc-detail-section {
   margin: 0 0 15px;
   padding: 20px 22px;
-  border: 1px solid #e4ede5;
+  border: 1px solid #eaf3ed;
   border-radius: 15px;
   background: #fff;
-  box-shadow: 0 4px 15px rgba(26,65,39,.035);
+  box-shadow: 0 4px 15px rgba(23,75,53,.035);
 }
 
 .fc-detail-section h3 {
   margin: 0 0 9px;
-  color: #1c5935;
+  color: #174b35;
   font-size: 17px;
   font-weight: 800;
 }
@@ -1777,7 +1777,7 @@ img {
   position: relative;
   padding: 12px 14px 12px 39px;
   border-radius: 10px;
-  background: #f2f7f2;
+  background: #eaf3ed;
   color: #506456;
   font-size: 13px;
   line-height: 1.65;
@@ -1794,7 +1794,7 @@ img {
   place-items: center;
   border-radius: 50%;
   color: #fff;
-  background: #39834f;
+  background: #3d7d5c;
   font-size: 11px;
   font-weight: 900;
 }
@@ -1804,15 +1804,15 @@ img {
 .fc-detail-note {
   margin: 20px 0;
   padding: 18px 20px;
-  border-left: 4px solid #d6a63c;
+  border-left: 4px solid #d5a84b;
   border-radius: 12px;
-  background: #fff8e9;
+  background: #f5e7c5;
 }
 
 .fc-detail-note strong {
   display: block;
   margin-bottom: 7px;
-  color: #785719;
+  color: #8f6a1f;
   font-size: 14px;
 }
 
@@ -1837,8 +1837,8 @@ img {
   border: 0;
   border-radius: 40px;
   color: #fff !important;
-  background: linear-gradient(135deg,#176c3c,#269653);
-  box-shadow: 0 9px 22px rgba(31,119,65,.22);
+  background: linear-gradient(135deg,#174b35,#3d7d5c);
+  box-shadow: 0 9px 22px rgba(40,100,72,.22);
   text-align: center;
   text-decoration: none !important;
   font-size: 13px;
@@ -1848,7 +1848,7 @@ img {
 
 .fc-detail-action:hover {
   transform: translateY(-3px);
-  box-shadow: 0 13px 27px rgba(31,119,65,.3);
+  box-shadow: 0 13px 27px rgba(40,100,72,.3);
 }
 
 /* ---------- TIPS AND CROP LIST GRID ---------- */
@@ -1856,14 +1856,14 @@ img {
 .fc-crop-intro {
   margin: 0 auto 20px;
   padding: 17px 20px;
-  border: 1px solid #e2ede3;
+  border: 1px solid #eaf3ed;
   border-radius: 14px;
   background: #fff;
   text-align: center;
 }
 
 .fc-crop-intro strong {
-  color: #205b37;
+  color: #174b35;
   font-size: 15px;
 }
 
@@ -1890,19 +1890,19 @@ img {
   align-items: center;
   gap: 13px;
   padding: 15px;
-  border: 1px solid #e2ebe3;
+  border: 1px solid #eaf3ed;
   border-radius: 15px;
   background: #fff;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(26,65,39,.035);
+  box-shadow: 0 4px 14px rgba(23,75,53,.035);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
 .fc-crop-option:hover {
   transform: translateY(-3px);
-  border-color: #82b994;
-  box-shadow: 0 10px 23px rgba(26,91,49,.1);
+  border-color: #6aa585;
+  box-shadow: 0 10px 23px rgba(23,75,53,.1);
 }
 
 .fc-crop-option-icon {
@@ -1912,7 +1912,7 @@ img {
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: linear-gradient(145deg,#e8f6eb,#d8ecdd);
+  background: linear-gradient(145deg,#eaf3ed,#eaf3ed);
   font-size: 23px;
 }
 
@@ -1925,7 +1925,7 @@ img {
 }
 
 .fc-crop-option-text strong {
-  color: #234b32;
+  color: #174b35;
   font-size: 13px;
   font-weight: 800;
   line-height: 1.4;
@@ -1940,7 +1940,7 @@ img {
 
 .fc-crop-option-arrow {
   flex-shrink: 0;
-  color: #39834f;
+  color: #3d7d5c;
   font-size: 21px;
   font-weight: 700;
   transition: transform .2s ease;
@@ -1962,17 +1962,17 @@ img {
 .fc-product-card {
   min-width: 0;
   padding: 23px 17px;
-  border: 1px solid #e3ece4;
+  border: 1px solid #eaf3ed;
   border-radius: 16px;
   background: #fff;
   text-align: center;
-  box-shadow: 0 5px 17px rgba(26,65,39,.045);
+  box-shadow: 0 5px 17px rgba(23,75,53,.045);
   transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .fc-product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(26,65,39,.1);
+  box-shadow: 0 12px 25px rgba(23,75,53,.1);
 }
 
 .fc-product-card > span {
@@ -1982,13 +1982,13 @@ img {
   place-items: center;
   margin: 0 auto 13px;
   border-radius: 15px;
-  background: #eaf5ec;
+  background: #eaf3ed;
   font-size: 27px;
 }
 
 .fc-product-card h3 {
   margin: 0 0 8px;
-  color: #205b37;
+  color: #174b35;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -2415,7 +2415,7 @@ iframe {
     align-items: center;
     justify-content: center;
 
-    background: linear-gradient(135deg, #168b45, #075c32);
+    background: linear-gradient(135deg, #286448, #174b35);
     color: #ffffff;
 
     border: 2px solid rgba(255, 255, 255, 0.25);
@@ -2425,7 +2425,7 @@ iframe {
     font-weight: 700;
 
     box-shadow:
-        0 8px 22px rgba(0, 100, 45, 0.30),
+        0 8px 22px rgba(23,75,53,0.30),
         0 3px 8px rgba(0, 0, 0, 0.12);
 
     cursor: pointer;
@@ -2455,11 +2455,11 @@ iframe {
 
 /* Hover effect */
 #backToTop:hover {
-    background: linear-gradient(135deg, #20a957, #08743b);
+    background: linear-gradient(135deg, #3d7d5c, #174b35);
     transform: translateY(-6px) scale(1.06);
 
     box-shadow:
-        0 13px 28px rgba(0, 100, 45, 0.38),
+        0 13px 28px rgba(23,75,53,0.38),
         0 5px 12px rgba(0, 0, 0, 0.15);
 }
 

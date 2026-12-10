@@ -5,17 +5,15 @@
    PART 1 - BASE + THEME + HEADER
 ===================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
     --fp-charcoal: #202522;
     --fp-charcoal-light: #2b332e;
-    --fp-terracotta: #c76d48;
-    --fp-terracotta-dark: #a95334;
-    --fp-copper: #e8b98b;
+    --fp-terracotta: #d5a84b;
+    --fp-terracotta-dark: #b78a2f;
+    --fp-copper: #e8cd8a;
     --fp-cream: #f7f3eb;
     --fp-cream-dark: #eee6d9;
-    --fp-white: #fffdf9;
+    --fp-white: #f5e7c5;
     --fp-text: #252b27;
     --fp-muted: #777d75;
     --fp-border: rgba(32, 37, 34, 0.12);
@@ -115,7 +113,7 @@ body.fp-modal-open {
     align-items: center;
     gap: 11px;
     color: var(--fp-white);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 21px;
     font-weight: 800;
     letter-spacing: -0.7px;
@@ -227,7 +225,7 @@ body.fp-modal-open {
     bottom: -220px;
     z-index: -1;
     border-radius: 50%;
-    background: rgba(199, 109, 72, 0.22);
+    background: rgba(213,168,75,0.22);
     filter: blur(80px);
 }
 
@@ -271,7 +269,7 @@ body.fp-modal-open {
 #fpHero h1 {
     margin-bottom: 23px;
     color: var(--fp-white);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(38px, 5.5vw, 68px);
     font-weight: 800;
     line-height: 1.09;
@@ -318,13 +316,13 @@ body.fp-modal-open {
 #fpHero .fp-btn-primary {
     background: var(--fp-terracotta);
     color: white;
-    box-shadow: 0 9px 25px rgba(199,109,72,0.22);
+    box-shadow: 0 9px 25px rgba(213,168,75,0.22);
 }
 
 #fpHero .fp-btn-primary:hover {
     background: var(--fp-terracotta-dark);
     transform: translateY(-3px);
-    box-shadow: 0 13px 30px rgba(199,109,72,0.32);
+    box-shadow: 0 13px 30px rgba(213,168,75,0.32);
 }
 
 #fpHero .fp-btn-outline {
@@ -336,7 +334,7 @@ body.fp-modal-open {
 
 #fpHero .fp-btn-outline:hover {
     border-color: var(--fp-copper);
-    background: rgba(232,185,139,0.13);
+    background: rgba(232,205,138,0.13);
     color: var(--fp-copper);
     transform: translateY(-3px);
 }
@@ -475,7 +473,7 @@ body.fp-modal-open {
 #fpOpportunity .fp-section-heading h2 {
     margin-top: 14px;
     color: var(--fp-charcoal);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(30px, 4vw, 45px);
     font-weight: 800;
     line-height: 1.17;
@@ -525,7 +523,7 @@ body.fp-modal-open {
 
 #fpOpportunity .fp-opportunity-card:hover {
     transform: translateY(-7px);
-    border-color: rgba(199,109,72,0.28);
+    border-color: rgba(213,168,75,0.28);
     box-shadow: 0 20px 45px rgba(32,37,34,0.10);
 }
 
@@ -543,7 +541,7 @@ body.fp-modal-open {
     justify-content: center;
     margin-bottom: 23px;
     border-radius: 15px;
-    background: #f7e9df;
+    background: #f5e7c5;
     color: var(--fp-terracotta);
     font-size: 22px;
     transition: all 0.3s ease;
@@ -560,7 +558,7 @@ body.fp-modal-open {
 #fpOpportunity .fp-opportunity-card h3 {
     margin-bottom: 10px;
     color: var(--fp-charcoal);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 19px;
     font-weight: 800;
     line-height: 1.35;
@@ -581,7 +579,7 @@ body.fp-modal-open {
     bottom: -48px;
     width: 115px;
     height: 115px;
-    border: 1px solid rgba(199,109,72,0.10);
+    border: 1px solid rgba(213,168,75,0.10);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -651,7 +649,7 @@ body.fp-modal-open {
     align-items: center;
     justify-content: center;
     padding: 22px;
-    background: rgba(15, 21, 17, 0.78);
+    background: rgba(10,42,30,0.78);
     backdrop-filter: blur(9px);
     opacity: 0;
     visibility: hidden;
@@ -672,7 +670,7 @@ body.fp-modal-open {
     width: min(100%, 1050px);
     max-height: 88vh;
     overflow-y: auto;
-    border: 1px solid rgba(232,185,139,0.2);
+    border: 1px solid rgba(232,205,138,0.2);
     border-radius: 25px;
     background: var(--fp-cream);
     box-shadow: 0 30px 100px rgba(0,0,0,0.35);
@@ -715,7 +713,7 @@ body.fp-modal-open {
 .fp-modal-header h2 {
     margin-top: 12px;
     color: white;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(27px, 4vw, 39px);
     font-weight: 800;
     line-height: 1.2;
@@ -778,7 +776,7 @@ body.fp-modal-open {
 
 .fp-model-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(199,109,72,0.4);
+    border-color: rgba(213,168,75,0.4);
     box-shadow: 0 16px 35px rgba(32,37,34,0.12);
 }
 
@@ -821,7 +819,7 @@ body.fp-modal-open {
 .fp-model-card h3 {
     margin-bottom: 9px;
     color: var(--fp-charcoal);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 21px;
     font-weight: 800;
 }
@@ -997,7 +995,7 @@ body.fp-modal-open {
     margin-bottom: 13px;
     padding: 7px 12px;
     border-radius: 30px;
-    background: #f4e4d8;
+    background: #f5e7c5;
     color: var(--fp-terracotta-dark);
     font-size: 10px;
     font-weight: 800;
@@ -1008,7 +1006,7 @@ body.fp-modal-open {
 #modelDetailsModal #fpDetailsTitle {
     margin-bottom: 15px;
     color: var(--fp-charcoal);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(27px, 3vw, 35px);
     font-weight: 800;
     line-height: 1.15;
@@ -1051,8 +1049,8 @@ body.fp-modal-open {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #e8eee5;
-    color: #53744c;
+    background: #eaf3ed;
+    color: #3d7d5c;
     font-size: 11px;
     font-weight: 900;
 }
@@ -1156,7 +1154,7 @@ body.fp-modal-open {
 #visionModal .fp-vision-content h2 {
     margin: 13px 0;
     color: var(--fp-charcoal);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(27px, 3vw, 37px);
     font-weight: 800;
     line-height: 1.2;
@@ -1210,7 +1208,7 @@ body.fp-modal-open {
     position: absolute;
     width: 260px;
     height: 260px;
-    border: 1px solid rgba(232,185,139,0.15);
+    border: 1px solid rgba(232,205,138,0.15);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -1241,7 +1239,7 @@ body.fp-modal-open {
     max-width: 750px;
     margin: 15px auto;
     color: white;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(29px, 4.5vw, 47px);
     font-weight: 800;
     line-height: 1.2;
@@ -1956,7 +1954,7 @@ body.franchise-page {
     flex-direction: column;
     min-width: 0;
     width: 100%;
-    background: #fffdf8;
+    background: #f5e7c5;
     border: 1px solid rgba(174, 119, 75, 0.22);
     border-radius: 20px;
     overflow: hidden;
@@ -2044,7 +2042,7 @@ body.franchise-page {
 }
 
 #franchiseModelsModal .fp-explore-model:hover {
-    background: #c96b43;
+    background: #d5a84b;
     transform: translateY(-2px);
 }
 
@@ -2275,9 +2273,9 @@ body.franchise-page {
 
 /* Main popup surface */
 #modelDetailsModal .fp-modal {
-    background: #fffaf2 !important;
+    background: #f5e7c5 !important;
     color: #263129 !important;
-    border: 1px solid rgba(201, 107, 67, 0.25) !important;
+    border: 1px solid rgba(213,168,75,0.25) !important;
     border-radius: 24px !important;
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35) !important;
     overflow: hidden !important;
@@ -2288,7 +2286,7 @@ body.franchise-page {
     display: grid !important;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
     gap: 0 !important;
-    background: #fffaf2 !important;
+    background: #f5e7c5 !important;
     align-items: stretch !important;
 }
 
@@ -2311,7 +2309,7 @@ body.franchise-page {
 #modelDetailsModal .fp-details-content {
     min-width: 0 !important;
     padding: 38px 32px !important;
-    background: #fffaf2 !important;
+    background: #f5e7c5 !important;
     color: #263129 !important;
 }
 
@@ -2323,8 +2321,8 @@ body.franchise-page {
     padding: 10px 17px !important;
     margin-bottom: 18px !important;
     border-radius: 50px !important;
-    background: #f8e5d9 !important;
-    color: #a94f30 !important;
+    background: #f5e7c5 !important;
+    color: #b78a2f !important;
     font-size: 12px !important;
     font-weight: 800 !important;
     letter-spacing: 1.5px !important;
@@ -2384,8 +2382,8 @@ body.franchise-page {
     align-items: center !important;
     justify-content: center !important;
     border-radius: 50% !important;
-    background: #e2eddf !important;
-    color: #39734b !important;
+    background: #eaf3ed !important;
+    color: #286448 !important;
     font-size: 14px !important;
     font-weight: 900 !important;
 }
@@ -2402,7 +2400,7 @@ body.franchise-page {
     margin-top: 18px !important;
     border: none !important;
     border-radius: 50px !important;
-    background: #d96d43 !important;
+    background: #d5a84b !important;
     color: #ffffff !important;
     font-size: 15px !important;
     font-weight: 800 !important;
@@ -2414,7 +2412,7 @@ body.franchise-page {
 }
 
 #modelDetailsModal #fpDetailsApply:hover {
-    background: #b95331 !important;
+    background: #b78a2f !important;
     transform: translateY(-2px) !important;
 }
 
@@ -2500,7 +2498,7 @@ body.franchise-page {
     padding: 18px !important;
     align-items: center !important;
     justify-content: center !important;
-    background: rgba(12, 20, 16, 0.86) !important;
+    background: rgba(10,42,30,0.86) !important;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -2513,9 +2511,9 @@ body.franchise-page {
     overflow-y: auto !important;
     margin: auto !important;
     padding: 0 !important;
-    border: 1px solid rgba(207, 132, 91, 0.35) !important;
+    border: 1px solid rgba(213,168,75,0.35) !important;
     border-radius: 25px !important;
-    background: #fffaf2 !important;
+    background: #f5e7c5 !important;
     color: #263129 !important;
     box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4) !important;
 }
@@ -2526,14 +2524,14 @@ body.franchise-page {
     padding: 35px 38px 25px !important;
     margin: 0 !important;
     background: #263129 !important;
-    color: #fffaf2 !important;
-    border-bottom: 3px solid #d96d43 !important;
+    color: #f5e7c5 !important;
+    border-bottom: 3px solid #d5a84b !important;
 }
 
 #partnerFormModal .fp-partner-heading .fp-eyebrow {
     display: inline-block !important;
     margin-bottom: 13px !important;
-    color: #e9b18d !important;
+    color: #e8cd8a !important;
     font-size: 11px !important;
     font-weight: 800 !important;
     letter-spacing: 2px !important;
@@ -2541,7 +2539,7 @@ body.franchise-page {
 
 #partnerFormModal #fpPartnerTitle {
     margin: 0 55px 12px 0 !important;
-    color: #fffaf2 !important;
+    color: #f5e7c5 !important;
     font-size: clamp(25px, 4vw, 36px) !important;
     font-weight: 800 !important;
     line-height: 1.2 !important;
@@ -2574,7 +2572,7 @@ body.franchise-page {
 /* Form body */
 #partnerFormModal .fp-partner-form {
     padding: 30px 38px 34px !important;
-    background: #fffaf2 !important;
+    background: #f5e7c5 !important;
     color: #263129 !important;
 }
 
@@ -2631,8 +2629,8 @@ body.franchise-page {
 #partnerFormModal .fp-form-group input:focus,
 #partnerFormModal .fp-form-group select:focus,
 #partnerFormModal .fp-form-group textarea:focus {
-    border-color: #d96d43 !important;
-    box-shadow: 0 0 0 3px rgba(217, 109, 67, 0.13) !important;
+    border-color: #d5a84b !important;
+    box-shadow: 0 0 0 3px rgba(213,168,75,0.13) !important;
 }
 
 #partnerFormModal .fp-form-group textarea {
@@ -2657,7 +2655,7 @@ body.franchise-page {
     width: 18px !important;
     height: 18px !important;
     margin: 2px 0 0 !important;
-    accent-color: #d96d43 !important;
+    accent-color: #d5a84b !important;
 }
 
 /* WhatsApp submit button */
@@ -2671,7 +2669,7 @@ body.franchise-page {
     padding: 15px 20px !important;
     border: none !important;
     border-radius: 50px !important;
-    background: #d96d43 !important;
+    background: #d5a84b !important;
     color: #ffffff !important;
     font-family: inherit !important;
     font-size: 15px !important;
@@ -2682,7 +2680,7 @@ body.franchise-page {
 }
 
 #partnerFormModal .fp-partner-submit:hover {
-    background: #b95331 !important;
+    background: #b78a2f !important;
     transform: translateY(-2px) !important;
 }
 
