@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Bhosale Agro Mart — shared theme (LOAD LAST on every page)
+   Shell classes are prefixed "am-" so they never collide with page CSS.
+   ========================================================================== */
+:root {
+  --am-green: #174b35;
+  --am-green-deep: #103b2a;
+  --am-green-mid: #286448;
+  --am-green-tint: #eaf3ed;
+  --am-gold: #d5a84b;
+  --am-gold-dark: #b78a2f;
+  --am-ink: #1d2a24;
+  --am-muted: #5d6b64;
+  --am-line: #e3e0d3;
+  --am-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --am-font-head: "Playfair Display", Georgia, serif;
+  --am-header-h: 72px;
+}
+
+/* ---- Global typography unification (DM Sans body, Playfair headings) ---- */
+html body, html body[class] { font-family: var(--am-font-body); }
+h1:not(#_), h2:not(#_), h3:not(#_) { font-family: var(--am-font-head); }
+html { scroll-padding-top: calc(var(--am-header-h) + 18px); }
+body.am-menu-open { overflow: hidden; }
+
+/* ---- Neutralise leftovers of the old per-page navigation systems ---- */
+.topbar, .main-header, .preloader, #preloader, #pageLoader, .page-loader, .agri-preloader,
+.menu-overlay, .navigation-drawer { display: none !important; }
+
+/* ---- Shell base (self-contained; page resets can't bleed in) ---- */
+.am-skip, .am-announce, .am-header, .am-drawer, .am-overlay, .am-footer { font-family: var(--am-font-body); line-height: 1.5; box-sizing: border-box; }
+.am-announce *, .am-header *, .am-drawer *, .am-footer * { box-sizing: border-box; }
+.am-skip { position: absolute; left: -999px; top: 8px; z-index: 5000; background: var(--am-gold); color: var(--am-green-deep); padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.am-skip:focus { left: 8px; }
+.am-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.am-shell-focus :focus-visible, .am-header :focus-visible, .am-drawer :focus-visible, .am-footer :focus-visible, .am-announce :focus-visible { outline: 3px solid var(--am-gold); outline-offset: 2px; }
+
+/* Announcement bar */
+.am-announce { position: relative; z-index: 1001; background: var(--am-green-deep); color: #f3ecd6; font-size: .9rem; padding: 8px 48px 8px 16px; text-align: center; }
+.am-announce p { margin: 0; }
+.am-announce a { color: var(--am-gold); font-weight: 700; text-decoration: none; }
+.am-announce a:hover { text-decoration: underline; }
+.am-announce button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #f3ecd6; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.am-announce[hidden] { display: none !important; }
+
+/* Sticky header: in normal flow, so it can never cover content */
+.am-header { position: sticky; top: 0; z-index: 1000; background: #fff; border-bottom: 1px solid var(--am-line); box-shadow: 0 2px 14px rgba(16, 59, 42, .08); }
+.am-header-inner { width: min(1240px, 94%); margin: 0 auto; min-height: var(--am-header-h); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.am-brand { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: var(--am-green-deep); }
+.am-brand-logo { height: 54px; width: auto; max-width: 62vw; flex: none; object-fit: contain; display: block; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; }
+.am-brand-text { display: flex; flex-direction: column; min-width: 0; }
+.am-brand-text strong { font-family: var(--am-font-head); font-size: 1.15rem; line-height: 1.15; color: var(--am-green-deep); white-space: nowrap; }
+.am-brand-text small { font-size: .68rem; letter-spacing: .12em; color: var(--am-muted); font-weight: 600; }
+.am-actions { display: flex; align-items: center; gap: 10px; }
+
+/* Shared buttons (am- prefixed, safe to use in new content too) */
+.am-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; border: 2px solid transparent; font: 700 .95rem var(--am-font-body); text-decoration: none; cursor: pointer; line-height: 1.2; transition: background .2s, color .2s, border-color .2s; }
+.am-btn-gold { background: var(--am-gold); color: var(--am-green-deep); }
+.am-btn-gold:hover { background: var(--am-gold-dark); color: #fff; }
+.am-btn-green { background: var(--am-green); color: #fff; }
+.am-btn-green:hover { background: var(--am-green-deep); }
+.am-btn-outline { background: transparent; color: var(--am-green); border-color: var(--am-green); }
+.am-btn-outline:hover { background: var(--am-green); color: #fff; }
+
+.am-menu-toggle { width: 46px; height: 46px; padding: 0; border: 1px solid var(--am-line); border-radius: 12px; background: #fff; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.am-menu-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--am-green-deep); }
+.am-menu-toggle:hover { background: var(--am-green-tint); }
