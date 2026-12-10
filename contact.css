@@ -10,17 +10,17 @@
 ========================================= */
 
 :root {
-    --contact-green: #168044;
-    --contact-green-dark: #0b4b2b;
-    --contact-green-deep: #07351f;
-    --contact-green-light: #eaf7ee;
-    --contact-yellow: #f5c84c;
-    --contact-text: #24352a;
+    --contact-green: #286448;
+    --contact-green-dark: #103b2a;
+    --contact-green-deep: #0a2a1e;
+    --contact-green-light: #eaf3ed;
+    --contact-yellow: #d5a84b;
+    --contact-text: #174b35;
     --contact-muted: #68776d;
     --contact-white: #ffffff;
-    --contact-border: #e2ebe4;
-    --contact-shadow: 0 15px 45px rgba(12, 65, 35, 0.09);
-    --contact-shadow-hover: 0 22px 55px rgba(12, 65, 35, 0.15);
+    --contact-border: #eaf3ed;
+    --contact-shadow: 0 15px 45px rgba(16,59,42,0.09);
+    --contact-shadow-hover: 0 22px 55px rgba(16,59,42,0.15);
 }
 
 
@@ -86,8 +86,8 @@
     background:
         linear-gradient(
             110deg,
-            rgba(5, 43, 24, 0.94),
-            rgba(12, 91, 47, 0.78)
+            rgba(10,42,30,0.94),
+            rgba(23,75,53,0.78)
         ),
         url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1900&q=90")
         center / cover no-repeat;
@@ -101,13 +101,13 @@
     background:
         radial-gradient(
             circle at 80% 20%,
-            rgba(245, 200, 76, 0.20),
+            rgba(213,168,75,0.20),
             transparent 35%
         ),
         linear-gradient(
             180deg,
             transparent 60%,
-            rgba(3, 30, 16, 0.25)
+            rgba(10,42,30,0.25)
         );
 
     pointer-events: none;
@@ -148,7 +148,7 @@
     margin: 0 0 22px;
 
     color: var(--contact-white);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: clamp(40px, 6vw, 72px);
     font-weight: 800;
@@ -278,7 +278,7 @@
     margin: 0 0 17px;
 
     color: var(--contact-green-deep);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: clamp(30px, 4vw, 46px);
     font-weight: 800;
@@ -352,7 +352,7 @@
 .contact-info-card:hover {
     transform: translateY(-9px);
     box-shadow: var(--contact-shadow-hover);
-    border-color: rgba(22, 128, 68, 0.35);
+    border-color: rgba(40,100,72,0.35);
 }
 
 .contact-info-icon {
@@ -375,7 +375,7 @@
     margin: 0 0 12px;
 
     color: var(--contact-green-deep);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: 20px;
     font-weight: 800;
@@ -424,7 +424,7 @@
 ========================================= */
 
 .contact-support-section {
-    background: #f3f9f4;
+    background: #eaf3ed;
 }
 
 .contact-support-box {
@@ -460,7 +460,7 @@
     margin: 0 0 20px;
 
     color: var(--contact-green-deep);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: clamp(29px, 3.5vw, 43px);
     font-weight: 800;
@@ -631,13 +631,13 @@
     background:
         radial-gradient(
             circle at top right,
-            rgba(245, 200, 76, 0.19),
+            rgba(213,168,75,0.19),
             transparent 35%
         ),
         linear-gradient(
             145deg,
-            #0b6335,
-            #07351f
+            #174b35,
+            #0a2a1e
         );
 
     border-radius: 23px;
@@ -686,7 +686,7 @@
     margin: 0 0 14px;
 
     color: #ffffff;
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: 27px;
     font-weight: 800;
@@ -738,7 +738,7 @@
 }
 
 .contact-sidebar-item a {
-    color: #f5d36d;
+    color: #d5a84b;
     font-size: 13px;
     font-weight: 700;
 
@@ -769,8 +769,8 @@
 .contact-sidebar-bottom h4 {
     margin: 0 0 8px;
 
-    color: #f5d36d;
-    font-family: "Outfit", sans-serif;
+    color: #d5a84b;
+    font-family: "DM Sans", sans-serif;
     font-size: 18px;
 }
 
@@ -819,7 +819,7 @@
     margin: 0 0 9px;
 
     color: var(--contact-green-deep);
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
 
     font-size: 27px;
     font-weight: 800;
@@ -883,7 +883,7 @@
     padding: 14px 15px;
 
     background: #f8fbf8;
-    border: 1px solid #dce8de;
+    border: 1px solid #eaf3ed;
     border-radius: 11px;
 
     outline: none;
@@ -925,7 +925,7 @@
     background: #ffffff;
     border-color: var(--contact-green);
 
-    box-shadow: 0 0 0 4px rgba(22, 128, 68, 0.1);
+    box-shadow: 0 0 0 4px rgba(40,100,72,0.1);
 }
 
 
@@ -977,21 +977,21 @@
 
     background: linear-gradient(
         100deg,
-        #168044,
-        #0b542d
+        #286448,
+        #174b35
     );
 
     border: none;
     border-radius: 12px;
 
     color: #ffffff;
-    font-family: "Outfit", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 15px;
     font-weight: 800;
 
     cursor: pointer;
 
-    box-shadow: 0 8px 20px rgba(22, 128, 68, 0.2);
+    box-shadow: 0 8px 20px rgba(40,100,72,0.2);
 
     transition:
         transform 0.25s ease,
@@ -1007,12 +1007,12 @@
 .contact-submit-btn:hover {
     background: linear-gradient(
         100deg,
-        #0b542d,
-        #07351f
+        #174b35,
+        #0a2a1e
     );
 
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(22, 128, 68, 0.28);
+    box-shadow: 0 12px 25px rgba(40,100,72,0.28);
 }
 
 .contact-submit-btn:hover span:last-child {
@@ -1081,15 +1081,15 @@
     position: relative;
     padding: 32px 26px;
     background: #ffffff;
-    border: 1px solid #e5eee5;
+    border: 1px solid #eaf3ed;
     border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(20, 70, 35, 0.06);
+    box-shadow: 0 8px 28px rgba(23,75,53,0.06);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-address-card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 16px 38px rgba(20, 70, 35, 0.12);
+    box-shadow: 0 16px 38px rgba(23,75,53,0.12);
 }
 
 .contact-address-icon {
@@ -1100,15 +1100,15 @@
     justify-content: center;
     margin-bottom: 22px;
     border-radius: 16px;
-    background: #eaf5e9;
-    color: #21833b;
+    background: #eaf3ed;
+    color: #286448;
     font-size: 25px;
 }
 
 .contact-address-label {
     display: inline-block;
     margin-bottom: 10px;
-    color: #27823b;
+    color: #286448;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.2px;
@@ -1117,7 +1117,7 @@
 
 .contact-address-card h3 {
     margin: 0 0 13px;
-    color: #173c25;
+    color: #103b2a;
     font-size: 21px;
     font-weight: 750;
 }
@@ -1134,7 +1134,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #21833b;
+    color: #286448;
     font-size: 14px;
     font-weight: 750;
     text-decoration: none;
@@ -1148,10 +1148,10 @@
 .contact-address-note {
     margin-top: 35px;
     padding: 18px 22px;
-    border-left: 4px solid #31934a;
+    border-left: 4px solid #3d7d5c;
     border-radius: 8px;
-    background: #eaf5e9;
-    color: #47634d;
+    background: #eaf3ed;
+    color: #286448;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -1175,15 +1175,15 @@
     overflow: hidden;
     min-width: 0;
     background: #ffffff;
-    border: 1px solid #e5eee5;
+    border: 1px solid #eaf3ed;
     border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(20, 70, 35, 0.07);
+    box-shadow: 0 8px 28px rgba(23,75,53,0.07);
 }
 
 .contact-map-card h3 {
     margin: 0;
     padding: 22px 24px;
-    color: #173c25;
+    color: #103b2a;
     font-size: 19px;
     font-weight: 750;
 }
@@ -1219,16 +1219,16 @@
 .contact-faq-item {
     overflow: hidden;
     margin-bottom: 15px;
-    border: 1px solid #e2ebe2;
+    border: 1px solid #eaf3ed;
     border-radius: 13px;
     background: #ffffff;
-    box-shadow: 0 5px 18px rgba(20, 70, 35, 0.04);
+    box-shadow: 0 5px 18px rgba(23,75,53,0.04);
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .contact-faq-item:hover {
-    border-color: #b8d9bd;
-    box-shadow: 0 8px 22px rgba(20, 70, 35, 0.08);
+    border-color: #cfe3d6;
+    box-shadow: 0 8px 22px rgba(23,75,53,0.08);
 }
 
 .contact-faq-question {
@@ -1240,7 +1240,7 @@
     padding: 22px 25px;
     border: 0;
     background: transparent;
-    color: #1b4028;
+    color: #174b35;
     font-family: inherit;
     font-size: 16px;
     font-weight: 750;
@@ -1250,11 +1250,11 @@
 }
 
 .contact-faq-question:hover {
-    color: #21833b;
+    color: #286448;
 }
 
 .contact-faq-question:focus-visible {
-    outline: 3px solid rgba(49, 147, 74, 0.3);
+    outline: 3px solid rgba(61,125,92,0.3);
     outline-offset: -4px;
 }
 
@@ -1266,8 +1266,8 @@
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #eaf5e9;
-    color: #21833b;
+    background: #eaf3ed;
+    color: #286448;
     font-size: 18px;
     transition: transform 0.3s ease;
 }
@@ -1294,7 +1294,7 @@
     position: relative;
     overflow: hidden;
     padding: 75px 25px;
-    background: linear-gradient(135deg, #155b2b, #23833c 60%, #31984b);
+    background: linear-gradient(135deg, #174b35, #286448 60%, #3d7d5c);
     color: #ffffff;
     text-align: center;
 }
@@ -1339,7 +1339,7 @@
     border: 2px solid #ffffff;
     border-radius: 50px;
     background: #ffffff;
-    color: #17612d;
+    color: #174b35;
     font-size: 14px;
     font-weight: 800;
     text-decoration: none;
@@ -1359,7 +1359,7 @@
 
 .contact-final-cta-buttons a:last-child:hover {
     background: #ffffff;
-    color: #17612d;
+    color: #174b35;
 }
 /* =========================================
    CONTACT PAGE - PART 4
