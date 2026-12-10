@@ -6,20 +6,20 @@
 ===================================================== */
 
 :root {
-    --gs-primary: #176b45;
-    --gs-primary-dark: #104b32;
-    --gs-primary-deep: #0b3525;
-    --gs-secondary: #8ebd45;
-    --gs-accent: #d9a441;
+    --gs-primary: #174b35;
+    --gs-primary-dark: #174b35;
+    --gs-primary-deep: #103b2a;
+    --gs-secondary: #6aa585;
+    --gs-accent: #d5a84b;
 
     --gs-bg: #f7faf6;
     --gs-white: #ffffff;
-    --gs-text: #20352a;
+    --gs-text: #103b2a;
     --gs-muted: #718078;
-    --gs-border: #e5ece6;
+    --gs-border: #eaf3ed;
 
-    --gs-shadow: 0 12px 35px rgba(20, 65, 42, 0.09);
-    --gs-shadow-hover: 0 20px 45px rgba(20, 65, 42, 0.15);
+    --gs-shadow: 0 12px 35px rgba(16,59,42,0.09);
+    --gs-shadow-hover: 0 20px 45px rgba(16,59,42,0.15);
 
     --gs-radius: 18px;
     --gs-transition: all 0.3s ease;
@@ -96,13 +96,13 @@
 .government-schemes-page .schemes-btn-primary {
     background: var(--gs-primary);
     color: var(--gs-white);
-    box-shadow: 0 7px 18px rgba(23, 107, 69, 0.2);
+    box-shadow: 0 7px 18px rgba(23,75,53,0.2);
 }
 
 .government-schemes-page .schemes-btn-primary:hover {
     background: var(--gs-primary-dark);
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(23, 107, 69, 0.25);
+    box-shadow: 0 12px 25px rgba(23,75,53,0.25);
 }
 
 .government-schemes-page .schemes-btn-outline {
@@ -112,7 +112,7 @@
 }
 
 .government-schemes-page .schemes-btn-outline:hover {
-    background: #edf7ef;
+    background: #eaf3ed;
     transform: translateY(-3px);
 }
 
@@ -122,7 +122,7 @@
 }
 
 .government-schemes-page .schemes-btn-light:hover {
-    background: #eaf4e9;
+    background: #eaf3ed;
     transform: translateY(-3px);
 }
 
@@ -173,7 +173,7 @@
 }
 
 .government-schemes-page .logo-text strong {
-    font-family: "Manrope", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 19px;
     font-weight: 800;
 }
@@ -246,7 +246,7 @@
 
 .government-schemes-page .dropdown-menu a:hover,
 .government-schemes-page .dropdown-menu a.active {
-    background: #edf6ee;
+    background: #eaf3ed;
     color: var(--gs-primary);
 }
 
@@ -285,8 +285,8 @@
     align-items: center;
     overflow: hidden;
     background:
-        radial-gradient(circle at 85% 20%, rgba(142, 189, 69, 0.2), transparent 30%),
-        linear-gradient(125deg, #0b3525 0%, #125538 52%, #176b45 100%);
+        radial-gradient(circle at 85% 20%, rgba(106,165,133,0.2), transparent 30%),
+        linear-gradient(125deg, #103b2a 0%, #174b35 52%, #174b35 100%);
     color: var(--gs-white);
 }
 
@@ -333,7 +333,7 @@
     border: 1px solid rgba(255,255,255,0.22);
     border-radius: 50px;
     background: rgba(255,255,255,0.09);
-    color: #d8efc7;
+    color: #cfe3d6;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.3px;
@@ -342,7 +342,7 @@
 .government-schemes-page .schemes-hero h1 {
     max-width: 750px;
     margin-bottom: 20px;
-    font-family: "Manrope", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(38px, 5.5vw, 65px);
     font-weight: 800;
     line-height: 1.12;
@@ -351,7 +351,7 @@
 
 .government-schemes-page .schemes-hero h1 span {
     display: block;
-    color: #b7dc82;
+    color: #cfe3d6;
 }
 
 .government-schemes-page .schemes-hero-content > p {
@@ -374,7 +374,7 @@
     display: inline-grid;
     place-items: center;
     border-radius: 50%;
-    background: #e5f1df;
+    background: #eaf3ed;
     color: var(--gs-primary-dark);
     font-size: 11px;
     font-weight: 800;
@@ -397,7 +397,7 @@
 }
 
 .government-schemes-page .schemes-hero-trust i {
-    color: #b7dc82;
+    color: #cfe3d6;
 }
 
 .government-schemes-page .schemes-hero-bottom {
@@ -406,7 +406,7 @@
     bottom: 0;
     left: 0;
     padding: 15px 0;
-    background: rgba(4, 34, 22, 0.35);
+    background: rgba(10,42,30,0.35);
     border-top: 1px solid rgba(255,255,255,0.1);
 }
 
@@ -426,7 +426,7 @@
 }
 
 .government-schemes-page .schemes-hero-bottom i {
-    color: #b7dc82;
+    color: #cfe3d6;
     font-size: 11px;
 }
 
@@ -473,7 +473,7 @@
 .schemes-intro-copy h2 {
     margin: 0 0 20px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(30px, 4vw, 46px);
     font-weight: 800;
     line-height: 1.18;
@@ -499,18 +499,18 @@
     min-height: 330px;
     padding: 35px;
     overflow: hidden;
-    border: 1px solid rgba(22, 120, 75, 0.12);
+    border: 1px solid rgba(40,100,72,0.12);
     border-radius: 28px;
     background:
-        radial-gradient(circle at 80% 15%, rgba(206, 238, 218, 0.8), transparent 35%),
-        linear-gradient(145deg, #f0f8f1, #e5f3e8);
+        radial-gradient(circle at 80% 15%, rgba(207,227,214,0.8), transparent 35%),
+        linear-gradient(145deg, #eaf3ed, #eaf3ed);
 }
 
 .schemes-visual-circle {
     position: absolute;
     width: 240px;
     height: 240px;
-    border: 1px solid rgba(22, 120, 75, 0.15);
+    border: 1px solid rgba(40,100,72,0.15);
     border-radius: 50%;
 }
 
@@ -518,7 +518,7 @@
 .schemes-visual-circle::after {
     position: absolute;
     content: "";
-    border: 1px solid rgba(22, 120, 75, 0.12);
+    border: 1px solid rgba(40,100,72,0.12);
     border-radius: 50%;
 }
 
@@ -541,7 +541,7 @@
     border: 9px solid rgba(255, 255, 255, 0.75);
     border-radius: 50%;
     background: linear-gradient(145deg, var(--gs-primary), var(--gs-primary-deep));
-    box-shadow: 0 20px 45px rgba(14, 91, 54, 0.22);
+    box-shadow: 0 20px 45px rgba(23,75,53,0.22);
     color: #fff;
     font-size: 58px;
 }
@@ -557,7 +557,7 @@
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 18px;
     background: #fff;
-    box-shadow: 0 10px 25px rgba(25, 75, 48, 0.12);
+    box-shadow: 0 10px 25px rgba(23,75,53,0.12);
     color: var(--gs-primary);
     font-size: 23px;
 }
@@ -602,7 +602,7 @@
 
 .schemes-feature:hover {
     transform: translateY(-5px);
-    border-color: rgba(22, 120, 75, 0.35);
+    border-color: rgba(40,100,72,0.35);
     box-shadow: var(--gs-shadow-sm);
 }
 
@@ -614,7 +614,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 14px;
-    background: #eaf5ed;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 19px;
 }
@@ -654,7 +654,7 @@
 .schemes-section-heading h2 {
     margin: 0 0 12px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(28px, 3.5vw, 40px);
     font-weight: 800;
     line-height: 1.2;
@@ -711,7 +711,7 @@
     border-color: var(--gs-primary);
     background: var(--gs-primary);
     color: #fff;
-    box-shadow: 0 6px 16px rgba(22, 120, 75, 0.18);
+    box-shadow: 0 6px 16px rgba(40,100,72,0.18);
 }
 
 /* SCHEME CARD GRID */
@@ -731,7 +731,7 @@
     border: 1px solid var(--gs-border);
     border-radius: 21px;
     background: #fff;
-    box-shadow: 0 5px 20px rgba(25, 65, 42, 0.035);
+    box-shadow: 0 5px 20px rgba(23,75,53,0.035);
     transition: var(--gs-transition);
 }
 
@@ -741,7 +741,7 @@
     right: 0;
     left: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--gs-primary), #82c99c);
+    background: linear-gradient(90deg, var(--gs-primary), #cfe3d6);
     content: "";
     opacity: 0;
     transition: var(--gs-transition);
@@ -749,7 +749,7 @@
 
 .scheme-card:hover {
     transform: translateY(-7px);
-    border-color: rgba(22, 120, 75, 0.25);
+    border-color: rgba(40,100,72,0.25);
     box-shadow: var(--gs-shadow-md);
 }
 
@@ -772,7 +772,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 17px;
-    background: linear-gradient(145deg, #eaf6ed, #dcefe1);
+    background: linear-gradient(145deg, #eaf3ed, #eaf3ed);
     color: var(--gs-primary);
     font-size: 24px;
 }
@@ -815,7 +815,7 @@
     margin-bottom: 12px;
     padding: 6px 11px;
     border-radius: 50px;
-    background: #edf6ef;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 10px;
     font-weight: 800;
@@ -826,7 +826,7 @@
 .scheme-card h3 {
     margin: 0 0 12px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 19px;
     font-weight: 800;
     line-height: 1.4;
@@ -862,7 +862,7 @@
     padding: 9px 13px;
     border: 0;
     border-radius: 9px;
-    background: #edf6ef;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-family: inherit;
     font-size: 12px;
@@ -898,7 +898,7 @@
     gap: 12px;
     margin-top: 28px;
     padding: 16px 19px;
-    border: 1px solid #e4eee6;
+    border: 1px solid #eaf3ed;
     border-radius: 13px;
     background: #f6faf7;
     color: var(--gs-muted);
@@ -936,7 +936,7 @@
 .schemes-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(9, 25, 16, 0.72);
+    background: rgba(10,42,30,0.72);
     backdrop-filter: blur(7px);
     -webkit-backdrop-filter: blur(7px);
     animation: schemesBackdropIn 0.22s ease both;
@@ -1003,7 +1003,7 @@ body.schemes-modal-open {
 .schemes-modal-header h2 {
     margin: 0;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 23px;
     font-weight: 800;
     line-height: 1.3;
@@ -1068,7 +1068,7 @@ body.schemes-modal-open {
     justify-content: center;
     padding: 0 7px;
     border-radius: 50px;
-    background: #e9f5ec;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 11px;
 }
@@ -1096,7 +1096,7 @@ body.schemes-modal-open {
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    scrollbar-color: #a9cbb4 #f0f5f1;
+    scrollbar-color: #cfe3d6 #eaf3ed;
     scrollbar-width: thin;
 }
 
@@ -1105,12 +1105,12 @@ body.schemes-modal-open {
 }
 
 .schemes-modal-body::-webkit-scrollbar-track {
-    background: #f0f5f1;
+    background: #eaf3ed;
 }
 
 .schemes-modal-body::-webkit-scrollbar-thumb {
     border-radius: 10px;
-    background: #a9cbb4;
+    background: #cfe3d6;
 }
 
 /* MODAL SCHEME GRID */
@@ -1161,7 +1161,7 @@ body.schemes-modal-open {
     justify-content: center;
     margin: 0 auto 20px;
     border-radius: 24px;
-    background: #edf6ef;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 29px;
 }
@@ -1169,7 +1169,7 @@ body.schemes-modal-open {
 .schemes-empty-state h3 {
     margin: 0 0 10px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 20px;
     font-weight: 800;
 }
@@ -1197,7 +1197,7 @@ body.schemes-modal-open {
     margin-bottom: 13px;
     padding: 7px 12px;
     border-radius: 50px;
-    background: #eaf5ed;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 10px;
     font-weight: 800;
@@ -1210,7 +1210,7 @@ body.schemes-modal-open {
     padding: 19px 21px;
     border-left: 4px solid var(--gs-primary);
     border-radius: 0 13px 13px 0;
-    background: #f4f9f5;
+    background: #eaf3ed;
     color: #53645a;
     font-size: 13px;
     line-height: 1.85;
@@ -1233,7 +1233,7 @@ body.schemes-modal-open {
     gap: 10px;
     margin: 0 0 14px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 16px;
     font-weight: 800;
 }
@@ -1245,7 +1245,7 @@ body.schemes-modal-open {
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    background: #eaf5ed;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 14px;
 }
@@ -1296,7 +1296,7 @@ body.schemes-modal-open {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #eaf5ed;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 10px;
     font-weight: 800;
@@ -1309,9 +1309,9 @@ body.schemes-modal-open {
     gap: 11px;
     margin-top: 22px;
     padding: 15px 17px;
-    border: 1px solid #f1e5c8;
+    border: 1px solid #f5e7c5;
     border-radius: 12px;
-    background: #fffaf0;
+    background: #f5e7c5;
     color: #806a3d;
     font-size: 11px;
     line-height: 1.75;
@@ -1319,7 +1319,7 @@ body.schemes-modal-open {
 
 .scheme-details-notice i {
     margin-top: 2px;
-    color: #b18a35;
+    color: #b78a2f;
     font-size: 15px;
 }
 
@@ -1449,7 +1449,7 @@ body.schemes-modal-open {
     position: relative;
     padding: 85px 0;
     overflow: hidden;
-    background: #f3f8f4;
+    background: #eaf3ed;
 }
 
 .schemes-checklist-section::before {
@@ -1458,7 +1458,7 @@ body.schemes-modal-open {
     right: -120px;
     width: 350px;
     height: 350px;
-    border: 1px solid rgba(22, 120, 75, 0.09);
+    border: 1px solid rgba(40,100,72,0.09);
     border-radius: 50%;
     content: "";
 }
@@ -1469,7 +1469,7 @@ body.schemes-modal-open {
     left: -130px;
     width: 390px;
     height: 390px;
-    border: 1px solid rgba(22, 120, 75, 0.09);
+    border: 1px solid rgba(40,100,72,0.09);
     border-radius: 50%;
     content: "";
 }
@@ -1489,7 +1489,7 @@ body.schemes-modal-open {
 .schemes-checklist-intro h2 {
     margin: 0 0 17px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(29px, 3.5vw, 41px);
     font-weight: 800;
     line-height: 1.2;
@@ -1512,7 +1512,7 @@ body.schemes-modal-open {
     align-items: flex-start;
     gap: 12px;
     padding: 16px;
-    border: 1px solid #dcebdd;
+    border: 1px solid #eaf3ed;
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.75);
     color: var(--gs-muted);
@@ -1529,7 +1529,7 @@ body.schemes-modal-open {
 /* CHECKLIST CARD */
 .schemes-checklist-card {
     padding: 29px;
-    border: 1px solid rgba(22, 120, 75, 0.12);
+    border: 1px solid rgba(40,100,72,0.12);
     border-radius: 22px;
     background: #fff;
     box-shadow: var(--gs-shadow-md);
@@ -1546,7 +1546,7 @@ body.schemes-modal-open {
 .schemes-checklist-card-header h3 {
     margin: 0;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 19px;
     font-weight: 800;
 }
@@ -1569,7 +1569,7 @@ body.schemes-modal-open {
     margin-bottom: 23px;
     padding: 16px;
     border-radius: 13px;
-    background: #f2f8f3;
+    background: #eaf3ed;
 }
 
 .schemes-checklist-progress-top {
@@ -1593,14 +1593,14 @@ body.schemes-modal-open {
     height: 9px;
     overflow: hidden;
     border-radius: 20px;
-    background: #dce9de;
+    background: #eaf3ed;
 }
 
 .schemes-checklist-progress-bar {
     width: 0;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, var(--gs-primary), #72bd8d);
+    background: linear-gradient(90deg, var(--gs-primary), #6aa585);
     transition: width 0.35s ease;
 }
 
@@ -1699,8 +1699,8 @@ body.schemes-modal-open {
     padding: 43px 48px;
     overflow: hidden;
     border-radius: 23px;
-    background: linear-gradient(115deg, #0e5738, #16784b 65%, #218858);
-    box-shadow: 0 18px 40px rgba(14, 87, 56, 0.17);
+    background: linear-gradient(115deg, #174b35, #286448 65%, #286448);
+    box-shadow: 0 18px 40px rgba(23,75,53,0.17);
 }
 
 .schemes-help-card::before,
@@ -1733,13 +1733,13 @@ body.schemes-modal-open {
 }
 
 .schemes-help-content .schemes-eyebrow {
-    color: #b9e6c7;
+    color: #cfe3d6;
 }
 
 .schemes-help-content h2 {
     margin: 0 0 13px;
     color: #fff;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(26px, 3.5vw, 36px);
     font-weight: 800;
     line-height: 1.25;
@@ -1773,7 +1773,7 @@ body.schemes-modal-open {
 }
 
 .schemes-help-actions .schemes-btn-light:hover {
-    background: #eaf5ed;
+    background: #eaf3ed;
 }
 
 /* CHECKLIST + HELP RESPONSIVE */
@@ -1866,7 +1866,7 @@ body.schemes-modal-open {
 .schemes-faq-heading h2 {
     margin: 0 0 13px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(29px, 3.5vw, 40px);
     font-weight: 800;
     line-height: 1.2;
@@ -1896,12 +1896,12 @@ body.schemes-modal-open {
 }
 
 .schemes-faq-item:hover {
-    border-color: rgba(22, 120, 75, 0.3);
+    border-color: rgba(40,100,72,0.3);
 }
 
 .schemes-faq-item.active {
-    border-color: rgba(22, 120, 75, 0.4);
-    box-shadow: 0 8px 22px rgba(20, 80, 45, 0.055);
+    border-color: rgba(40,100,72,0.4);
+    box-shadow: 0 8px 22px rgba(23,75,53,0.055);
 }
 
 .schemes-faq-question {
@@ -1935,7 +1935,7 @@ body.schemes-modal-open {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #edf6ef;
+    background: #eaf3ed;
     color: var(--gs-primary);
     font-size: 12px;
     transition: transform 0.25s ease, background 0.25s ease;
@@ -1968,7 +1968,7 @@ body.schemes-modal-open {
     position: relative;
     padding: 75px 0;
     overflow: hidden;
-    background: linear-gradient(120deg, #eaf5ed, #f5faf6);
+    background: linear-gradient(120deg, #eaf3ed, #f5faf6);
 }
 
 .schemes-final-cta::before {
@@ -1977,7 +1977,7 @@ body.schemes-modal-open {
     right: -80px;
     width: 350px;
     height: 350px;
-    border: 1px solid rgba(22, 120, 75, 0.12);
+    border: 1px solid rgba(40,100,72,0.12);
     border-radius: 50%;
     content: "";
 }
@@ -1988,7 +1988,7 @@ body.schemes-modal-open {
     left: -100px;
     width: 420px;
     height: 420px;
-    border: 1px solid rgba(22, 120, 75, 0.1);
+    border: 1px solid rgba(40,100,72,0.1);
     border-radius: 50%;
     content: "";
 }
@@ -2004,7 +2004,7 @@ body.schemes-modal-open {
 .schemes-final-cta-content h2 {
     margin: 0 0 15px;
     color: var(--gs-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(28px, 4vw, 43px);
     font-weight: 800;
     line-height: 1.2;
@@ -2031,7 +2031,7 @@ body.schemes-modal-open {
 .schemes-main + .site-footer {
     position: relative;
     padding: 0;
-    background: #102c20;
+    background: #0a2a1e;
     color: rgba(255, 255, 255, 0.75);
 }
 
@@ -2070,7 +2070,7 @@ body.schemes-modal-open {
 
 .site-footer .footer-about .logo-text {
     color: #fff;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 19px;
     font-weight: 800;
 }
@@ -2086,7 +2086,7 @@ body.schemes-modal-open {
 .site-footer .footer-contact h3 {
     margin: 4px 0 21px;
     color: #fff;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     font-weight: 800;
 }
@@ -2114,14 +2114,14 @@ body.schemes-modal-open {
 
 .site-footer .footer-links a:hover,
 .site-footer .footer-contact a:hover {
-    color: #a9e2b9;
+    color: #cfe3d6;
     transform: translateX(3px);
 }
 
 .site-footer .footer-links a i,
 .site-footer .footer-contact a i {
     width: 15px;
-    color: #83c99a;
+    color: #cfe3d6;
     font-size: 12px;
 }
 
@@ -2156,7 +2156,7 @@ body.schemes-modal-open {
     border: 0;
     border-radius: 14px;
     background: var(--gs-primary);
-    box-shadow: 0 8px 22px rgba(14, 91, 54, 0.25);
+    box-shadow: 0 8px 22px rgba(23,75,53,0.25);
     color: #fff;
     font-size: 16px;
     cursor: pointer;
@@ -2615,7 +2615,7 @@ body.schemes-modal-open {
 .schemes-modal button:focus-visible,
 .schemes-main a:focus-visible,
 .schemes-modal a:focus-visible {
-    outline: 3px solid rgba(22, 120, 75, 0.35);
+    outline: 3px solid rgba(40,100,72,0.35);
     outline-offset: 3px;
 }
 
@@ -2658,7 +2658,7 @@ body.schemes-modal-open {
     justify-content: center;
     padding: 24px;
     overflow: hidden;
-    background: rgba(9, 25, 18, 0.72);
+    background: rgba(10,42,30,0.72);
     backdrop-filter: blur(7px);
     -webkit-backdrop-filter: blur(7px);
 }
@@ -2683,7 +2683,7 @@ body.schemes-modal-open {
     border-radius: 24px;
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
     scrollbar-width: thin;
-    scrollbar-color: #b9cbbf #f3f7f4;
+    scrollbar-color: #b9cbbf #eaf3ed;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -2707,7 +2707,7 @@ body.schemes-modal-open {
 
 /* Scheme heading area */
 #schemeDetailsTitle {
-    color: #173d2d;
+    color: #103b2a;
     font-size: clamp(23px, 4vw, 32px);
     line-height: 1.3;
     font-weight: 800;
@@ -2720,8 +2720,8 @@ body.schemes-modal-open {
     max-width: 100%;
     padding: 7px 14px;
     border-radius: 30px;
-    background: #eaf5ee;
-    color: #23764c;
+    background: #eaf3ed;
+    color: #286448;
     font-size: 13px;
     font-weight: 700;
 }
@@ -2738,7 +2738,7 @@ body.schemes-modal-open {
 /* Details section headings */
 #schemeDetailsModal h2,
 #schemeDetailsModal h3 {
-    color: #173d2d;
+    color: #103b2a;
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
@@ -2779,7 +2779,7 @@ body.schemes-modal-open {
     position: absolute;
     left: 2px;
     top: 11px;
-    color: #16845b;
+    color: #286448;
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: 14px;
@@ -2789,10 +2789,10 @@ body.schemes-modal-open {
 #schemeDetailsNotice {
     padding: 15px 17px;
     margin-top: 20px;
-    border-left: 4px solid #d69b32;
+    border-left: 4px solid #d5a84b;
     border-radius: 8px;
-    background: #fff8e9;
-    color: #72551e;
+    background: #f5e7c5;
+    color: #8f6a1f;
     font-size: 14px;
     line-height: 1.7;
     overflow-wrap: anywhere;
@@ -2808,7 +2808,7 @@ body.schemes-modal-open {
     padding: 13px 21px;
     margin-top: 20px;
     border-radius: 10px;
-    background: #176b45;
+    background: #174b35;
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;
@@ -2818,7 +2818,7 @@ body.schemes-modal-open {
 }
 
 #schemeOfficialLink:hover {
-    background: #105537;
+    background: #174b35;
     transform: translateY(-2px);
 }
 
@@ -2827,17 +2827,17 @@ body.schemes-modal-open {
     max-width: 100%;
     min-height: 44px;
     padding: 11px 17px;
-    border: 1px solid #d9e7de;
+    border: 1px solid #cfe3d6;
     border-radius: 10px;
-    background: #f3f8f5;
-    color: #176b45;
+    background: #eaf3ed;
+    color: #174b35;
     font-weight: 700;
     cursor: pointer;
 }
 
 #detailsFavouriteButton.is-favourite {
-    background: #eaf5ee;
-    border-color: #16845b;
+    background: #eaf3ed;
+    border-color: #286448;
 }
 
 /* =========================================================
@@ -2961,7 +2961,7 @@ body.schemes-modal-open {
     align-items: center !important;
     justify-content: center !important;
     padding: 22px !important;
-    background: rgba(5, 25, 15, 0.78) !important;
+    background: rgba(10,42,30,0.78) !important;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -2993,7 +2993,7 @@ body.schemes-modal-open {
     box-shadow: 0 30px 100px rgba(0,0,0,.3) !important;
     animation: schemePanelIn .4s cubic-bezier(.2,.8,.2,1);
     scrollbar-width: thin;
-    scrollbar-color: #279263 #edf5ef;
+    scrollbar-color: #3d7d5c #eaf3ed;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -3023,7 +3023,7 @@ body.schemes-modal-open {
 
 /* Premium heading */
 #schemeDetailsTitle {
-    color: #123c2a !important;
+    color: #103b2a !important;
     font-size: clamp(25px, 4vw, 35px) !important;
     font-weight: 850 !important;
     line-height: 1.25 !important;
@@ -3037,10 +3037,10 @@ body.schemes-modal-open {
     align-items: center;
     gap: 7px;
     padding: 8px 16px !important;
-    border: 1px solid #d5ecdd;
+    border: 1px solid #eaf3ed;
     border-radius: 30px !important;
-    background: linear-gradient(135deg,#e5f8eb,#f2fbf4) !important;
-    color: #147447 !important;
+    background: linear-gradient(135deg,#eaf3ed,#eaf3ed) !important;
+    color: #286448 !important;
     font-size: 12px !important;
     font-weight: 800 !important;
     letter-spacing: .5px;
@@ -3059,7 +3059,7 @@ body.schemes-modal-open {
 /* Section headings */
 #schemeDetailsModal h2,
 #schemeDetailsModal h3 {
-    color: #173e2d !important;
+    color: #103b2a !important;
     font-weight: 800 !important;
     letter-spacing: -.3px;
     line-height: 1.4 !important;
@@ -3086,7 +3086,7 @@ body.schemes-modal-open {
     width: 100%;
     padding: 13px 15px 13px 40px !important;
     margin: 0 0 10px !important;
-    border: 1px solid #e8f0e9;
+    border: 1px solid #eaf3ed;
     border-radius: 12px;
     background: linear-gradient(120deg,#f7fbf8,#ffffff);
     color: #5b6e62 !important;
@@ -3100,8 +3100,8 @@ body.schemes-modal-open {
 #schemeDetailsEligibility li:hover,
 #schemeDetailsDocuments li:hover,
 #schemeDetailsProcess li:hover {
-    border-color: #b9dfc7;
-    background: #f0faf3;
+    border-color: #cfe3d6;
+    background: #eaf3ed;
     transform: translateX(3px);
 }
 
@@ -3119,8 +3119,8 @@ body.schemes-modal-open {
     width: 19px;
     height: 19px;
     border-radius: 50%;
-    background: #dff5e7;
-    color: #13834e;
+    background: #eaf3ed;
+    color: #286448;
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: 10px;
@@ -3130,11 +3130,11 @@ body.schemes-modal-open {
 #schemeDetailsNotice {
     padding: 17px 19px !important;
     margin-top: 22px !important;
-    border: 1px solid #f3dfad;
-    border-left: 5px solid #e5a52d;
+    border: 1px solid #e8cd8a;
+    border-left: 5px solid #d5a84b;
     border-radius: 13px !important;
-    background: linear-gradient(120deg,#fff8e8,#fffdf7) !important;
-    color: #78561c !important;
+    background: linear-gradient(120deg,#f5e7c5,#f5e7c5) !important;
+    color: #8f6a1f !important;
     font-size: 14px !important;
     line-height: 1.8 !important;
 }
@@ -3150,28 +3150,28 @@ body.schemes-modal-open {
     margin-top: 20px !important;
     border: 0 !important;
     border-radius: 12px !important;
-    background: linear-gradient(135deg,#16834f,#075b37) !important;
+    background: linear-gradient(135deg,#286448,#174b35) !important;
     color: #fff !important;
     font-size: 14px !important;
     font-weight: 800 !important;
     text-decoration: none !important;
-    box-shadow: 0 7px 18px rgba(14,112,67,.2);
+    box-shadow: 0 7px 18px rgba(23,75,53,.2);
     transition: .3s ease;
 }
 
 #schemeOfficialLink:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(14,112,67,.3);
+    box-shadow: 0 12px 25px rgba(23,75,53,.3);
 }
 
 /* Favourite button */
 #detailsFavouriteButton {
     min-height: 47px;
     padding: 12px 19px !important;
-    border: 1px solid #d7e9dd !important;
+    border: 1px solid #cfe3d6 !important;
     border-radius: 12px !important;
-    background: #f3faf5 !important;
-    color: #176d46 !important;
+    background: #eaf3ed !important;
+    color: #174b35 !important;
     font-size: 14px !important;
     font-weight: 800 !important;
     cursor: pointer;
@@ -3180,8 +3180,8 @@ body.schemes-modal-open {
 
 #detailsFavouriteButton:hover,
 #detailsFavouriteButton.is-favourite {
-    background: #e3f5e9 !important;
-    border-color: #83c99c !important;
+    background: #eaf3ed !important;
+    border-color: #cfe3d6 !important;
     transform: translateY(-2px);
 }
 
@@ -3712,7 +3712,7 @@ body.government-schemes-page {
         display: flex !important;
         width: 100%;
         padding: 14px 12px;
-        color: #173d2d;
+        color: #103b2a;
     }
 
     .nav-toggle {
@@ -3748,7 +3748,7 @@ body.government-schemes-page {
     flex-shrink: 0;
     border: 0;
     border-radius: 12px;
-    background: #08764e;
+    background: #174b35;
     color: #ffffff;
     font-size: 21px;
     cursor: pointer;
@@ -3780,7 +3780,7 @@ body.government-schemes-page {
         gap: 5px !important;
         padding: 18px !important;
         background: #ffffff !important;
-        border: 1px solid #e5eee8;
+        border: 1px solid #eaf3ed;
         border-radius: 16px;
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
         z-index: 10001;
@@ -3797,7 +3797,7 @@ body.government-schemes-page {
         justify-content: space-between;
         width: 100% !important;
         padding: 14px 12px !important;
-        color: #173d2d !important;
+        color: #103b2a !important;
         text-decoration: none;
         border-radius: 9px;
     }
@@ -3811,7 +3811,7 @@ body.government-schemes-page {
         display: none;
         width: 100% !important;
         padding: 8px 12px !important;
-        background: #f3f8f4 !important;
+        background: #eaf3ed !important;
         box-shadow: none !important;
         border-radius: 10px;
     }
@@ -3824,13 +3824,13 @@ body.government-schemes-page {
     .site-header .dropdown-menu a {
         display: block;
         padding: 11px !important;
-        color: #173d2d !important;
+        color: #103b2a !important;
     }
 
     .site-header .nav-contact-btn {
         justify-content: center !important;
         margin-top: 8px;
-        background: #08764e !important;
+        background: #174b35 !important;
         color: #ffffff !important;
     }
 }
@@ -3893,7 +3893,7 @@ body.government-schemes-page {
         justify-content: space-between;
         width: 100%;
         padding: 14px 16px;
-        color: #173d27;
+        color: #103b2a;
         text-decoration: none;
         border-bottom: 1px solid #eeeeee;
     }
@@ -3930,11 +3930,11 @@ body.government-schemes-page {
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: linear-gradient(135deg, #092d20 0%, #123d2a 55%, #174b32 100%);
+    background: linear-gradient(135deg, #0a2a1e 0%, #103b2a 55%, #174b35 100%);
     color: #ffffff;
     padding: 75px 0 0;
     margin-top: 0;
-    border-top: 4px solid #c5a34a;
+    border-top: 4px solid #d5a84b;
 }
 
 .site-footer::before {
@@ -3998,15 +3998,15 @@ body.government-schemes-page {
     justify-content: center;
     flex-shrink: 0;
     border-radius: 16px;
-    background: linear-gradient(135deg, #d7bd70, #a98936);
-    color: #123d2a;
+    background: linear-gradient(135deg, #d5a84b, #b78a2f);
+    color: #103b2a;
     font-size: 25px;
     box-shadow: 0 8px 22px rgba(0,0,0,0.18);
 }
 
 .site-footer .footer-logo strong {
     display: block;
-    font-family: "Manrope", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 21px;
     font-weight: 800;
     line-height: 1.3;
@@ -4019,7 +4019,7 @@ body.government-schemes-page {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2.2px;
-    color: #d9c27c;
+    color: #d5a84b;
 }
 
 .site-footer .footer-about p {
@@ -4037,7 +4037,7 @@ body.government-schemes-page {
     margin: 5px 0 27px;
     padding-bottom: 13px;
     color: #ffffff;
-    font-family: "Manrope", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 17px;
     font-weight: 800;
 }
@@ -4050,7 +4050,7 @@ body.government-schemes-page {
     width: 38px;
     height: 3px;
     border-radius: 5px;
-    background: #d5b65f;
+    background: #d5a84b;
 }
 
 /* FOOTER LINKS */
@@ -4069,13 +4069,13 @@ body.government-schemes-page {
 }
 
 .site-footer .footer-links > a:hover {
-    color: #e4ca7e;
+    color: #d5a84b;
     transform: translateX(5px);
 }
 
 .site-footer .footer-links > a i {
     width: 17px;
-    color: #d5b65f;
+    color: #d5a84b;
     font-size: 13px;
 }
 
@@ -4122,7 +4122,7 @@ body.government-schemes-page {
 }
 
 .site-footer .footer-bottom-links .footer-divider {
-    color: #d5b65f;
+    color: #d5a84b;
 }
 
 /* TABLET */
@@ -4227,7 +4227,7 @@ body.government-schemes-page {
     padding: 90px 0;
     width: 100%;
     overflow: hidden;
-    background: linear-gradient(180deg, #f5f8f3 0%, #ffffff 100%);
+    background: linear-gradient(180deg, #eaf3ed 0%, #ffffff 100%);
 }
 
 .schemes-checklist-section::before {
@@ -4238,7 +4238,7 @@ body.government-schemes-page {
     width: 320px;
     height: 320px;
     border-radius: 50%;
-    background: rgba(30, 100, 57, 0.045);
+    background: rgba(23,75,53,0.045);
     pointer-events: none;
 }
 
@@ -4250,7 +4250,7 @@ body.government-schemes-page {
     width: 300px;
     height: 300px;
     border-radius: 50%;
-    background: rgba(197, 163, 74, 0.07);
+    background: rgba(213,168,75,0.07);
     pointer-events: none;
 }
 
@@ -4266,15 +4266,15 @@ body.government-schemes-page {
 }
 
 .checklist-main-heading h2 {
-    color: #173d29;
-    font-family: "Manrope", sans-serif;
+    color: #103b2a;
+    font-family: "DM Sans", sans-serif;
     font-size: clamp(30px, 4vw, 43px);
     font-weight: 800;
     line-height: 1.2;
 }
 
 .checklist-main-heading h2 span {
-    color: #b18c36;
+    color: #b78a2f;
 }
 
 .checklist-main-heading p {
@@ -4304,8 +4304,8 @@ body.government-schemes-page {
     min-height: 100%;
     overflow: hidden;
     border-radius: 24px;
-    background: linear-gradient(145deg, #103d29 0%, #1c6040 100%);
-    box-shadow: 0 16px 40px rgba(17, 61, 41, 0.13);
+    background: linear-gradient(145deg, #103b2a 0%, #174b35 100%);
+    box-shadow: 0 16px 40px rgba(16,59,42,0.13);
     color: #ffffff;
 }
 
@@ -4331,8 +4331,8 @@ body.government-schemes-page {
     height: 72px;
     margin-bottom: 28px;
     border-radius: 21px;
-    background: linear-gradient(135deg, #e6cf83, #c09b42);
-    color: #173d29;
+    background: linear-gradient(135deg, #e8cd8a, #d5a84b);
+    color: #103b2a;
     font-size: 31px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.16);
 }
@@ -4340,7 +4340,7 @@ body.government-schemes-page {
 .checklist-information h3 {
     margin: 0 0 15px;
     color: #ffffff;
-    font-family: "Manrope", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 25px;
     font-weight: 800;
 }
@@ -4380,7 +4380,7 @@ body.government-schemes-page {
 }
 
 .checklist-progress-heading span {
-    color: #f0d98d;
+    color: #e8cd8a;
     font-size: 13px;
     font-weight: 800;
 }
@@ -4397,7 +4397,7 @@ body.government-schemes-page {
     width: 0%;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #d3b45c, #f1dc91);
+    background: linear-gradient(90deg, #d5a84b, #e8cd8a);
     transition: width 0.45s ease;
 }
 
@@ -4411,10 +4411,10 @@ body.government-schemes-page {
 
 .checklist-items-card {
     padding: 32px;
-    border: 1px solid #e7eee6;
+    border: 1px solid #eaf3ed;
     border-radius: 24px;
     background: #ffffff;
-    box-shadow: 0 14px 38px rgba(24, 65, 41, 0.07);
+    box-shadow: 0 14px 38px rgba(23,75,53,0.07);
 }
 
 .checklist-card-heading {
@@ -4424,11 +4424,11 @@ body.government-schemes-page {
     gap: 15px;
     padding-bottom: 22px;
     margin-bottom: 20px;
-    border-bottom: 1px solid #edf1ec;
+    border-bottom: 1px solid #eaf3ed;
 }
 
 .checklist-card-heading .modal-eyebrow {
-    color: #a7893f;
+    color: #b78a2f;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -4436,8 +4436,8 @@ body.government-schemes-page {
 
 .checklist-card-heading h3 {
     margin: 7px 0 0;
-    color: #183d29;
-    font-family: "Manrope", sans-serif;
+    color: #103b2a;
+    font-family: "DM Sans", sans-serif;
     font-size: 23px;
     font-weight: 800;
 }
@@ -4449,8 +4449,8 @@ body.government-schemes-page {
     width: 53px;
     height: 53px;
     border-radius: 16px;
-    background: #eff6ef;
-    color: #267044;
+    background: #eaf3ed;
+    color: #286448;
     font-size: 23px;
 }
 
@@ -4469,7 +4469,7 @@ body.government-schemes-page {
     gap: 14px;
     min-height: 76px;
     padding: 15px 17px;
-    border: 1px solid #e8eee7;
+    border: 1px solid #eaf3ed;
     border-radius: 15px;
     background: #ffffff;
     cursor: pointer;
@@ -4477,10 +4477,10 @@ body.government-schemes-page {
 }
 
 .checklist-item:hover {
-    border-color: #b9d2bd;
+    border-color: #cfe3d6;
     background: #f8fbf7;
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(24, 75, 43, 0.06);
+    box-shadow: 0 7px 18px rgba(23,75,53,0.06);
 }
 
 .checklist-item input {
@@ -4507,14 +4507,14 @@ body.government-schemes-page {
 }
 
 .checklist-item input:checked + .checklist-custom-check {
-    border-color: #247344;
-    background: #247344;
+    border-color: #286448;
+    background: #286448;
     color: #ffffff;
     transform: scale(1.05);
 }
 
 .checklist-item input:focus-visible + .checklist-custom-check {
-    outline: 3px solid rgba(36,115,68,0.25);
+    outline: 3px solid rgba(40,100,72,0.25);
     outline-offset: 3px;
 }
 
@@ -4526,7 +4526,7 @@ body.government-schemes-page {
 }
 
 .checklist-item-text strong {
-    color: #263d2d;
+    color: #174b35;
     font-size: 14px;
     font-weight: 700;
     transition: color 0.2s ease;
@@ -4539,12 +4539,12 @@ body.government-schemes-page {
 }
 
 .checklist-item:has(input:checked) {
-    border-color: #b8d9bd;
-    background: #f2f9f1;
+    border-color: #cfe3d6;
+    background: #eaf3ed;
 }
 
 .checklist-item:has(input:checked) .checklist-item-text strong {
-    color: #287044;
+    color: #286448;
 }
 
 /* RESET BUTTON */
@@ -4557,7 +4557,7 @@ body.government-schemes-page {
     min-height: 44px;
     margin-top: 22px;
     padding: 11px 19px;
-    border: 1px solid #e4eae2;
+    border: 1px solid #eaf3ed;
     border-radius: 11px;
     background: #f7f9f6;
     color: #526354;
@@ -4569,9 +4569,9 @@ body.government-schemes-page {
 }
 
 .checklist-reset-btn:hover {
-    border-color: #c6a44d;
-    background: #fff9e9;
-    color: #866c2c;
+    border-color: #d5a84b;
+    background: #f5e7c5;
+    color: #8f6a1f;
     transform: translateY(-2px);
 }
 
@@ -4690,7 +4690,7 @@ body.government-schemes-page {
 .all-schemes-section,
 .schemes-all-section {
     padding: 70px 0;
-    background: #f5f8f5;
+    background: #eaf3ed;
 }
 
 /* All Schemes Grid */
@@ -4714,9 +4714,9 @@ body.government-schemes-page {
     min-width: 0;
     overflow: hidden;
     background: #ffffff;
-    border: 1px solid #e5eee6;
+    border: 1px solid #eaf3ed;
     border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(18, 61, 42, 0.07);
+    box-shadow: 0 8px 25px rgba(16,59,42,0.07);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -4724,7 +4724,7 @@ body.government-schemes-page {
 .all-schemes-grid .scheme-card:hover,
 .schemes-all-grid .scheme-card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 18px 38px rgba(18, 61, 42, 0.14);
+    box-shadow: 0 18px 38px rgba(16,59,42,0.14);
 }
 
 /* Card Image */
@@ -4758,7 +4758,7 @@ body.government-schemes-page {
 #allSchemesGrid .scheme-card h3,
 .all-schemes-grid .scheme-card h3,
 .schemes-all-grid .scheme-card h3 {
-    color: #123d2a;
+    color: #103b2a;
     font-size: 19px;
     font-weight: 800;
     line-height: 1.45;
@@ -4785,8 +4785,8 @@ body.government-schemes-page {
     padding: 7px 13px;
     margin-bottom: 13px;
     border-radius: 30px;
-    background: #eaf5ed;
-    color: #17613a;
+    background: #eaf3ed;
+    color: #174b35;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.5px;
@@ -4802,7 +4802,7 @@ body.government-schemes-page {
     padding: 11px 17px;
     border: 0;
     border-radius: 10px;
-    background: #17613a;
+    background: #174b35;
     color: #ffffff;
     font-size: 13px;
     font-weight: 700;
@@ -4813,7 +4813,7 @@ body.government-schemes-page {
 #allSchemesGrid .scheme-card button:hover,
 .all-schemes-grid .scheme-card button:hover,
 .schemes-all-grid .scheme-card button:hover {
-    background: #d49b35;
+    background: #d5a84b;
     transform: translateY(-2px);
 }
 
@@ -4874,7 +4874,7 @@ body.government-schemes-page {
     align-items: center;
     justify-content: center;
     padding: 25px;
-    background: rgba(5, 25, 16, 0.78);
+    background: rgba(10,42,30,0.78);
     backdrop-filter: blur(9px);
     -webkit-backdrop-filter: blur(9px);
     opacity: 0;
@@ -4917,8 +4917,8 @@ body.government-schemes-page {
     align-items: center;
     justify-content: space-between;
     padding: 13px 22px;
-    background: #123d2a;
-    border-bottom: 3px solid #d7a441;
+    background: #103b2a;
+    border-bottom: 3px solid #d5a84b;
 }
 
 #schemeDetailBack,
@@ -4939,8 +4939,8 @@ body.government-schemes-page {
 
 #schemeDetailBack:hover,
 #schemeDetailClose:hover {
-    background: #d7a441;
-    color: #123d2a;
+    background: #d5a84b;
+    color: #103b2a;
     transform: translateY(-2px);
 }
 
@@ -4951,7 +4951,7 @@ body.government-schemes-page {
     overscroll-behavior: contain;
     padding: 32px;
     scrollbar-width: thin;
-    scrollbar-color: #b6cbb9 #f1f5f1;
+    scrollbar-color: #cfe3d6 #eaf3ed;
 }
 
 .scheme-detail-body::-webkit-scrollbar {
@@ -4959,7 +4959,7 @@ body.government-schemes-page {
 }
 
 .scheme-detail-body::-webkit-scrollbar-thumb {
-    background: #a9c4ad;
+    background: #cfe3d6;
     border-radius: 20px;
 }
 
@@ -4972,8 +4972,8 @@ body.government-schemes-page {
     justify-content: center;
     margin: 0 auto 18px;
     border-radius: 22px;
-    background: #eaf5ed;
-    color: #17613a;
+    background: #eaf3ed;
+    color: #174b35;
     font-size: 30px;
 }
 
@@ -4999,10 +4999,10 @@ body.government-schemes-page {
     align-items: center;
     justify-content: center;
     border-radius: 20px;
-    background: linear-gradient(135deg, #e6f5e9, #f8f2df);
-    color: #17613a;
+    background: linear-gradient(135deg, #eaf3ed, #f5e7c5);
+    color: #174b35;
     font-size: 32px;
-    box-shadow: 0 8px 20px rgba(18,61,42,0.08);
+    box-shadow: 0 8px 20px rgba(16,59,42,0.08);
 }
 
 /* Category / Label */
@@ -5013,8 +5013,8 @@ body.government-schemes-page {
     padding: 7px 13px;
     margin-bottom: 10px;
     border-radius: 30px;
-    background: #eaf5ed;
-    color: #17613a;
+    background: #eaf3ed;
+    color: #174b35;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.7px;
@@ -5023,7 +5023,7 @@ body.government-schemes-page {
 
 /* Scheme Title */
 #schemeDetailTitle {
-    color: #123d2a;
+    color: #103b2a;
     font-size: clamp(23px, 4vw, 32px);
     font-weight: 800;
     line-height: 1.3;
@@ -5043,7 +5043,7 @@ body.government-schemes-page {
 .scheme-detail-section {
     padding: 23px;
     margin-top: 20px;
-    border: 1px solid #e5eee6;
+    border: 1px solid #eaf3ed;
     border-radius: 17px;
     background: #f9fbf9;
 }
@@ -5052,14 +5052,14 @@ body.government-schemes-page {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #123d2a;
+    color: #103b2a;
     font-size: 18px;
     font-weight: 800;
     margin: 0 0 15px;
 }
 
 .scheme-detail-section h3 i {
-    color: #c18a2c;
+    color: #b78a2f;
 }
 
 .scheme-detail-section p,
@@ -5089,14 +5089,14 @@ body.government-schemes-page {
 
 .scheme-detail-highlights > div {
     padding: 18px;
-    border: 1px solid #e4eee5;
+    border: 1px solid #eaf3ed;
     border-radius: 15px;
     background: #f5faf6;
 }
 
 .scheme-detail-highlights h4,
 .scheme-detail-highlights strong {
-    color: #17613a;
+    color: #174b35;
     font-size: 15px;
     font-weight: 800;
 }
@@ -5114,14 +5114,14 @@ body.government-schemes-page {
     align-items: center;
     gap: 9px;
     margin-top: 15px;
-    color: #17613a;
+    color: #174b35;
     font-weight: 800;
     text-decoration: none;
     overflow-wrap: anywhere;
 }
 
 .scheme-detail-portal:hover {
-    color: #c18a2c;
+    color: #b78a2f;
     text-decoration: underline;
 }
 
@@ -5132,7 +5132,7 @@ body.government-schemes-page {
     gap: 13px;
     margin-top: 28px;
     padding-top: 23px;
-    border-top: 1px solid #e7eee8;
+    border-top: 1px solid #eaf3ed;
 }
 
 .scheme-detail-apply-btn,
@@ -5152,26 +5152,26 @@ body.government-schemes-page {
 }
 
 .scheme-detail-apply-btn {
-    background: #17613a;
+    background: #174b35;
     color: #ffffff;
-    border: 1px solid #17613a;
+    border: 1px solid #174b35;
 }
 
 .scheme-detail-apply-btn:hover {
-    background: #d49b35;
-    border-color: #d49b35;
-    color: #123d2a;
+    background: #d5a84b;
+    border-color: #d5a84b;
+    color: #103b2a;
     transform: translateY(-2px);
 }
 
 .scheme-detail-return-btn {
     background: #ffffff;
-    color: #17613a;
-    border: 1px solid #cbdccc;
+    color: #174b35;
+    border: 1px solid #cfe3d6;
 }
 
 .scheme-detail-return-btn:hover {
-    background: #eaf5ed;
+    background: #eaf3ed;
     transform: translateY(-2px);
 }
 
