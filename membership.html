@@ -498,7 +498,7 @@
             <p>Fill in your details to send a membership enquiry.</p>
         </div>
 
-        <form id="memberRegistrationForm">
+        <form id="memberRegistrationForm" data-bam-whatsapp-form data-bam-subject="Farmer membership enquiry">
 
             <div class="member-form-group">
                 <label for="memberName">Full Name *</label>
@@ -542,8 +542,8 @@
                 Send Enquiry on WhatsApp →
             </button>
 
-            <p class="member-form-note">
-                Your enquiry will be sent to Bhosale Agro Mart on WhatsApp.
+            <p class="member-form-note" data-bam-form-status aria-live="polite">
+                Submitting opens a WhatsApp draft. Review your details and press Send.
             </p>
 
         </form>
@@ -566,6 +566,7 @@
 
 
 <!-- MEMBERSHIP JAVASCRIPT -->
+<script src="js/whatsapp-form.js" defer></script>
 <script src="membership.js"></script>
 
 </div>

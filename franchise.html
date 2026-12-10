@@ -414,6 +414,7 @@
 
 
 
+<script src="js/whatsapp-form.js" defer></script>
 <script src="franchise.js" defer></script>
 
 <!-- =====================================
@@ -439,7 +440,7 @@
             </button>
         </div>
 
-        <form id="fpPartnerForm" class="fp-partner-form">
+        <form id="fpPartnerForm" class="fp-partner-form" data-bam-whatsapp-form data-bam-subject="Franchise partnership enquiry">
 
             <div class="fp-form-grid">
 
@@ -510,8 +511,8 @@
                 <span aria-hidden="true">→</span>
             </button>
 
-            <p class="fp-form-note">
-                Your enquiry will open in WhatsApp with your details filled in.
+            <p class="fp-form-note" data-bam-form-status aria-live="polite">
+                Submitting opens WhatsApp with a prefilled draft. Review it and press Send.
             </p>
 
         </form>

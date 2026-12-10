@@ -107,58 +107,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* FORM SUBMISSION */
-
-    if (registrationForm) {
-
-        registrationForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const customerName = nameInput
-                ? nameInput.value.trim()
-                : "";
-
-            const customerPhone = phoneInput
-                ? phoneInput.value.trim()
-                : "";
-
-            const customerVillage = villageInput
-                ? villageInput.value.trim()
-                : "";
-
-            const customerMessage = messageInput
-                ? messageInput.value.trim()
-                : "";
-
-
-            /* REQUIRED FIELD VALIDATION */
-
-            if (!customerName) {
-                alert("Please enter your full name.");
-                if (nameInput) nameInput.focus();
-                return;
-            }
-
-            if (!/^[6-9]\d{9}$/.test(customerPhone)) {
-                alert("Please enter a valid 10-digit Indian mobile number.");
-                if (phoneInput) phoneInput.focus();
-                return;
-            }
-
-            if (!customerVillage) {
-                alert("Please enter your village or city name.");
-                if (villageInput) villageInput.focus();
-                return;
-            }
-
-
-            /* No external submission service is configured. Do not imply that the enquiry was sent. */
-            alert("Your details are valid, but membership submission is not configured yet. No information has been sent.");
-
-        });
-
-    }
 
 });
 

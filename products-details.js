@@ -382,13 +382,10 @@
             }
 
 
-            /* Disable the external enquiry link */
-
-            if (popupEnquiry) {
-
-                popupEnquiry.removeAttribute("href");
-                popupEnquiry.setAttribute("aria-disabled", "true");
-
+            /* Keep the product-specific WhatsApp draft ready. */
+            if (popupEnquiry && window.BAMWhatsApp) {
+                popupEnquiry.href = window.BAMWhatsApp.createProductUrl(productName, productCategory);
+                popupEnquiry.removeAttribute("aria-disabled");
             }
 
 

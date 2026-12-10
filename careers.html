@@ -681,7 +681,7 @@
                     </div>
 
 
-                    <form id="careerApplicationForm">
+                    <form id="careerApplicationForm" data-bam-whatsapp-form data-bam-subject="Career application enquiry">
 
 
                         <!-- FULL NAME -->
@@ -869,10 +869,8 @@
                 </button>
 
 
-                <p class="career-form-note">
-                    * Required fields. Submitting this form
-                    expresses interest and does not guarantee
-                    employment or confirm a vacancy.
+                <p class="career-form-note" data-bam-form-status aria-live="polite">
+                    * Required fields. Submitting opens a WhatsApp draft; attach any resume manually before sending.
                 </p>
 
             </form>
@@ -968,6 +966,7 @@
     
 
 
+    <script src="js/whatsapp-form.js" defer></script>
     <script src="careers.js" defer></script>
     <!-- AM-FOOTER:START -->
 <footer class="am-footer">
