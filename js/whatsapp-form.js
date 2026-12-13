@@ -15,7 +15,7 @@
   }
 
   function clean(value) {
-    return String(value == null ? "" : value).replace(/\\s+/g, " ").trim();
+    return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
   }
 
   function createMessage(subject, details) {
@@ -47,7 +47,7 @@
   function labelFor(field) {
     if (field.id) {
       var label = document.querySelector('label[for="' + field.id.replace(/"/g, "\\\"") + '"]');
-      if (label) return clean(label.textContent).replace(/\\s*\\*$/, "");
+      if (label) return clean(label.textContent).replace(/\s*\*$/, "");
     }
     return clean(field.name || field.id || "Details");
   }
