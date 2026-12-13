@@ -261,9 +261,9 @@ function openServiceModal(serviceKey) {
 
     });
 
-    /* External enquiry links are intentionally disabled. */
-    modalEnquiry.removeAttribute("href");
-    modalEnquiry.setAttribute("aria-disabled", "true");
+    /* Keep the service enquiry action connected to the contact form. */
+    modalEnquiry.href = "contact.html#contact-form";
+    modalEnquiry.removeAttribute("aria-disabled");
 
     /* SHOW MODAL */
 
