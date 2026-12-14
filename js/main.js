@@ -13,7 +13,7 @@
 
     /* ----- Drawer ----- */
     function focusables() {
-      return $("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])", drawer).filter(function (el) { return !el.closest("[hidden]"); });
+      return $$$("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])", drawer).filter(function (el) { return !el.closest("[hidden]"); });
     }
     function openMenu() {
       lastFocus = document.activeElement;
